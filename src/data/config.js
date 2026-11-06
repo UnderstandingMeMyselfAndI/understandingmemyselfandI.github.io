@@ -56,46 +56,46 @@ const strings = {
           title: "",
           classes: "ummi-blue",
           content: [
-            '<div class="circle-bg"></div><b><span class="orange">U</span></b>nderstanding <b><span class="orange">M</span></b>e, <b><span class="orange">M</span></b>yself, and <b><span class="orange">I</span></b> <b><u class="yellow-ul ummi">(U.M.M.I)</u></b>, is your <b><u class="yellow">FREE</u> companion app</b>',
+            '<div class="circle-bg"></div><strong><span class="orange">U</span></strong>nderstanding <strong><span class="orange">M</span></strong>e, <strong><span class="orange">M</span></strong>yself, and <strong><span class="orange">I</span></strong> <strong><u class="yellow-ul ummi">(U.M.M.I)</u></strong>, is your <strong><u class="yellow">FREE</u> companion app</strong>',
           ],
         },
         {
           title: "",
           content: [
-            'If you\'re <b>looking</b> for <u class="yellow-ul lrg yellow">information</u> about <b><u class="orange-ul">Alcohol Recovery </u></b>',
-            '<b class="taify">this app is for <span>you</span</b>',
-            'If you\'re <b>learning</b> <b><u class="orange-ul">recovery tools</u></b> <br />at groups using <br /><u class="blue-ul"><b>ACT, CBT, DBT, REBT,</b> or <b>SMART</b> therapies?</u>',
-            '<b class="taify">this app is for <span>you </span></b>',
-            // 'Looking to see <b><u class="blue-ul yellow">which tools can help</u></b> <b><u class="blue-ul">in recovery?</u>?</b>',
-            // '<b class="taify">this app is for  <span>you </span></b>',
-            // 'Want to <b><u class="blue-ul yellow">track</u></b> <b><u class="blue-ul">your <span class="orange">recovery progress</span></u>?</b>',
-            // '<b class="taify">this app is for  <span>you </span></b>',
-            'Want to <u class="blue-ul yellow"><b>plan your recovery</b></u> or just<b><u class="orange-ul"> find out more </u></b>',
-            '<b class="taify">this app is for  <span>you </span></b>',
-            // 'Wondering what some <u class="blue-ul yellow"><b>Lingo or Phrases</b></u> used in a group means?',
-            // '<b class="taify">this app is for  <span>you </span></b>',
-            // '<div class="circle-bg"></div><u class="white-ul"><b><span class="ummi">Ummi</span></b></u> was created because <u class="yellow-ul lrg"><b>the tools</b></u> and <u class="yellow-ul lrg"><b class="yellow">the way they are taught</b></u> in groups <u class="blue-ul "><b>is great</b></u>',
-            // 'But <b class="yellow">remembering</b> them <u><b>can be hard</b></u>',
-            // '<div class="circle-bg"></div><u class="white-ul"><b><span class="ummi">Ummi</span></b></u> helps you <b><u class="blue-ul">find tools</u></b> that <b><u class="yellow">work for you,</u></b> and <b><u class="yellow">your journey</u></b>.<br />Making them <u class="blue-ul "><b>easily accessible</b></u> <u class="yellow-ul"><b>on your device</b></u>',
-            // '<u class="light-blue">Completely</u> <br /><b><u class="yellow-ul lrg">for free</b></u>',
+            'If you\'re <strong>looking</strong> for <u class="yellow-ul blue">information</u> about <strong><u class="orange-ul">Alcohol Recovery </u></strong>',
+            '<strong class="taify">this app is for <span>you</span</strong>',
+            'If you\'re <strong>learning</strong> <strong><u class="orange-ul">recovery tools</u></strong> <br />at groups using <br /><u class="blue-ul"><strong>ACT, CBT, DBT, REBT,</strong> or <strong>SMART</strong> therapies?</u>',
+            '<strong class="taify">this app is for <span>you </span></strong>',
+            // 'Looking to see <strong><u class="blue-ul yellow">which tools can help</u></strong> <strong><u class="blue-ul">in recovery?</u>?</strong>',
+            // '<strong class="taify">this app is for  <span>you </span></strong>',
+            // 'Want to <strong><u class="blue-ul yellow">track</u></strong> <strong><u class="blue-ul">your <span class="orange">recovery progress</span></u>?</strong>',
+            // '<strong class="taify">this app is for  <span>you </span></strong>',
+            'Want to <u class="blue-ul yellow"><strong>plan your recovery</strong></u> or just<strong><u class="orange-ul"> find out more </u></strong>',
+            '<strong class="taify">this app is for  <span>you </span></strong>',
+            // 'Wondering what some <u class="blue-ul yellow"><strong>Lingo or Phrases</strong></u> used in a group means?',
+            // '<strong class="taify">this app is for  <span>you </span></strong>',
+            // '<div class="circle-bg"></div><u class="white-ul"><strong><span class="ummi">Ummi</span></strong></u> was created because <u class="yellow-ul lrg"><strong>the tools</strong></u> and <u class="yellow-ul lrg"><strong class="yellow">the way they are taught</strong></u> in groups <u class="blue-ul "><strong>is great</strong></u>',
+            // 'But <strong class="yellow">remembering</strong> them <u><strong>can be hard</strong></u>',
+            // '<div class="circle-bg"></div><u class="white-ul"><strong><span class="ummi">Ummi</span></strong></u> helps you <strong><u class="blue-ul">find tools</u></strong> that <strong><u class="yellow">work for you,</u></strong> and <strong><u class="yellow">your journey</u></strong>.<br />Making them <u class="blue-ul "><strong>easily accessible</strong></u> <u class="yellow-ul"><strong>on your device</strong></u>',
+            // '<u class="light-blue">Completely</u> <br /><strong><u class="yellow-ul lrg">for free</strong></u>',
           ],
         },
         {
           title: "FEATURES:",
           icon: "HandymanIcon",
           content: [
-            '<b class="yellow">Explanations</b> of <b><u class="yellow-ul">Addiction Recovery</u> <u>tools </u></b>',
-            '<u class="yellow-ul yellow"><b>Scenarios</b></u> describing <u>when tools <b>could be useful</b></u>',
+            '<strong class="yellow">Explanations</strong> of <strong><u class="yellow-ul">Addiction Recovery</u> <u>tools </u></strong>',
+            '<u class="yellow-ul yellow"><strong>Scenarios</strong></u> describing <u>when tools <strong>could be useful</strong></u>',
             // 'Find tools <u>that work for you</u>.',
-            '<u><b class="yellow">Favourites</b></u> to <b>save tools</b> to <b><u class="yellow-ul light-blue">your own toolbox</u></b>',
+            '<u><strong class="yellow">Favourites</strong></u> to <strong>save tools</strong> to <strong><u class="yellow-ul light-blue">your own toolbox</u></strong>',
             // 'Easily to understand descriptions.',
-            '<u class="yellow-ul yellow"><b>Recovery timeline</b></u> covering the <b><u class="blue-ul">days before detox</u></b>, <b><u class="orange-ul light-blue">during detox</u></b>, and through the <b><u class="yellow-ul">first year of recovery</u></b>',
-            '<u class="yellow-ul yellow"><b>Private Days Counter</b></u> to <u><b>track recovery</b></u>',
-            '<u><b class="yellow">Alcohol Units Calculator</b></u> to help <u><b>plan recovery</b></u>',
-            '<u class="yellow-ul">Recovery <b class="yellow">Lingo &amp; Phrases</b> explained</u>',
-            '<u><b class="yellow">Wheel of Life</b></u> for keeping a <b><u class="yellow-ul">healthy life balance</u><b>',
-            '<u class="blue-ul"><b class="yellow">Quick Exit button.</b></u> <b><u class="yellow-ul">Leave fast</u></b> to Google.com<br /><b><u>Just in case it\'s needed</b></u>',
-            '<b class="yellow">Complete privacy</b> <u>you control</u>. <b class="light-blue">Erase <u class="yellow-ul">all data</u></b>, <b><u >instantly</u>, <u class="yellow-ul yellow">at anytime</u></b>',
+            '<u class="yellow-ul yellow"><strong>Recovery timeline</strong></u> covering the <strong><u class="blue-ul">days before detox</u></strong>, <strong><u class="orange-ul light-blue">during detox</u></strong>, and through the <strong><u class="yellow-ul">first year of recovery</u></strong>',
+            '<u class="yellow-ul yellow"><strong>Private Days Counter</strong></u> to <u><strong>track recovery</strong></u>',
+            '<u><strong class="yellow">Alcohol Units Calculator</strong></u> to help <u><strong>plan recovery</strong></u>',
+            '<u class="yellow-ul">Recovery <strong class="yellow">Lingo &amp; Phrases</strong> explained</u>',
+            '<u><strong class="yellow">Wheel of Life</strong></u> for keeping a <strong><u class="yellow-ul">healthy life balance</u><strong>',
+            '<u class="blue-ul"><strong class="yellow">Quick Exit button.</strong></u> <strong><u class="yellow-ul">Leave fast</u></strong> to Google.com<br /><strong><u>Just in case it\'s needed</strong></u>',
+            '<strong class="yellow">Complete privacy</strong> <u>you control</u>. <strong class="light-blue">Erase <u class="yellow-ul">all data</u></strong>, <strong><u >instantly</u>, <u class="yellow-ul yellow">at anytime</u></strong>',
             "",
           ],
         },
@@ -108,8 +108,8 @@ const strings = {
             content: [
               "How's it going?",
               "Recovery is tough work so if you're working at it, keep holding it down and stacking the wins.",
-              'Struggling?<br /><b>"Play the tape forward"</b><br /> helps some people to get out of a rut. ',
-              'It\'s in <a href="tools"><b>Lingo & Phrases</b></a><br /> below tools below.',
+              'Struggling?<br /><strong>"Play the tape forward"</strong><br /> helps some people to get out of a rut. ',
+              'It\'s in <a href="tools"><strong>Lingo & Phrases</strong></a><br /> below tools below.',
               "Stay strong and<br /> hang on in there.👊🏼",
             ],
           },
@@ -142,7 +142,7 @@ const strings = {
             "🥾Working hard on 🥾<br /> your recovery?🫶🏻<br /><br />🏋️‍♂️Stay strong🏋🏿‍♂️<br /><br /><u>🫵You are worth it💪🏼</u>",
             "👉Pushing through Recovery?<br /><br /> 🤜Keep crushing those🤛 <br />gremlins like a boss.😎",
             "⛐Struggling with<br /> your Recovery?🚘<br /><br />🫸🏻 Keep pushing 🏋️,<br /> the future you🫵<br /> 🤝🏻 will thank you for it.👊",
-            "⛐Grafting at your Recovery?🚘<br /><br /> <b>🏋️‍♂️Stay strong🏋🏿‍♂️.<br />👊You've got this.</b> 👊🏿",
+            "⛐Grafting at your Recovery?🚘<br /><br /> <strong>🏋️‍♂️Stay strong🏋🏿‍♂️.<br />👊You've got this.</strong> 👊🏿",
             "🏋🏿‍♂️Working your recovery?🏋🏿‍♂️<br /><br />💪 Keep bossing it like<br /> 🏆the champ you are 🏆",
             "😎Bossing your Recovery?🏋🏿‍♂️<br /><br />🏋🏿‍♂️ Stay strong🏋️‍♂️<br /> and<br />🏋🏿‍♂️ keep crushing it👌 ",
             "⛐Keeping it steady⛐<br /> 🚘in recovery?🚘<br /><br /><u>You're back again<br /></u>👊<u> so keep bossing it</u>👊🏾",
@@ -165,10 +165,10 @@ const strings = {
         </div>
       ),
       description: [
-        'These tools <u class="yellow-ul"><b>might not </b></u>work for<u><b class="yellow"> everbody.</b></u>',
-        // 'They <u>could work</u> for <b><u class="yellow">one person</u></b> and <u class="yellow-ul">not the next</u>.',
-        'But they <u><b>have worked</b></u> for <b><u class="yellow-ul">somebody</u></b>.',
-        "<u>Everbody's<br /> journey <br /></u><u><b class='yellow'>is different.</b></u>",
+        'These tools <u class="yellow-ul"><strong>might not </strong></u>work for<u><strong class="yellow"> everbody.</strong></u>',
+        // 'They <u>could work</u> for <strong><u class="yellow">one person</u></strong> and <u class="yellow-ul">not the next</u>.',
+        'But they <u><strong>have worked</strong></u> for <strong><u class="yellow-ul">somebody</u></strong>.',
+        "<u>Everbody's<br /> journey <br /></u><u><strong class='yellow'>is different.</strong></u>",
       ],
       content: [],
       cta: {
@@ -302,10 +302,10 @@ const strings = {
       url: "privacy",
       title: "We respect you<br />and your privacy",
       content: [
-        "Any personal data you provide to us is stored <b><u>only on your device.</u></b>",
+        "Any personal data you provide to us is stored <strong><u>only on your device.</u></strong>",
         "You can remove the data at anytime.",
         "Any data sent externally of your device is encrypted and anonymised so it cannot be used to identify you. This data is for analytics and is used to improve the app.",
-        "<b><u>We will never sell your data.</u></b>",
+        "<strong><u>We will never sell your data.</u></strong>",
       ],
       btnLabel: "",
       cta: {
@@ -334,7 +334,7 @@ const strings = {
         btnLabel: "Wallpapers",
         title: "Motivational Wallpapers",
         content: [
-          'View our <b>gallery of motivational wallpapers</b> and <b class="yellow">download them for free</b> straight to your device.',
+          'View our <strong>gallery of motivational wallpapers</strong> and <strong class="yellow">download them for free</strong> straight to your device.',
         ],
         btn: {
           label: {
@@ -353,7 +353,7 @@ const strings = {
         title: "Manage your data",
         content: [
           "Any data you provide is stored<br /> only on your device.<br />You can remove the data at anytime.",
-          "<b><u>We will never sell your data.</u></b>",
+          "<strong><u>We will never sell your data.</u></strong>",
         ],
       },
     },
@@ -381,7 +381,7 @@ const strings = {
           <p>Uncheck the box next to a feature to hide it everywhere in the app.</p>\
           <p>Your data is not affected.</p>\
           <p>\
-            To clear your data, use the <b>"Clear your data"</b> button at the bottom of this screen.\
+            To clear your data, use the <strong>"Clear your data"</strong> button at the bottom of this screen.\
           </p>',
         },
       },
@@ -421,12 +421,12 @@ const strings = {
       content: [
         "The timeline provides support information describing the emotional and physical recovery process. ",
         "Everybody is different so not everyone will experience the same symptoms during the process.",
-        "<b>Scroll down to explore the timeline</b>",
+        "<strong>Scroll down to explore the timeline</strong>",
       ],
       confirm: {
         title: "Detox &amp; Recovery Timeline",
         instruction:
-          '<p>The information provided in the Recovery Timeline is for <u><b>support purposes only</b></u> and should not be considered as <b><u>advice</u></b>. </p><p>If you are seeking <b><u>medical or recovery advice</u></b> please consult a qualified professional such as a <b><u class="yellow-ul">key worker or medical professional</u></b>.</p>',
+          '<p>The information provided in the Recovery Timeline is for <u><strong>support purposes only</strong></u> and should not be considered as <strong><u>advice</u></strong>. </p><p>If you are seeking <strong><u>medical or recovery advice</u></strong> please consult a qualified professional such as a <strong><u class="yellow-ul">key worker or medical professional</u></strong>.</p>',
         confirmBtnLabel: "I understand <br />let's go",
         cancelBtnLabel: "Get me <br />out of here",
       },

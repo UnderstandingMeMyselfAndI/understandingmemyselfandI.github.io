@@ -24,7 +24,7 @@ body section.activity-privacy-policy {
   width: 100%;
   min-height: 100vh;
 
-  background: var(--background-gray-trans-90);
+  background: var(--surface-primary);
   color: var(--primary);
   text-shadow: none;
   text-align: left;
@@ -40,28 +40,7 @@ body section.activity-privacy-policy {
     margin: 0 auto;
   }
 
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6,
-  section {
-    text-shadow: none;
-    color: var(--primary);
-  }
 
-  h1 {
-    font-size: variables.$h2_size;
-  }
-
-  h2 {
-    font-size: variables.$h3_size;
-  }
-
-  h3 {
-    font-size: variables.$h4_size;
-  }
 
   .last-updated {
     font-size: variables.$date_size;
@@ -113,7 +92,7 @@ section.your-privacy {
     box-shadow: var(--text-shadow-dark);
 
     &::after {
-      outline: 1px solid var(--blue-light);
+      outline: 1px solid var(--secondary);
       position: absolute;
       content: '';
       width: 100%;

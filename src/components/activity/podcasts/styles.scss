@@ -14,7 +14,7 @@ section.podcasts {
   }
 
   .podcast:nth-child(even) a {
-    text-decoration-color: var(--blue-light);
+    text-decoration-color: var(--secondary);
     text-decoration-thickness: 6px;
   }
 }
@@ -51,15 +51,15 @@ section.podcasts {
       z-index: 10;
       width: 40px;
       height: 40px;
-      fill: var(--orange);
+      fill: var(--keyline);
 
-      // stroke: var(--orange);
+      // stroke: var(--keyline);
       svg {
         width: 100%;
         height: 100%;
 
-        // fill: var(--orange);
-        // stroke: var(--orange);
+        // fill: var(--keyline);
+        // stroke: var(--keyline);
         path {
           box-shadow: var(--text-shadow-dark);
         }

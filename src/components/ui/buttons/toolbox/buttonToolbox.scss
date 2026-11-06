@@ -26,11 +26,11 @@
   }
 
   &.active {
-    color: var(--orange);
+    color: var(--keyline);
     transition: color var(--transition);
 
     svg {
-      fill: var(--orange);
+      fill: var(--keyline);
       transition: fill var(--transition);
     }
   }

@@ -55,13 +55,13 @@ div.search-lingo-wrap {
     background: none;
     border: none;
     border-radius: var(--border-radius);
-    border: 1px solid var(--blue-light-trans-30);
+    border: 1px solid var(--keyline);
     outline: none;
     cursor: pointer;
     padding: 0.25rem 0.5rem;
 
     &.viewed {
-      border: 1px solid var(--grey-trans-50);
+      border: 1px solid var(--keyline-visited);
     }
 
     &::after {

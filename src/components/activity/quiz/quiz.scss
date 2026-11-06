@@ -29,7 +29,7 @@ body div.main section.activity-quiz {
     content: ' ';
     width: 100%;
     height: 100%;
-    background: var(--background-main);
+    background: var(--surface-primary);
     left: 0;
     top: 0;
     z-index: -1;
@@ -63,7 +63,7 @@ body div.main section.activity-quiz {
       top: 1.5rem;
       left: 1rem;
       z-index: 9999999;
-      background: var(--grey-dark-trans-30);
+      background: var(--surface-secondary);
       color: var(--primary);
       border: 1px solid var(--primary);
       padding: 0.5rem 1rem;
@@ -76,7 +76,7 @@ body div.main section.activity-quiz {
       box-shadow: none;
 
       &:hover {
-        background: var(--grey-dark-trans-30);
+        background: var(--surface-secondary);
         transform: translateY(-1px);
       }
 
@@ -103,7 +103,7 @@ body div.main section.activity-quiz {
         }
 
         .back-btn {
-          background: var(--orange-trans-70);
+          background: var(--accent-alt);
           border: none;
           outline: none;
           box-shadow: none;
@@ -115,7 +115,7 @@ body div.main section.activity-quiz {
           transition: all 0.2s;
 
           &:hover {
-            background: var(--orange-trans-80);
+            background: var(--accent-alt);
           }
         }
       }
@@ -142,7 +142,7 @@ body div.main section.activity-quiz {
             font-size: 1.5rem;
             font-weight: 800;
             font-variation-settings: 'wght' 800;
-            color: var(--orange);
+            color: var(--keyline);
 
             &:first-child {
               align-items: flex-start;
@@ -477,7 +477,7 @@ body div.main section.activity-quiz {
       h2 {
         font-size: 2rem;
         color: var(--primary);
-        text-decoration: underline 6px var(--orange-trans-40);
+        text-decoration: underline 6px var(--accent);
         text-decoration-thickness: 0.55em; //45%; ems used for iOS devices
         text-underline-offset: -0.355em; // must use em for iOS
         text-decoration-skip-ink: none;
@@ -547,7 +547,7 @@ body div.main section.activity-quiz {
                 font-weight: 800;
                 font-variation-settings: 'wght' 800;
                 font-variation-settings: 'wght' 800;
-                color: var(--orange);
+                color: var(--keyline);
               }
             }
           }
@@ -555,7 +555,7 @@ body div.main section.activity-quiz {
 
         h3 {
           font-size: 2rem;
-          color: var(--blue-light);
+          color: var(--secondary);
           font-weight: 600;
           font-variation-settings: 'wght' 600;
           font-variation-settings: 'wght' 600;
@@ -593,7 +593,7 @@ body div.main section.activity-quiz {
           border-radius: 8px;
           color: var(--blue);
           transition: all 0.5s ease;
-          background: var(--orange);
+          background: var(--keyline);
           opacity: 0.85;
           z-index: -1;
         }

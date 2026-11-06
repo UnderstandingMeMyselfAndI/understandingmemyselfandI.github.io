@@ -84,7 +84,7 @@
     padding: 16px 20px;
     border-radius: 6px;
     width: 100%;
-    background-color: var(--grey-dark-trans-20);
+    background-color: var(--surface-secondary);
     transition: all 0.2s ease;
     position: relative;
 
@@ -95,7 +95,7 @@
       left: 0;
       width: 100%;
       height: 100%;
-      border: 1px solid var(--orange);
+      border: 1px solid var(--keyline);
       border-radius: 6px;
       background-color: transparent;
       opacity: 0;
@@ -110,7 +110,7 @@
       left: 0;
       width: 100%;
       height: 100%;
-      border: 1px solid var(--orange);
+      border: 1px solid var(--keyline);
       border-radius: 6px;
       background-color: transparent;
       opacity: 0;
@@ -171,7 +171,7 @@
     &::after {
       border: 1px solid var(--primary);
       box-shadow: var(--box-shadow-orange);
-      background: var(--orange);
+      background: var(--keyline);
       opacity: 1;
       transition: all 0.3s ease-in-out;
     }
@@ -201,7 +201,7 @@
         transform: translate(-50%, -50%);
         border-radius: 50%;
         border-width: 4px;
-        background-color: var(--primary);
+        background-color: var(--surface-primary);
         opacity: 1;
         transition: all 0.2s ease;
       }
@@ -213,9 +213,9 @@
 
     &::after {
       opacity: 0.6;
-      border: 1px solid var(--grey-dark);
+      border: 1px solid var(--keyline);
       transition: all 0.3s ease-in-out;
-      background: var(--orange-dark);
+      background: var(--accent);
     }
 
     .answer-text {
@@ -236,17 +236,17 @@
     }
 
     &::after {
-      border: 1px solid var(--grey-dark-trans-50);
+      border: 1px solid var(--keyline-trans-50);
       box-shadow: var(--box-shadow-dark);
 
-      background: var(--orange-dark);
+      background: var(--accent-alt);
       opacity: 1;
       transition: all 0.3s ease-in-out;
     }
 
     &::before {
       border: 1px solid var(--grey80Trans);
-      background: var(--grey-dark-trans-40);
+      background: var(--surface-secondary);
       opacity: 0.45;
       z-index: 2;
       transition: all 0.3s ease-in-out;
@@ -285,12 +285,12 @@
 
   /* Correct answer after submit */
   .option.correct-answer {
-    background-color: var(--orange-dark);
+    background-color: var(--accent-alt);
     border-color: var(--primary);
 
     &::after {
-      background: var(--orange-trans-20);
-      outline-color: var(--orange);
+      background: var(--accent-alt);
+      outline-color: var(--keyline);
       box-shadow: var(--box-shadow-light);
       opacity: 0.2;
     }
@@ -306,7 +306,7 @@
         width: 50%;
         height: 50%;
         opacity: 1;
-        background-color: var(--primary);
+        background-color: var(--surface-primary);
       }
     }
   }
@@ -326,12 +326,12 @@
     font-variation-settings: "wght" 800;
 
     &::after {
-      background-color: var(--orange);
+      background-color: var(--keyline);
       opacity: 1;
     }
 
     &::before {
-      background-color: var(--background-main);
+      background-color: var(--surface-primary);
       opacity: 0.6;
     }
 
@@ -341,7 +341,7 @@
       }
 
       &::before {
-        background-color: var(--orange);
+        background-color: var(--keyline);
       }
     }
   }
@@ -431,7 +431,7 @@
     border-radius: 8px;
     cursor: pointer;
     transition: background-color 0.2s ease;
-    background-color: var(--orange-trans-90);
+    background-color: var(--accent-alt);
     position: relative;
 
     &::after {
@@ -443,7 +443,7 @@
       height: 100%;
       border-radius: 8px;
       transition: all 0.5s ease;
-      background: var(--orange-trans-80);
+      background: var(--accent-alt);
 
       opacity: 1;
       z-index: -1;
@@ -465,10 +465,10 @@
   }
 
   .submit-button {
-    background-color: var(--grey-dark-trans-50);
+    background-color: var(--surface-secondary);
 
     &::after {
-      background: var(--orange);
+      background: var(--keyline);
       opacity: 0.85;
     }
   }
@@ -478,10 +478,10 @@
     color: var(--primary);
     box-shadow: var(--box-shadow);
     cursor: pointer;
-    background-color: var(--orange-trans-90);
+    background-color: var(--accent-alt);
 
     &::after {
-      background: var(--orange-trans-90);
+      background: var(--accent-alt);
       opacity: 1;
     }
 

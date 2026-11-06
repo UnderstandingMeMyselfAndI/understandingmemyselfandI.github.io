@@ -86,7 +86,7 @@ div.AccordionRoot {
               position: relative;
               height: fit-content;
               width: fit-content;
-              color: var(--primary);
+              color: var(--text-primary);
               margin-right: 2px;
               text-wrap-style: pretty;
               text-align: center;
@@ -98,13 +98,13 @@ div.AccordionRoot {
             opacity: 0;
             position: absolute;
             right: 0.3rem;
-            top: 0.3rem;
-            width: 20px;
-            height: 20px;
+            top: 0rem;
+            width: 30px;
+            height: 30px;
 
             svg {
-              fill: var(--orange);
-              stroke: var(--blue);
+              fill: var(--accent);
+              // stroke: var(--blue);
             }
 
             &.active {
@@ -122,12 +122,19 @@ div.AccordionRoot {
           left: 0;
           z-index: -1;
           opacity: 0.7;
-          background-color: var(--blue);
+          background-color: var(--surface-primary);
           border-radius: var(--border-radius);
-          outline: 2px solid var(--grey-trans-60);
-          border-top: 1px solid var(--grey-trans-80);
-          border-left: 1px solid var(--grey-trans-40);
+          outline: 2px solid var(--keyline);
+          border-right: 2px solid transparent;
+          border-left: 2px solid transparent;
           box-shadow: var(--box-shadow-wide);
+        }
+
+        &.active::after {
+
+          border-right: 2px solid var(--accent);
+          border-left: 2px solid var(--accent);
+
         }
       }
 
@@ -152,7 +159,7 @@ div.AccordionRoot {
       align-content: center;
 
       p {
-        color: var(--primary);
+        color: var(--text-primary);
         font-size: variables.$h3_size;
         font-weight: 600;
         font-variation-settings: "wght" 600;

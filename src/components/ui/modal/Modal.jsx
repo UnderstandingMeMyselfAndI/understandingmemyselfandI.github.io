@@ -27,22 +27,24 @@ const Modal = ({
 
   return (
     <div className={"modal" + (classes && classes.length > 0 ? " " + classes.join(" ") : "")}>
-      <div className='modal__inner'>
-        <div className='modal__title'>
-          <h4>{title}</h4>
-        </div>
-        {instruction && <div className='modal__instruction'>{instruction}</div>}
-        {children && <div className='modal__content'>{children}</div>}
-        <div className='modal__actions'>
-          {showConfirm && (
-            <ButtonSimple
-              label={confirmLabel}
-              handleClick={handleConfirm}
-              classes={["confirm"]}
-              disabled={confirmDisabled}
-            />
-          )}
-          {showCancel && <ButtonSimple label={cancelLabel} handleClick={handleCancel} classes={["cancel"]} />}
+      <div className='modal__wrap'>
+        <div className='modal__inner'>        
+          <div className='modal__title'>
+            <h4>{title}</h4>
+          </div>
+          {instruction && <div className='modal__instruction'>{instruction}</div>}
+          {children && <div className='modal__content'>{children}</div>}
+           {(showConfirm || showCancel) && (<div className='modal__actions'>
+            {showConfirm && (
+              <ButtonSimple
+                label={confirmLabel}
+                handleClick={handleConfirm}
+                classes={["confirm"]}
+                disabled={confirmDisabled}
+              />
+            )}
+            {showCancel && <ButtonSimple label={cancelLabel} handleClick={handleCancel} classes={["cancel"]} />}
+          </div>)}
         </div>
       </div>
     </div>

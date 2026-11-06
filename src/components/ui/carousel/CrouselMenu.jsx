@@ -91,7 +91,7 @@ const AccordionItemWithEffects = ({ item, index, expanded, handleChange, config 
 
     return {
       position: 'relative',
-      backgroundColor: 'var(--background-main)',
+      backgroundColor: 'var(--surface-primary)',
       --box-shadow: '0 4px 20px rgba(0, 0, 0, 0.15)',
       // maxHeight: "calc(90vh - 40px)",
       // minHeight: "100%",

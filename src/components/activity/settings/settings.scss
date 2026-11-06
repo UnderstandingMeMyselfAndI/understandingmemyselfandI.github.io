@@ -50,7 +50,7 @@ body section#settings.activity-settings {
       text-wrap-style: balance;
 
       &:has(label) {
-        border-bottom: 1px solid var(--grey-light-trans-10);
+        border-bottom: 1px solid var(--secondary);
       }
 
       &:last-child {
@@ -59,7 +59,7 @@ body section#settings.activity-settings {
 
       &:has(.feature-active) {
         .settings__group-title {
-          color: var(--orange);
+          color: var(--keyline);
           transition: color var(--transition);
         }
       }
@@ -91,7 +91,7 @@ body section#settings.activity-settings {
         color: var(--primary);
 
         .settings__group-title {
-          color: var(--orange);
+          color: var(--keyline);
           transition: color var(--transition);
         }
 

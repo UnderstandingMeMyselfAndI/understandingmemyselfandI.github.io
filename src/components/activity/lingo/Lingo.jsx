@@ -140,9 +140,9 @@ const Lingo = () => {
             style={{ height: listHeight + 'px' }}>
             <SearchField handleClick={handleClick} ref={listRef} />
           </div>
-          <div className={'lingo-list-btn' + (showAll ? ' expand' : ' collapse')} onClick={handleExpandClick}>
+          <button className={'lingo-list-btn' + (showAll ? ' expand' : ' collapse')} onClick={handleExpandClick}>
             {showAll ? 'HIDE LINGO' : 'SHOW ALL LINGO'}
-          </div>
+          </button>
         </div>
       </section>
     </>

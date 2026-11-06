@@ -10,7 +10,7 @@
 }
 
 body section.activity-introduction {
-  color: var(--primary);
+  color: var(--on-secondary);
   flex-flow: column wrap;
   row-gap: 0rem;
   justify-content: flex-start;
@@ -36,6 +36,11 @@ body section.activity-introduction {
     position: relative;
     max-width: var(--max-width);
     margin: 0 auto;
+
+    h1 {
+      font-size: variables.$lrg_title_size;
+      color: var(--on-primary);
+    }
   }
 
   .notinstalled {
@@ -69,19 +74,15 @@ body section.activity-introduction {
   h1,
   &__st {
     padding: 0;
-    // width: 100%;
-    // max-width: none;
     line-height: 1.3;
     text-transform: uppercase;
     margin: 0 auto;
     text-align: left;
-    font-weight: 400;
-    font-variation-settings: 'wght' 400;
+    font-weight: 800;
+    font-variation-settings: 'wght' 800;
   }
 
-  h1 {
-    font-size: variables.$lrg_title_size;
-  }
+
 
   h2 {
     text-align: left;
@@ -101,7 +102,7 @@ body section.activity-introduction {
     font-weight: 500;
     font-variation-settings: 'wght' 500;
     padding-left: 0.5rem;
-    outline: 1px solid var(--grey-light-trans-10);
+    outline: 1px solid var(--keyline);
     position: relative;
 
     &::after {
@@ -111,7 +112,7 @@ body section.activity-introduction {
       top: 0;
       width: 90%;
       height: 100%;
-      outline: 1px solid var(--yellow);
+      outline: 1px solid var(--accent-alt);
       transform: rotate(1.5deg) scale(1.05);
       opacity: 0.3;
     }
@@ -129,7 +130,7 @@ body section.activity-introduction {
   color: var(--yellow);
   width: auto;
   text-decoration: underline;
-  text-decoration-color: var(--blue-light-trans-50);
+  text-decoration-color: var(--on-secondary);
   text-decoration-thickness: 0.55em; //45%; ems used for iOS devices
   text-underline-offset: -0.355em; // must use em for iOS
   text-decoration-skip-ink: none;
@@ -137,7 +138,7 @@ body section.activity-introduction {
   // position: relative;
 
   span {
-    color: var(--primary);
+    color: var(--text-primary);
   }
 
   &::after {
@@ -146,7 +147,7 @@ body section.activity-introduction {
     width: 65%;
     aspect-ratio: 1/1;
     border-radius: 50%;
-    border: 3px solid var(--blue-light);
+    border: 3px solid var(--keyline);
     top: 50%;
     left: 50%;
     opacity: 0.1;
@@ -160,8 +161,8 @@ body section.activity-introduction {
     width: 35%;
     aspect-ratio: 1/1;
     border-radius: 50%;
-    border: 12px solid var(--orange-trans-90);
-    background-color: var(--blue-dark-90);
+    border: 12px solid var(--outline);
+    background-color: var(--surface-secondary);
     top: 50%;
     left: 50%;
     opacity: 0.25;

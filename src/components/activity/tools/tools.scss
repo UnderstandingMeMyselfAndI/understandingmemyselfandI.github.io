@@ -12,7 +12,7 @@ body .activity-recovery-tools-cta {
 }
 
 // .acronym-tools {
-//   background: var(--blue-trans-20);
+//   background: var(--secondary);
 // }
 
 // body #the-tools .tools-description {
@@ -57,7 +57,7 @@ body section#the-tools {
   .tools {
     position: relative;
     padding: var(--gutters);
-    width: 100%;
+    width: calc(100% - var(--gutters)*2);
 
     header {
       width: 100%;
@@ -81,11 +81,11 @@ body section#the-tools {
         text-align: left;
         width: 100%;
         font-size: variables.$h1_size;
-        color: var(--primary);
+        color: var(--text-primary);
         transition: color 0.2s var(--transition-ease);
 
         &.your-tools {
-          color: var(--orange);
+          color: var(--keyline);
           transition: color 0.2s var(--transition-ease);
         }
       }

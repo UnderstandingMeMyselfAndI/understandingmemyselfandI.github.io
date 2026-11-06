@@ -49,9 +49,9 @@ const Introduction = () => {
         <div className='introduction__inner'>
           <h1 style={{ fontSize: '68px' }}>
             {(!isInstalled || (isInstalled && vc < curiousThreshold)) && (
-              <b>
+              
                 <u>{content?.title}</u>
-              </b>
+              
             )}
 
             {isInstalled && vc >= curiousThreshold && (

@@ -97,7 +97,7 @@
       min-width: 120px;
 
       &.yes-btn {
-        background-color: #ffffff;
+        background-color: var(--surface-primary);
         color: #000000;
 
         &:hover {

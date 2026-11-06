@@ -61,7 +61,7 @@
     z-index: 7501;
 
     svg {
-      fill: #fff;
+      fill: var(--on-primary);
     }
 
     input[type='checkbox'] {
@@ -89,7 +89,7 @@
       padding: 0;
       width: 40px;
       height: 3px;
-      background-color: #fff;
+      background-color: var(--on-primary);
       display: block;
       border-radius: 3px;
       transition: all 0.4s ease-in-out;
@@ -204,7 +204,7 @@
     li.strikethrough {
       user-select: none;
 
-      color: var(--grey);
+      color: var(--text-disabled);
       position: relative;
 
       .register::after {
@@ -217,8 +217,8 @@
         top: 0;
         left: 0;
         font-size: variables.$micro_size;
-        color: var(--primary);
-        background-color: var(--grey);
+        color: var(--text-primary);
+        background-color: var(--surface-primary);
         padding: 0.1rem 0.25rem;
         font-weight: 600;
         font-variation-settings: 'wght' 600;
@@ -227,23 +227,23 @@
 
     li {
       font-size: variables.$menu_size;
-      font-family: variables.$font_family;
+
       font-weight: variables.$menu_weight;
       font-variation-settings: 'wght' variables.$menu_weight;
       text-align: right;
-      color: var(--grey-med);
+      color: var(--on-secondary);
       padding: 0.65rem 1.5rem 0.65rem 1.5rem;
 
       margin: 0;
       width: fit-content;
-      background: var(--primary);
+      background: var(--surface-primary);
       height: fit-content;
       outline: none;
       border: none;
       box-shadow: none;
       border-image: none;
       border-image-width: 0;
-      border-bottom: 1px solid var(--grey-light);
+      border-bottom: 1px solid var(--keyline);
 
       .loginRegister {
         width: 100%;
@@ -253,7 +253,7 @@
         .register::after {
           content: '/';
           margin-left: 0.75rem;
-          color: var(--grey);
+          color: var(--on-primary);
         }
       }
     }
@@ -273,9 +273,9 @@
       top: 0;
       left: 0;
       font-size: variables.$micro_size;
-      color: var(--primary);
-      background-color: var(--orange);
-      padding: 0.1rem 0.25rem;
+      color: var(--on-secondary);
+      background-color: var(--surface-secondary);
+      padding: 0.05rem 0.25rem;
       font-weight: 600;
       font-variation-settings: 'wght' 600;
     }
@@ -289,7 +289,7 @@
 
   .soon {
     text-decoration: line-through;
-    color: var(--grey-dark-trans-30);
+    color: var(--text-primary-trans-30);
 
     &::before {
       content: 'soon';

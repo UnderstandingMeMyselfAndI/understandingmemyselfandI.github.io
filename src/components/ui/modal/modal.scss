@@ -15,12 +15,13 @@ body #root .modal {
     align-items: center;
     z-index: 15601;
     padding: var(--gutters);
+    color: var(--on-primary);
 
 
     h4 {
         margin: 0;
         padding: 0;
-        // outline: 1px solid grey;vvvvvvvvvvvv
+        color: var(--on-primary);
         text-align: center;
         text-wrap-style: balance;
     }
@@ -31,20 +32,20 @@ body #root .modal {
         left: 0;
         opacity: 1;
         z-index: -3;
-        opacity: 0.85;
-        background: var(--background-grey);
+        opacity: 0.35;
+        background: var(--background);
         width: 100%;
         height: 100%;
         content: "";
     }
 
-    &__inner {
-        padding: 0;
+    &__wrap {
+
         position: relative;
-        width: 100%;
+
         margin: 0 auto;
         height: fit-content;
-        width: var(--inner-width-modal);
+
         max-width: var(--max-inner-width-modal);
         display: flex;
         flex-flow: column nowrap;
@@ -52,16 +53,17 @@ body #root .modal {
         align-items: center;
         text-align: center;
         row-gap: 1rem;
-        padding: var(--gutters);
-        // outline: 1px solid var(--grey-trans-60);
+        padding: calc(var(--gutters) * 2);
+        color: var(--on-primary);
+
 
         &::before {
             position: absolute;
             top: 0;
             left: 0;
-            opacity: 0.25;
+            opacity: 1;
             z-index: -1;
-            background: var(--background-main);
+            background: var(--surface-primary);
             width: 100%;
             height: 100%;
             content: "";
@@ -72,103 +74,43 @@ body #root .modal {
             top: 0;
             left: 0;
             z-index: -2;
-
             background: var(--background);
             width: 100%;
             height: 100%;
             content: "";
+            box-shadow: var(--box-shadow);
         }
 
-        // &::after {
-        //     content: '';
-        //     position: absolute;
-        //     z-index: -1;
-        //     top: 0;
-        //     left: 0;
-        //     width: 100%;
-        //     height: 100%;
-        //     opacity: 0.5;
-        //     background: var(--background-main);
-        // }
     }
 
-    // &__wrap {
-    //     text-align: center;
-    //     display: flex;
-    //     flex-flow: column nowrap;
-    //     top: 0;
-    //     left: 0;
-    //     width: 100%;
-    //     max-width: var(--max-width);
-    //     padding: 0;
-    //     margin: 0;
-    //     min-height: 260px;
-    //     justify-content: space-between;
-    //     row-gap: 1.5rem;
-
-    //     /* iOS Safari specific positioning */
-    //     @supports (-webkit-touch-callout: none) {
-    //         position: fixed;
-    //     }
-
-    //     .backdrop {
-    //         z-index: -1;
-    //         position: absolute;
-    //     }
-    // }
-
-    &__title {
-        font-size: variables.$h3_size;
-        font-weight: 300;
-        font-variation-settings: "wght" 300;
-        color: var(--primary);
-        text-align: left;
-        width: 100%;
-        min-height: 60px;
-        align-items: center;
-        justify-content: flex-start;
-        display: flex;
-    }
-
-    &__overlay {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-
-        // width: 100dvw;
+    &__inner {
         display: flex;
         flex-flow: column wrap;
-        align-content: center;
         align-items: center;
         justify-content: center;
-        background: var(--blue);
+        gap: 2rem;
+        padding: 0 var(--gutters);
 
-        &::after {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            top: 0;
-            left: 0;
-            content: "";
+    }
 
-            background: var(--background-main);
-            z-index: -1;
-            opacity: 0.35;
+    &__title {
+
+        width: calc(100% - 4px);
+        align-items: center;
+        justify-content: center;
+        display: flex;
+
+        // border-right: 2px solid var(--accent);
+
+        h4 {
+            text-align: center;
+            padding: 0 0 1rem 0; // width: 100%;
+            border-bottom: 2px solid var(--accent);
+            border-radius: var(--border-radius-sml);
         }
     }
 
-    h3 {
-        // flex: 1;
-        width: 100%;
-        height: fit-content;
-    }
 
-    &__header {
-        // flex: 1;
-        width: 100%;
-    }
 
     /* iOS Safari specific fixes */
     @supports (-webkit-touch-callout: none) {
@@ -188,11 +130,11 @@ body #root .modal {
         align-items: center;
         overflow-y: scroll;
         overflow-x: hidden;
-        background: var(--grey-trans-10);
 
         text-align: left;
         text-wrap-style: balance;
         line-height: 1.3;
+
 
         p {
             margin: 0;
@@ -234,7 +176,7 @@ body #root .modal {
 
         button.btn.confirm {
             background: transparent;
-            outline: 1px solid var(--grey-med-trans-40);
+            outline: 1px solid var(--keyline-trans-40);
             width: fit-content;
             text-align: center;
             justify-content: center;
@@ -254,7 +196,7 @@ body #root .modal {
             width: 50%;
             background: transparent;
             justify-content: center;
-            outline: 1px solid var(--grey-light-trans-30);
+            outline: 1px solid var(--secondary);
             padding: 1rem 1.25rem;
 
             /* iOS specific */
@@ -268,17 +210,14 @@ body #root .modal {
 
 }
 
-@media (width >=768px) {
+@media (width >=variables.$breakpoint-mobile) {
     body .modal {
-        &__inner {
+        &__wrap {
             // outline: 1px solid grey;
+            // width: var(--inner-width-modal);
             max-height: var(--max-inner-height);
-            border-radius: var(--border-radius);
-            box-shadow: var(--box-shadow-wide), var(--box-shadow);
 
-            &::after {
-                border-radius: var(--border-radius);
-            }
+
         }
     }
 }

@@ -1,6 +1,5 @@
 import { useRef, useEffect, useLayoutEffect, useCallback, useMemo } from "react"
 import Skeleton from "@mui/material/Skeleton"
-// import HandymanIcon from "@mui/icons-material/Handyman"
 import IconHandyman from "@icons/IconHandyman"
 import PropTypes from "prop-types"
 import parse from "html-react-parser"
@@ -23,9 +22,7 @@ const useScrollEffects = (config = DEFAULT_CONFIG, scrollContainer = null) => {
   const rafId = useRef(null)
   const isActive = useRef(false)
 
-  const calculateEffectsRef = useRef(null)
-
-  const calculateEffects = () => {
+  const calculateEffects = useCallback(() => {
     if (!isActive.current) return
 
     const container = scrollContainer?.current || window
@@ -74,18 +71,14 @@ const useScrollEffects = (config = DEFAULT_CONFIG, scrollContainer = null) => {
       item.element.style.transform = `scale(${scale})`
     })
 
-    rafId.current = requestAnimationFrame(() => calculateEffectsRef.current?.())
-  }
-
-  useEffect(() => {
-    calculateEffectsRef.current = calculateEffects
-  })
+    rafId.current = requestAnimationFrame(calculateEffects)
+  }, [config, scrollContainer])
 
   const start = useCallback(() => {
     if (isActive.current) return
     isActive.current = true
-    rafId.current = requestAnimationFrame(() => calculateEffectsRef.current?.())
-  }, [])
+    rafId.current = requestAnimationFrame(calculateEffects)
+  }, [calculateEffects])
 
   const stop = useCallback(() => {
     isActive.current = false
@@ -346,8 +339,8 @@ const MenuCarousel = ({ data, filterIDs, showFavourites, handleClick, descriptio
           registerItem={registerItem}
           unregisterItem={unregisterItem}
           style={{ marginBottom: "4px" }}>
-          <div className={"carousel-item" + (isSelected ? " selected" : "")} onClick={handleClick(item.id)}>
-            <div className='AccordionItem inner item' style={{ cursor: "pointer" }}>
+          <div className={"carousel-item" + (isSelected ? " selected" : "") + (isSelected ? " active" : "")} style={{ cursor: "pointer" }} onClick={handleClick(item.id)}>
+            <div className={`AccordionItem inner item `}>
               <div className='title' aria-controls={`Accronym-${index}-content`} id={`panel${item?.id}-header`}>
                 {showFavourites && <IconHandyman className={"icon" + (isSelected ? " active" : "")} />}
 

@@ -65,7 +65,7 @@ body .main section.activity-acronym-explained {
       position: absolute;
       top: 0;
       left: 0;
-      opacity: 0.3;
+      opacity: 0.19;
       z-index: -1;
       background-image: url(list.nth($bg-images, $bg-image-pos));
       background-position: 50% 50%;
@@ -81,7 +81,7 @@ body .main section.activity-acronym-explained {
       left: 0;
       opacity: 0.9;
       z-index: -2;
-      background: var(--background);
+      background: var(--surface-secondary);
       width: 100%;
       height: 100%;
       content: "";
@@ -92,11 +92,11 @@ body .main section.activity-acronym-explained {
       position: relative;
       position: relative;
       margin: 0;
-      border-bottom: 2px solid var(--grey-dark-trans-20);
-      background-color: var(--blue-dark-trans-20);
+      // border-bottom: 1px solid var(--keyline);
+
 
       padding: 0.5rem 0.75rem;
-      width: 100%;
+      width: calc(100% - 1.5rem);
       height: 100px;
 
       &::after {
@@ -105,8 +105,8 @@ body .main section.activity-acronym-explained {
         left: 0;
         opacity: 0.75;
         z-index: -1;
-        border-bottom: 3px solid var(--grey-dark-trans-20);
-        background-color: var(--grey-dark-trans-30);
+        border-bottom: 1px solid var(--keyline);
+        background-color: var(--surface-primary);
         width: 100%;
         height: 100%;
         content: "";
@@ -123,15 +123,16 @@ body .main section.activity-acronym-explained {
       align-items: center;
       gap: 0.5rem;
       transform: translate(-15%, -50%);
-      color: var(--orange-dark);
+      color: var(--text-disabled);
       font-weight: 600;
       font-size: variables.$sml_size;
       font-variation-settings: "wght" 600;
       text-align: left;
+      transition: color var(--transition);
 
       div {
         transition: color var(--transition);
-        color: var(--grey-light-trans-20);
+        color: var(--text-disabled);
       }
 
       span {
@@ -144,20 +145,20 @@ body .main section.activity-acronym-explained {
 
         svg {
           transition: fill var(--transition);
-          fill: var(--grey-light-trans-20);
+          fill: var(--text-disabled);
         }
       }
 
       &.active {
         div {
           transition: color var(--transition);
-          color: var(--orange-dark);
+          color: var(--accent);
         }
 
         .icon {
           svg {
             transition: fill var(--transition);
-            fill: var(--orange-dark);
+            fill: var(--accent);
           }
         }
       }
@@ -178,6 +179,7 @@ body .main section.activity-acronym-explained {
       text-align: left;
       text-decoration: none !important;
       text-transform: uppercase;
+      color: var(--on-primary);
 
       &.long {
         font-size: variables.$lrg_size;
@@ -189,12 +191,11 @@ body .main section.activity-acronym-explained {
     }
 
     &__content {
-      position: static;
+
       position: relative;
-      flex: 1;
+      flex: 1 1 0;
       margin: 0;
       padding: 0 0.75rem;
-      width: 100%;
       overflow-x: hidden;
       overflow-y: scroll;
       font-size: variables.$default_size;
@@ -211,13 +212,12 @@ body .main section.activity-acronym-explained {
 
       &::-webkit-scrollbar-thumb {
         border-radius: 2px;
-        background: var(--blue-trans-60);
+        background: var(--secondary);
       }
+
+
     }
 
-    &__title-letter {
-      // align-content: center;
-    }
 
     &__group {
       display: flex;
@@ -230,12 +230,16 @@ body .main section.activity-acronym-explained {
       width: 100%;
       min-height: fit-content;
 
-      color: var(--primary);
+      color: var(--text-primary);
 
       >div:first-child {
         margin-top: 1.5rem;
-        color: var(--primary);
+        color: var(--text-primary);
       }
+
+      position:relative;
+
+
     }
 
     &__explanation {
@@ -284,7 +288,7 @@ body .main section.activity-acronym-explained {
       font-variation-settings: "wght" 700;
 
       &::first-letter {
-        color: var(--orange);
+        color: var(--accent);
         font-weight: 900;
         font-size: variables.$acc_letter_size;
         font-family: "Cabin Bold";
@@ -347,7 +351,7 @@ body .main section.activity-acronym-explained {
         transform: rotate(1deg) translate(-50%, -42.5%);
         opacity: 0.5;
         z-index: -1;
-        background-color: var(--orange);
+        background-color: var(--keyline);
         width: 110%;
         height: 120%;
         content: "";
@@ -364,7 +368,7 @@ body .main section.activity-acronym-explained {
         transform: rotate(2deg) translate(-7%, -5%);
         opacity: 0.5;
         z-index: -1;
-        background-color: var(--grey-dark);
+        background-color: var(--surface-secondary);
         width: 120%;
         height: 110%;
         content: " ";
@@ -502,15 +506,9 @@ body .main section.activity-acronym-explained {
       display: flex;
       position: relative;
       flex-flow: row wrap;
-      // justify-content: space-evenly;
       align-items: stretch;
       z-index: 65000;
       margin-top: 0;
-      // background-color: var(--blue-dark-trans-30);
-      border-top: 1px solid var(--blue-light-trans-10);
-
-      background-color: var(--blue-dark-trans-40);
-
       width: 100%;
       height: 80px;
       min-height: 80px;
@@ -521,8 +519,8 @@ body .main section.activity-acronym-explained {
         left: 0;
         opacity: 0.75;
         z-index: -1;
-        border-top: 2px solid var(--grey-dark-trans-10);
-        background-color: var(--grey-dark-trans-20);
+        border-top: 1px solid var(--keyline);
+        background-color: var(--surface-primary);
         width: 100%;
         height: 100%;
         content: "";
@@ -547,6 +545,8 @@ body .main section.activity-acronym-explained {
         height: 100%;
         overflow: hidden;
         font-size: variables.$sml_size;
+        color: var(--on-primary);
+        transition: color var(--transition);
 
         .icon {
           width: 30px;
@@ -559,6 +559,23 @@ body .main section.activity-acronym-explained {
             svg {
               width: 100%;
               height: 100%;
+              fill: var(--on-primary);
+              transition: fill var(--transition);
+            }
+          }
+        }
+
+        &.active {
+          color: var(--accent);
+
+          transition: color var(--transition);
+
+          .icon {
+            div {
+              svg {
+                fill: var(--accent);
+                transition: fill var(--transition);
+              }
             }
           }
         }
@@ -567,7 +584,7 @@ body .main section.activity-acronym-explained {
           position: absolute;
           top: 0;
           left: 0;
-          border-top: 2px solid var(--grey-dark-trans-20);
+          border-top: 2px solid var(--keyline);
           width: 100%;
           height: 100%;
           content: "";
@@ -587,7 +604,7 @@ body .main section.activity-acronym-explained {
     left: 0;
     opacity: 0.75;
     z-index: -2;
-    background: var(--blue-dark-trans-70);
+    background: var(--background);
     width: 100%;
     height: 100%;
     content: "";

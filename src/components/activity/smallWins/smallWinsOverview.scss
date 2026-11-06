@@ -27,7 +27,7 @@
 
     &__count {
         font-size: variables.$sml_size;
-        color: var(--orange-dark);
+        color: var(--accent);
         white-space: nowrap;
         align-self: flex-end;
         font-weight: 600;
@@ -48,26 +48,28 @@
     &__tab {
         padding: 0.5rem 0.75rem;
         border: none;
-        background: none;
-        font-size: variables.$sml_size;
+        box-shadow: var(--box-shadow);
+        border-radius: var(--border-radius-sml);
+        // background: none;
+        // font-size: variables.$sml_size;
         color: var(--primary);
         cursor: pointer;
         border-bottom: 2px solid transparent;
         margin-bottom: -1px;
-        transition: border-bottom-color var(--transition);
+        transition: border-bottom-color var(--transition), color var(--transition);
         font-weight: 600;
         font-variation-settings: "wght" 600;
 
         &.is-active {
             color: var(--secondary);
-            border-bottom-color: var(--orange);
-            transition: border-bottom-color var(--transition);
+            border-bottom-color: var(--keyline);
+            transition: border-bottom-color var(--transition), color var(--transition);
         }
 
         &:hover {
             color: var(--secondary);
-            border-bottom-color: var(--orange-trans-70);
-            transition: border-bottom-color var(--transition);
+            border-bottom-color: var(--accent-alt);
+            transition: border-bottom-color var(--transition), color var(--transition);
         }
     }
 
@@ -79,7 +81,7 @@
         padding: 12px 0.75rem;
         border-radius: var(--border-radius);
         border: 1px solid var(--blue);
-        color: var(--orange);
+        color: var(--keyline);
 
         &--critical {
             border-color: var(--border);
@@ -126,7 +128,7 @@
         background: var(--input);
 
         &:focus-visible {
-            outline: 1px solid var(--orange-trans-30);
+            outline: 1px solid var(--outline);
             outline-offset: 1px;
         }
     }
@@ -138,7 +140,7 @@
         background: transparent;
         font-size: variables.$sml_size;
         cursor: pointer;
-        color: var(--blue-light);
+        color: var(--secondary);
     }
 
     // --- Current date (sticky below search) -----------------------------
@@ -188,7 +190,7 @@
         flex-direction: column;
         overflow-y: scroll;
         flex: 1;
-        border-top: 1px solid var(--grey-dark-trans-30);
+        border-top: 1px solid var(--keyline-trans-30);
     }
 
     // --- Date grouping --------------------------------------------------
@@ -283,15 +285,15 @@
             color var(--transition);
 
         &:hover:not(:disabled) {
-            border-color: var(--orange);
-            color: var(--orange);
+            border-color: var(--keyline);
+            color: var(--keyline);
             transition:
                 border-color var(--transition),
                 color var(--transition);
         }
 
         &:focus-visible {
-            outline: 2px solid var(--orange-trans-60);
+            outline: 2px solid var(--outline);
             outline-offset: 1px;
             transition:
                 border-color var(--transition),
@@ -305,8 +307,8 @@
     }
 
     &__page.is-active {
-        // background: var(--orange);
-        border-color: var(--orange-dark);
+        // background: var(--keyline);
+        border-color: var(--keyline);
         color: var(--primary);
         font-weight: 800;
         font-variation-settings: "wght" 800;
@@ -433,7 +435,7 @@
         margin: 0;
         border-radius: var(--border-radius);
         padding: 0.5rem 0.75rem;
-        background: var(--background-activity);
+        background: var(---surface-primary);
 
         &:last-child {
             margin-bottom: 2rem;
@@ -444,7 +446,7 @@
         font-size: variables.$subtitle_size;
         font-weight: 600;
         font-variation-settings: "wght" 600;
-        color: var(--orange-dark);
+        color: var(--accent);
         border-bottom: 1px solid var(--border);
         text-decoration: none;
         margin: 0;

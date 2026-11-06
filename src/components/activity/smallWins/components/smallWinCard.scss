@@ -30,7 +30,7 @@
         }
 
         &:focus-visible {
-            outline: 2px solid var(--blue-light);
+            outline: 2px solid var(--secondary);
             outline-offset: 2px;
         }
 
@@ -55,7 +55,7 @@
         font-variation-settings: 'wght' 500;
         letter-spacing: 0.06em;
         text-transform: uppercase;
-        color: var(--grey-light-trans-60);
+        color: var(--secondary);
         text-align: right;
     }
 
@@ -109,7 +109,7 @@ li.small-win-card:nth-child(odd) {
 li.small-win-card:nth-child(even) {
     .small-win-card {
         &__title {
-            color: var(--orange-dark);
+            color: var(--accent);
         }
     }
 }

@@ -99,7 +99,7 @@ export default function SecurityGate({ children, onLocked, onClose }) {
     try {
       const ok = await unlock(passcode)
       if (!ok) {
-        setError("That passcode is not correct.")
+        setError("Incorrect passcode.")
         setPasscode("")
         return
       }
@@ -178,7 +178,7 @@ export default function SecurityGate({ children, onLocked, onClose }) {
     return (
       <>
         <Modal
-          title='Locked Content'
+          title='Enter Passcode'
           showCancel={!!onClose}
           onCancel={onClose ?? (() => {})}
           cancelLabel='Close'>

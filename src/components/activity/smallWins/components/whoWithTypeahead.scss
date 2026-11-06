@@ -59,7 +59,7 @@
 
         &:hover {
             &::after {
-                background: var(--grey-dark-trans-80);
+                background: var(--surface-secondary);
                 transition: background-color var(--transition);
             }
         }
@@ -96,7 +96,7 @@
         background: var(--input);
 
         &:focus-visible {
-            outline: 2px solid var(--orange-trans-50);
+            outline: 2px solid var(--outline);
             outline-offset: 1px;
         }
 
@@ -111,7 +111,7 @@
         border-radius: var(--border-radius);
         background: transparent;
         font-size: variables.$default_size;
-        color: var(--blue-light);
+        color: var(--secondary);
         cursor: pointer;
     }
 

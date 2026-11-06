@@ -14,7 +14,7 @@ export default function PasscodeButton({
   className = '',
   variant = 'default', // 'default' | 'ghost' | 'compact'
   createLabel = 'Secure', // 'Security'
-  settingsLabel = 'Passcode', // 'Passcode settings'
+  settingsLabel = 'Security', // 'Passcode settings'
 }) {
   const requestOpen = useAppStore((s) => s.requestPasscodeDialog)
   const [state, setState] = useState(() => ({

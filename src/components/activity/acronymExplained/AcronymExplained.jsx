@@ -193,7 +193,7 @@ const AcronymExplained = () => {
           )}
         </section>
 
-        <div className={`footer acronym-card-footer ${name}__actions`}>
+        <div className={`${name}__actions`}>
           <ButtonToolbox id={acronymData?.id} classes={[`${name}__btn`]} />
           {acronymData?.toolFieldGroup?.videosField?.nodes.length > 0 && (
             <button onClick={smoothScrollToVideo} className={`${name}__btn`}>
