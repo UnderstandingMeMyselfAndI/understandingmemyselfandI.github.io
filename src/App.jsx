@@ -18,7 +18,7 @@ import PasscodeDialogController from './components/security/PasscodeDialogContro
 import InstallCTA from '@activity/install/InstallCTA'
 import DaysCounterCTA from '@activity/daysCounter/DaysCounterCTA'
 import AppMenu from '@ui/menu/AppMenu'
-import Home from '@activity/home/Home'
+import ActivityGroup from '@activity/activityGroup/ActivityGroup'
 import CookieConsent from '@activity/cookieConsent/CookieConsent'
 import UmmiAgeGate from '@components/ageGate/UmmiAgeGate'
 import AppLoading from '@ui/loading/AppLoading'
@@ -86,7 +86,7 @@ function App() {
           {quickExitEnabled && <Exit />}
           
           <ActivityHost />
-          <Home>
+          <ActivityGroup>
             
             <Header />
             <Introduction />
@@ -103,7 +103,7 @@ function App() {
             <InstallCTA />
             <Footer />
            
-          </Home>
+          </ActivityGroup>
 
           {quickExitEnabled && <Exit />}
 

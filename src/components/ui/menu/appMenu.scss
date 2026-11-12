@@ -61,7 +61,7 @@
     z-index: 7501;
 
     svg {
-      fill: var(--on-primary);
+      fill: var(--primary);
     }
 
     input[type='checkbox'] {
@@ -89,7 +89,7 @@
       padding: 0;
       width: 40px;
       height: 3px;
-      background-color: var(--on-primary);
+      background-color: var(--primary);
       display: block;
       border-radius: 3px;
       transition: all 0.4s ease-in-out;
@@ -253,7 +253,7 @@
         .register::after {
           content: '/';
           margin-left: 0.75rem;
-          color: var(--on-primary);
+          color: var(--primary);
         }
       }
     }

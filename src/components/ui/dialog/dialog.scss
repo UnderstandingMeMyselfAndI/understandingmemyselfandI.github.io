@@ -93,7 +93,7 @@
     flex-flow: column nowrap;
     line-height: 1.3;
     font-size: variables.$default_size;
-    color: var(--on-primary);
+    color: var(--primary);
     overflow-y: auto;
     margin: 0 auto;
     align-content: center;
@@ -105,7 +105,7 @@
     font-size: variables.$h3_size;
     font-weight: 800;
     font-variation-settings: 'wght' 800;
-    color: var(--on-primary);
+    color: var(--primary);
     width: 100%;
     text-align: center;
   }

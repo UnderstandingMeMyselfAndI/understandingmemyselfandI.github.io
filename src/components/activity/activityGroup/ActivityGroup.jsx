@@ -2,15 +2,15 @@ import { useEffect, useRef } from 'react'
 import useAppStore from '@store/useAppStore'
 import PropTypes from 'prop-types'
 import { activities } from '@data/config.js'
-import './home.scss'
+import './activity-group.scss'
 
 const display = (activity) => {
   const ids = [-1, 13]
   return ids.includes(activity)
 }
 
-const Home = ({ children }) => {
-  const componentName = 'home'
+const ActivityGroup = ({ children }) => {
+  const componentName = 'activity-group'
   const id = -1
 
   const activity = useAppStore((s) => s.activity)
@@ -21,13 +21,13 @@ const Home = ({ children }) => {
   if (!display(activity)) return
 
   return (
-    <div id={componentName} className={`activity activity-${componentName}`}>
+    <div id={componentName} className={`activity-${componentName}`}>
       {children}
     </div>
   )
 }
-Home.propTypes = {
+ActivityGroup.propTypes = {
   children: PropTypes.node,
 }
 
-export default Home
+export default ActivityGroup

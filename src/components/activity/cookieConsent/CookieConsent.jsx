@@ -113,11 +113,13 @@ const CookieConsent = () => {
             <div className='cookie-banner__header'>
               <div className='cookie-banner__text'>
                 <h2 className='cookie-banner__title'>Our Cookies. Yum.</h2>
-                <h4 className='cookie-banner__subtitle'>We Value Your Privacy</h4>
-                <p className='cookie-banner__description'>
-                  We use cookies to enhance your browsing experience, serve personalized content, and analyze our
-                  traffic. By clicking Accept All, you consent to our use of cookies.
-                </p>
+                <div className='cookie-banner__subtitle'>We Value Your Privacy</div>
+                <div  className='cookie-banner__description'>
+                  <p>
+                    We use cookies to enhance your experience, improve the app, provide personalized content, and analyze how the app is used and where visitors come from. By clicking Accept All, you consent to our use of cookies.
+                  </p>
+                  <p>We <b>do not</b> use cookies to for anything othjer than making the app better.</p>
+                </div>
                 <div className='cookie-banner__actions'>
                   <button onClick={handleAcceptAll} className='btn cookie-banner__btn-primary' id='accept-all-btn'>
                     Accept All

@@ -16,16 +16,15 @@ body div.main section.activity {
 
     &__inner {
       margin: 0 auto;
-      padding: 2.5rem 1rem;
+      padding: 2.5rem 0rem;
       width: 100%;
       height: 100%;
       max-width: var(--max-inner-width-cta);
-      // background-color: var(--surface-secondary);
       outline: 1px solid var(--keyline);
       box-shadow: var(--box-shadow);
       border-radius: var(--border-radius);
       position: relative;
-      color: var(--on-primary);
+      color: var(--primary);
 
       &::after {
         content: "";
@@ -69,15 +68,20 @@ body div.main section.activity {
         letter-spacing: 0.05rem;
         box-shadow: var(--box-shadow);
 
+        .icon {
+
+          width: 28px;
+          height: 28px;
+        }
+
         svg {
-          width: 48px;
-          height: 48px;
+          // width: 32px;
+          // height: 32px;
         }
       }
     }
 
     .bg-img {
-      // opacity: 0.75;
       position: absolute;
       top: 0;
       left: 0;
@@ -94,11 +98,6 @@ body div.main section.activity {
         object-fit: cover;
         opacity: 0.25;
       }
-
-
-
-
     }
-
   }
 }

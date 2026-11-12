@@ -85,10 +85,11 @@ body {
     cursor: pointer;
     transition: all 0.3s ease-in-out;
     border: none;
-    color: var(--on-primary);
+    color: var(--btn);
     padding: 1rem 1.75rem;
     border-radius: var(--border-radius-sml);
-    background-color: var(--primary);
+    outline: 1px solid var(--btn-outline);
+    background-color: var(--btn-surface);
     transition: background-color var(--transition);
 
     &:focus,
@@ -96,26 +97,40 @@ body {
     &:hover,
     &:active {
       -webkit-tap-highlight-color: transparent;
+      color: var(--btn-hover);
+      background-color: var(--btn-surface-hover);
+      transition: background-color var(--transition);
+      outline: 1px solid var(--btn-outline-hover);
     }
 
     &:hover {
-      background-color: var(--primary-hover);
+      color: var(--btn-hover);
+      background-color: var(--btn-surface-hover);
       transition: background-color var(--transition);
+      outline: 1px solid var(--btn-outline-hover);
     }
 
     &:active {
-      background-color: var(--primary-active);
-      transition: background-color var(--transition);
+      color: var(--btn-hover);
+        background-color: var(--btn-surface-hover);
+        transition: background-color var(--transition);
+        outline: 1px solid var(--btn-outline-hover);
     }
   }
 
   #root {
     width: 100%;
     min-height: 100%;
+    height: 100%;
     margin: 0;
     padding: 0;
     text-align: center;
     scrollbar-width: 0;
+
+    >div {
+      width: 100%;
+      height: 100%;
+    }
   }
 }
 
@@ -176,7 +191,6 @@ div.activity {
 
   header {
     padding-top: calc(env(safe-area-inset-top));
-    // width: 100%;
 
     h2 {
       margin: 0;

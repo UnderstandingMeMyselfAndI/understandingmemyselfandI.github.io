@@ -15,7 +15,7 @@
     --surface-warning: #FFF4E5;
     --surface-disabled: #E8E8E8;
     --surface-muted: #F5F5F5;
-    --on-primary: #FFFFFF;
+    --primary: #FFFFFF;
     --on-secondary: #FFFFFF;
     --on-accent: #151515;
     --on-surface: #151515;
@@ -86,7 +86,7 @@
     --surface-warning: #FFF4E5;
     --surface-disabled: #E8E8E8;
     --surface-muted: #F5F5F5;
-    --on-primary: #FFFFFF;
+    --primary: #FFFFFF;
     --on-secondary: #FFFFFF;
     --on-accent: #151515;
     --on-surface: #151515;
@@ -158,7 +158,7 @@
     --surface-warning: #121212;
     --surface-disabled: #121212;
     --surface-muted: #121212;
-    --on-primary: #FFFFFF;
+    --primary: #FFFFFF;
     --on-secondary: #FFFFFF;
     --on-accent: #FFFFFF;
     --on-surface: #FFFFFF;

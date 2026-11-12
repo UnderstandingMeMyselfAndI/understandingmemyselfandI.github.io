@@ -51,7 +51,7 @@
 
 .dark {
   /* ======= NEW =========== */
-  --primary: #464D77;
+  --primary: #e0e0e0;
   --secondary: #877666;
   --accent: #d19107;
   --accent-alt: #F44174;
@@ -65,7 +65,7 @@
   --surface-warning: #d38212;
   --surface-disabled: #E8E8E8;
   --surface-muted: #F5F5F5;
-  --on-primary: #FFFFFF;
+  --on-primary: #151515;
   --on-secondary: #dbdbdb;
   --on-tertiary: #FFFFFF;
   --on-accent: #151515;
@@ -107,6 +107,24 @@
   --keyline-disabled: #A0A0A0;
   --keyline-visited: #2b2b2b;
   --keyline-outline: #CCCCCC;
+
+  --btn: #eeeeee;
+  --btn-hover: #ffffff;
+  --btn-outline: #34395a;
+  --btn-outline-hover: #4c5281;
+
+  --btn-surface: #3c426d;
+  --btn-surface-hover: rgb(66, 59, 131);
+
+  --btn-reject: #9896b3;
+  --btn-reject-hover: #5d5a77;
+  --btn-reject-outline: #CCCCCC;
+  --btn-reject-outline-hover: #CCCCCC;
+
+  --btn-reject-surface: #484569;
+  --btn-reject-surface-hover: #312f49;
+
+
 }
 
 .light {

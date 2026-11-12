@@ -113,7 +113,7 @@
 
   &::after {
     box-shadow: var(--box-shadow-light);
-    color: var(--on-primary);
+    color: var(--primary);
     transition: all 0.5s ease;
     background: var(--accent);
 
@@ -122,7 +122,7 @@
   }
 
   .radio-text {
-    color: var(--on-primary);
+    color: var(--primary);
     font-weight: 600;
     font-variation-settings: "wght" 600;
   }

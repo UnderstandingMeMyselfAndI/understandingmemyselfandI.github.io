@@ -179,7 +179,7 @@ body .main section.activity-acronym-explained {
       text-align: left;
       text-decoration: none !important;
       text-transform: uppercase;
-      color: var(--on-primary);
+      color: var(--primary);
 
       &.long {
         font-size: variables.$lrg_size;
@@ -545,7 +545,7 @@ body .main section.activity-acronym-explained {
         height: 100%;
         overflow: hidden;
         font-size: variables.$sml_size;
-        color: var(--on-primary);
+        color: var(--primary);
         transition: color var(--transition);
 
         .icon {
@@ -559,7 +559,7 @@ body .main section.activity-acronym-explained {
             svg {
               width: 100%;
               height: 100%;
-              fill: var(--on-primary);
+              fill: var(--primary);
               transition: fill var(--transition);
             }
           }

@@ -15,13 +15,13 @@ body #root .modal {
     align-items: center;
     z-index: 15601;
     padding: var(--gutters);
-    color: var(--on-primary);
+    color: var(--primary);
 
 
     h4 {
         margin: 0;
         padding: 0;
-        color: var(--on-primary);
+        color: var(--primary);
         text-align: center;
         text-wrap-style: balance;
     }
@@ -54,7 +54,7 @@ body #root .modal {
         text-align: center;
         row-gap: 1rem;
         padding: calc(var(--gutters) * 2);
-        color: var(--on-primary);
+        color: var(--primary);
 
 
         &::before {
