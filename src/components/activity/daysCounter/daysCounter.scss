@@ -17,20 +17,6 @@
   text-align: center;
   display: flex;
   position: fixed;
-
-  &::after {
-    content: "";
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    width: 100dvw;
-    height: 100dvh;
-    opacity: 0.35;
-    background: var(--primary);
-    z-index: -1;
-  }
 }
 
 .days-counter {
@@ -84,12 +70,15 @@
 
   &__inner {
     width: calc(100dvw - var(--gutters)*2);
-    height: calc(100% - 2rem);
-    padding: 1rem 0;
+    box-sizing: border-box;
+    height: 100%;
+    // Keep the counter below the title, and scroll when the screen is too short for it.
+    padding: calc(4.25rem + env(safe-area-inset-top)) 0 1rem;
+    overflow-y: auto;
     flex: 1;
     display: flex;
     flex-flow: column nowrap;
-    justify-content: center;
+    justify-content: safe center;
   }
 
   &__container {
@@ -107,9 +96,8 @@
   /* Carousel container */
   &__carousel {
     width: 100%;
-    max-width: var(--max-inner-width);
-    flex: 1;
-    height: 100%;
+    // Never shrink below the card, so a short screen scrolls instead of cutting it off.
+    flex: 1 0 auto;
     align-self: stretch;
     max-width: var(--max-inner-slim-width);
     margin: 0 auto;
