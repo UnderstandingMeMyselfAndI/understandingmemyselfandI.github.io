@@ -115,7 +115,7 @@
     box-shadow: var(--box-shadow-light);
     color: var(--primary);
     transition: all 0.5s ease;
-    background: var(--accent);
+    background: var(--highlight, var(--accent));
 
     opacity: 0.9;
     z-index: -1;
@@ -272,11 +272,11 @@
 }
 
 .stats-button {
-  background: var(--accent-alt);
+  background: var(--highlight-alt, var(--accent-alt));
   border: none;
   outline: none;
   box-shadow: none;
-  color: white;
+  color: var(--text-strong, white);
   padding: 0.35rem 0.75rem;
   font-size: 0.8rem;
   border-radius: var(--border-radius);
@@ -286,7 +286,7 @@
   flex-shrink: 0;
 
   &:hover {
-    background: var(--accent-alt);
+    background: var(--highlight-alt, var(--accent-alt));
   }
 
   &:disabled {

@@ -4,11 +4,11 @@
 body div.main section.activity-wheel-of-life-cta div.cta {
   div.inner {
     u {
-      text-decoration-color: var(--accent);
+      text-decoration-color: var(--highlight, var(--accent));
 
       h3.title {
         color: var(--pink);
-        text-decoration-color: var(--accent);
+        text-decoration-color: var(--highlight, var(--accent));
       }
 
       .cta-content {

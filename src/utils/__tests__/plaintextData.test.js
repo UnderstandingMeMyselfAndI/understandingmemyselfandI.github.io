@@ -267,14 +267,13 @@ describe('every place that writes to localStorage', () => {
   const OTHER_WRITERS = [
     "components/activity/cookieConsent/CookieConsent.jsx: 'cookieConsent'",
     "components/activity/cookieConsent/CookieConsent.jsx: 'cookieConsentDate'",
-    "store/useThemeStore.js: 'themeOption'",
+    'store/useThemeStore.js: THEME_KEY',
     'store/useGameStore.js: ummi-game-store', // game settings, in idb-keyval
     'utils/securityGate.js: key', // passcode bookkeeping, removed by resetPasscode()
   ]
   // The app does not load these files. Check them for personal data before using them again.
   const UNUSED_WRITERS = [
     "components/activity/password/PasswordOptionalSetup.jsx: 'passwordHint'",
-    'components/theme/ThemeProvider.jsx: storageKey',
     'components/ui/CheckboxFilterFavourites/CheckboxFilterFavourites.jsx: storageKey',
     'components/ui/buttons/ButtonFontSize.jsx: storageKeyBaseFontSize',
     'components/ui/checkboxes/FilterFavourites.jsx: storageKey',

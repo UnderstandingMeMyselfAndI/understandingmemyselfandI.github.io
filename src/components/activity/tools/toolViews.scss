@@ -28,7 +28,7 @@ p.tools__views-empty {
 
     &[aria-pressed='true'] {
       background: var(--ummi-blue);
-      color: #fff;
+      color: var(--text-strong, #fff);
     }
 
     &:focus-visible {
