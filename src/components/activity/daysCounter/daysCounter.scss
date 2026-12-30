@@ -662,8 +662,13 @@
     width: 35px;
     height: 35px;
     border-radius: 9999px;
-    outline: 2px solid var(--primary);
+    outline: none;
     box-shadow: none;
+
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+    }
+
     margin-left: -27px;
     // transform: translate(-50%, 0);
 
@@ -882,6 +887,9 @@
 
     >span {
       width: auto;
+      color: #fff;
+      // The orange can be behind any part of the text. A dark edge keeps it readable there.
+      text-shadow: 0 0 2px #151515, 0 0 3px #151515, 0 1px 3px #151515;
     }
 
     >span:first-child {
@@ -935,7 +943,7 @@
     top: 0;
     height: 130%;
     width: 33%;
-    background-color: var(--accent-alt);
+    background-color: var(--accent);
     z-index: -1;
     transform: skewX(-15deg) translate(5%, 0%);
   }
@@ -1044,6 +1052,31 @@
   .days-counter {
     &__container {
       max-height: var(--max-inner-height)
+    }
+  }
+}
+
+// Fits everything above the tab bar on short phones. Shorter ones still scroll.
+@media (max-height: 700px) {
+  .days-counter {
+    &__inner {
+      padding: 0 0 0.5rem;
+    }
+
+    &__carousel-slide {
+      padding-top: 0;
+    }
+
+    & &__savings-container,
+    &__savings-rates {
+      gap: 0.4rem;
+    }
+
+    &__add-another-btn {
+      flex-basis: 56px;
+      width: 56px;
+      height: 56px;
+      font-size: 1.1rem;
     }
   }
 }

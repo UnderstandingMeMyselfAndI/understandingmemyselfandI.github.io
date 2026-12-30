@@ -10,6 +10,11 @@ body #root .activity.activity--titled {
   padding-top: var(--activity-header-height);
 }
 
+// The two that have a tab end above the tab bar, so it does not cover what is at the bottom.
+body #root .main:has(.toolbar) .activity.activity--titled {
+  height: var(--screen-height);
+}
+
 // Features that scroll as a whole start below the title bar, which has no background,
 // so nothing slides behind the title. Their own background still covers the full screen.
 body #root .activity.activity--titled.activity--scrolls {

@@ -83,6 +83,11 @@ test('a days counter counts the days and the money, and is kept', async ({ page 
   await check()
   await page.reload()
   await check()
+
+  // The tab bar must not cover the button for adding another counter.
+  const button = await page.getByRole('button', { name: '(1/10)' }).boundingBox()
+  const tabs = await page.getByRole('navigation', { name: 'Main' }).boundingBox()
+  expect(button.y + button.height).toBeLessThanOrEqual(tabs.y)
 })
 
 test('deleting my data removes wins and counters', async ({ page }) => {
