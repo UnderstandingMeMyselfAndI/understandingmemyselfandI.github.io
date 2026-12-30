@@ -113,7 +113,7 @@ const InstallCTA = () => {
               setIsInstalled(true)
             }}
           />,
-        document.body,
+          document.body,
       )}
     </div>
   )
