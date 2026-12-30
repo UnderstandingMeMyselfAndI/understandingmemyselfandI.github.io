@@ -1,7 +1,7 @@
 // Catches slips in the app's content: a repeated id, a dead link or a missing explanation.
 import { describe, expect, it } from 'vitest'
 import { ACTIVITY_LOADERS } from '@activity/activityLoaders'
-import { activities } from '@data/config'
+import { activities, strings } from '@data/config'
 import settings from '@data/dataSettings'
 import lingo from '@data/lingo'
 import quiz from '@data/quiz'
@@ -83,4 +83,18 @@ it.each(Object.entries(quiz.levels))('every %s quiz question has one right answe
     expect(repeated(answers.map((answer) => answer.text)), question).toEqual([])
     expect(correctMessage && incorrectMessage, question).toBeTruthy()
   }
+})
+
+it('no text uses emojis', () => {
+  // The text of each value, whether plain or JSX. React's own fields are left out, because they loop.
+  const texts = (value) => {
+    if (typeof value === 'string') return [value]
+    if (!value || typeof value !== 'object') return []
+    if (value.$$typeof) return texts(value.props?.children)
+    return Object.values(value).flatMap(texts)
+  }
+  const all = texts([strings, activities, settings, lingo, quiz, toolsData, videosData])
+  expect(all.length).toBeGreaterThan(500)
+  // Includes symbols drawn as emojis, but not \u00a9, \u00ae, \u2122, digits or plain arrows.
+  expect(all.filter((text) => /\p{Emoji_Presentation}|\p{Emoji_Modifier}|\uFE0F|[\u2600-\u27BF]/u.test(text))).toEqual([])
 })

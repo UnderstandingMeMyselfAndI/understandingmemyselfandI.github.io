@@ -176,7 +176,6 @@ const NewsletterSignUp = () => {
             {status.success ? (
               <div className='signup-success'>
                 <div className='wrap'>
-                  {/* <div className='success-icon'>👍🏼</div> */}
                   <h3>
                     Thanks for
                     <br />
@@ -210,7 +209,6 @@ const NewsletterSignUp = () => {
                 </div>
                 {status.error && (
                   <div className='error-message' role='alert'>
-                    <span className='error-icon'>⚠️</span>
                     {status.error}
                   </div>
                 )}
