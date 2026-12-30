@@ -58,7 +58,7 @@
 .sos__shortcuts button,
 .sos__btn,
 .sos__choices label {
-  background: #3c426d;
+  background: var(--solid-surface, #3c426d);
   color: #fff;
   border: none;
   border-radius: var(--border-radius-sml);
@@ -108,7 +108,7 @@ button.sos__btn {
 
   small {
     font-size: 0.8rem;
-    color: #d4d6e6;
+    color: var(--solid-text-soft, #d4d6e6);
   }
 
   &--urgent a {
@@ -181,7 +181,7 @@ button.sos__contact-name {
   gap: 0.9rem;
   padding: 1rem;
   border-radius: var(--border-radius-sml);
-  background: #282c46;
+  background: var(--solid-surface-deep, #282c46);
   color: #fff;
   text-shadow: none;
 
@@ -195,7 +195,7 @@ button.sos__contact-name {
     width: 100%;
     min-height: 48px;
     padding: 0 0.75rem;
-    border: 1px solid #8f95bd;
+    border: 1px solid var(--solid-outline, #8f95bd);
     border-radius: var(--border-radius-sml);
     background: #fff;
     color: #151515;

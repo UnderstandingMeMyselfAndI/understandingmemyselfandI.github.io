@@ -26,7 +26,7 @@ test('the app starts in full colour, and a chosen theme is still there next time
 
   await page.reload()
   await expect(page.getByRole('radio', { name: 'Light' })).toBeChecked()
-  expect(await background(page, 'body')).toBe('rgb(245, 244, 249)')
+  expect(await background(page, 'body')).toBe('rgb(245, 245, 245)')
 })
 
 test('the saved theme is set before the app loads, so the screen does not flash', async ({ page }) => {
@@ -34,7 +34,7 @@ test('the saved theme is set before the app loads, so the screen does not flash'
   await page.route('**/*.js', (route) => route.abort())
   await page.goto('/', { waitUntil: 'commit' })
   await expect.poll(() => themeOf(page)).toBe('light')
-  expect(await background(page, 'html')).toBe('rgb(245, 244, 249)')
+  expect(await background(page, 'html')).toBe('rgb(245, 245, 245)')
 })
 
 test('a theme name the app does not know falls back to full colour', async ({ page }) => {
@@ -113,5 +113,14 @@ test('the snackbar is orange with dark text in every theme, and clear of quick e
     await expect(snackbar).toHaveCSS('border-radius', '4px')
     const exit = await page.getByRole('button', { name: 'Quick exit' }).boundingBox()
     await expect.poll(async () => (await snackbar.boundingBox()).y).toBeGreaterThanOrEqual(exit.y + exit.height)
+  }
+})
+
+test('the light theme uses grey, not blue, for its buttons and blocks', async ({ page }) => {
+  await useTheme(page, 'light')
+  await openApp(page, '/sos')
+  for (const selector of ['.sos__btn', '.toolbar', 'body']) {
+    const [red, green, blue] = (await background(page, selector)).match(/\d+/g)
+    expect([green, blue]).toEqual([red, red])
   }
 })

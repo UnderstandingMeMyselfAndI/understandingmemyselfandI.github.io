@@ -75,65 +75,73 @@
 
 @mixin light-colours {
   color-scheme: light;
+  accent-color: #333333;
 
-  --background: #f5f4f9;
+  --background: #f5f5f5;
   --surface-primary: #ffffff;
-  --surface-secondary: #e6e3f0;
-  --surface-tertiary: #dcd8ea;
+  --surface-secondary: #e5e5e5;
+  --surface-tertiary: #dadada;
   --surface-menu: #ffffff;
   --surface-warning: #ffe3b8;
 
-  --primary: #211f2e;
-  --secondary: #56516a;
+  --primary: #212121;
+  --secondary: #545454;
   --on-primary: #ffffff;
-  --on-secondary: #211f2e;
-  --on-surface: #211f2e;
-  --on-muted: #211f2e;
-  --text-primary: #211f2e;
-  --text-secondary: #57536a;
-  --text-muted: #625e74;
-  --text-hint: #625e74;
-  --text-visited: #57536a;
-  --muted: #625e74;
-  --placeholder: #625e74;
+  --on-secondary: #212121;
+  --on-surface: #212121;
+  --on-muted: #212121;
+  --text-primary: #212121;
+  --text-secondary: #565656;
+  --text-muted: #616161;
+  --text-hint: #616161;
+  --text-visited: #565656;
+  --muted: #616161;
+  --placeholder: #616161;
 
   --accent: #9a5200;
   --accent-alt: #c2184f;
   --highlight: #ffd98a;
   --highlight-alt: #ffc2d3;
-  --highlight-soft: #d5cff2;
-  --btn-reject-surface-solid: #e6e3f0;
+  --highlight-soft: #d3d3d3;
+  --btn-reject-surface-solid: #e5e5e5;
   --timeline-accent: #00695c;
   --warning: #b0380f;
-  --ummi-blue: #5546c9;
+  --ummi-blue: #333333;
 
-  --text-strong: #211f2e;
-  --chart-surface: #eceaf3;
+  // Dark blocks with white text: the SOS buttons and the tour.
+  --solid-surface: #3d3d3d;
+  --solid-surface-deep: #2a2a2a;
+  --solid-text-soft: #d8d8d8;
+  --solid-outline: #9a9a9a;
+  --tour-shade: rgba(12, 12, 12, 0.7);
+
+  --text-strong: #212121;
+  --chart-surface: #ebebeb;
   --quiet-opacity: 1;
-  --overlay: 33 31 46;
+  --overlay: 33 33 33;
   --field-surface: #ffffff;
-  --field-placeholder: #625e74;
-  --input-outline: #85809a;
+  --field-placeholder: #616161;
+  --input-outline: #838383;
   --input-background: #ffffff;
-  --input-border: #85809a;
+  --input-border: #838383;
   --input-focus: #ffffff;
-  --input-focus-outline: #5546c9;
+  --input-focus-outline: #333333;
 
-  --keyline: #c9c4da;
-  --keyline-hover: #85809a;
-  --keyline-active: #85809a;
-  --keyline-visited: #85809a;
+  --keyline: #c7c7c7;
+  --keyline-hover: #838383;
+  --keyline-active: #838383;
+  --keyline-visited: #838383;
 
-  --btn: #2a2456;
-  --btn-hover: #17123a;
-  --btn-outline: #c6c0e2;
-  --btn-outline-hover: #8a80c4;
-  --btn-surface: #e3dff4;
-  --btn-surface-hover: #d3ccee;
-  --btn-reject: #45405a;
-  --btn-reject-hover: #17123a;
-  --btn-reject-surface: #f0eef6;
-  --btn-reject-surface-hover: #e3dff4;
+  --btn: #333333;
+  --btn-hover: #181818;
+  --btn-outline: #c4c4c4;
+  --btn-outline-hover: #898989;
+  --btn-surface: #e4e4e4;
+  --btn-surface-hover: #d0d0d0;
+  --btn-reject: #434343;
+  --btn-reject-hover: #181818;
+  --btn-reject-surface: #efefef;
+  --btn-reject-surface-hover: #e1e1e1;
 
   --text-shadow: none;
   --text-shadow-dark: none;
@@ -162,15 +170,15 @@ html:is([data-theme="light"], [data-theme="dark"]) {
 }
 
 html[data-theme="light"] {
-  background: #f5f4f9;
+  background: #f5f5f5;
 
   // A white circle would be lost on a light screen.
   button.quick-exit {
-    background: #211f2e padding-box;
+    background: #212121 padding-box;
     color: #ffffff;
 
     &:hover {
-      background: #3d3a52 padding-box;
+      background: #3d3d3d padding-box;
     }
   }
 
