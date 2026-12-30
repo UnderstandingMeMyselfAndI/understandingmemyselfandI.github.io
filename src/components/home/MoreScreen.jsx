@@ -9,6 +9,7 @@ import InstallCTA from "@activity/install/InstallCTA"
 import Footer from "@activity/footer/Footer"
 import Share from "@activity/footer/Share"
 import ActivityHeader from "@ui/activityHeader/ActivityHeader"
+import { runsInstalled } from "@utils/displayMode"
 import IconLock from "@icons/IconLock"
 import IconView from "@icons/IconView"
 import { MORE_TILES, isAvailable } from "./features"
@@ -18,7 +19,6 @@ import "./moreScreen.scss"
 const SECTIONS = { 13: Lingo, 14: Share, 15: NewsletterSignUp, 16: InstallCTA, 18: Footer }
 
 const INSTALL_ID = 16
-const runsInstalled = window.matchMedia("(display-mode: standalone)").matches
 
 const MoreScreen = () => {
   const activity = useAppStore((s) => s.activity)
@@ -29,7 +29,7 @@ const MoreScreen = () => {
   const privateState = usePrivateStore()
 
   const tiles = MORE_TILES.filter(
-    (tile) => isAvailable(tile, appState, privateState) && !(tile.id === INSTALL_ID && runsInstalled),
+    (tile) => isAvailable(tile, appState, privateState) && !(tile.id === INSTALL_ID && runsInstalled()),
   )
 
   const Section = SECTIONS[activity]
