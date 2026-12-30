@@ -49,7 +49,7 @@ function SettingRow({ setting }) {
         />
       </div>
       {setting.information && (
-        <div className='settings_group-info'>{parse(DOMPurify.sanitize(setting.information))}</div>
+        <div className='settings__group-info'>{parse(DOMPurify.sanitize(setting.information))}</div>
       )}
     </div>
   )

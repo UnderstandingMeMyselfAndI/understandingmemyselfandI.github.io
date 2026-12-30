@@ -5,15 +5,31 @@ body section#settings.activity-settings {
   position: fixed;
   top: 0;
   left: 0;
-
+  box-sizing: border-box;
   width: 100%;
+  // The page itself does not scroll, so this screen has to.
+  height: 100dvh;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  padding-top: 0;
+  padding-bottom: calc(2rem + env(safe-area-inset-bottom));
   text-align: right;
-  overflow-x: clip;
-  padding-bottom: 2rem;
-  position: absolute;
 
+  .close-btn {
+    position: fixed;
+    z-index: 2;
+  }
+
+  // The title bar stays in place, so text does not scroll under the close button.
   h3 {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin: 0 calc(var(--gutters) * -1);
+    padding: calc(1.25rem + env(safe-area-inset-top)) var(--gutters) 1.25rem;
+    background: var(--btn-surface, #3c426d);
     text-align: left;
+    color: var(--accent);
   }
 
   .settings {
@@ -37,6 +53,7 @@ body section#settings.activity-settings {
     }
 
     &__section-title {
+      color: var(--accent);
       text-wrap-style: balance;
       font-size: variables.$pg_title_size;
       font-weight: 600;
@@ -56,13 +73,6 @@ body section#settings.activity-settings {
       &:last-child {
         border-bottom: none;
       }
-
-      &:has(.feature-active) {
-        .settings__group-title {
-          color: var(--keyline);
-          transition: color var(--transition);
-        }
-      }
     }
 
     &__group-title {
@@ -70,9 +80,8 @@ body section#settings.activity-settings {
       font-variation-settings: 'wght' 700;
       font-size: variables.$med_size;
       margin: 0;
-      padding: 0 0.5rem;
-      color: var(--grey);
-      transition: color var(--transition);
+      padding: 0;
+      color: var(--accent);
       width: fit-content;
       align-self: flex-end;
     }
@@ -89,11 +98,6 @@ body section#settings.activity-settings {
 
       &.feature-active {
         color: var(--primary);
-
-        .settings__group-title {
-          color: var(--keyline);
-          transition: color var(--transition);
-        }
 
         label,
         .settings__group-info {
