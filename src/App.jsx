@@ -25,6 +25,7 @@ import MoreScreen from '@components/home/MoreScreen'
 import SosScreen from '@components/sos/SosScreen'
 import { HOME_IDS, MORE_IDS, SOS_ID } from '@data/screens'
 import './App.scss'
+import './scss/themes.scss'
 import './scss/_fonts.scss'
 
 window.__APP_LOADED = true
@@ -38,12 +39,9 @@ function App() {
   const hasHydrated = useAppStore((s) => s._hasHydrated)
   const locked = useLocked()
 
-  useEffect(() => {
-    const theme = localStorage.getItem(useThemeStore.getState().storageKeyTheme)
-    if (theme === null) return
-    applyTheme({ theme })
-    useThemeStore.setState({ theme })
-  }, [])
+  const theme = useThemeStore((s) => s.theme)
+
+  useEffect(() => applyTheme(theme), [theme])
 
   useEffect(() => {
     if (!hasHydrated) return undefined

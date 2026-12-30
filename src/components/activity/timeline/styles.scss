@@ -57,10 +57,10 @@ div#recovery-timeline {
   text-wrap-style: balance;
 }
 
-$dot-color: rgba(255, 255, 255, 0.86); // Adjust opacity as needed
+$dot-color: rgb(var(--overlay, 255 255 255) / 0.86); // Adjust opacity as needed
 $bg-color: #0b0b0b;
 $card-bg: var(--secondary);
-$accent: #64ffda;
+$accent: var(--timeline-accent, #64ffda);
 $text: #e6e6e6;
 $minimap-w: 50px;
 
@@ -126,7 +126,7 @@ $minimap-w: 50px;
 .mini-tick {
   width: 10px;
   height: 1px;
-  background: rgba(255, 255, 255, 0.3);
+  background: rgb(var(--overlay, 255 255 255) / 0.3);
   align-self: flex-end; // Align to right
   margin-right: 3px;
 }
@@ -218,7 +218,7 @@ $minimap-w: 50px;
     text-transform: uppercase;
     letter-spacing: 4px;
     text-decoration: underline;
-    text-decoration-color: var(--accent);
+    text-decoration-color: var(--highlight, var(--accent));
     text-decoration-thickness: 0.7em; //45%; ems used for iOS devices
     text-underline-offset: -0.5em; // must use em for iOS
     text-decoration-skip-ink: none;

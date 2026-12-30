@@ -116,7 +116,7 @@ const SimpleLineGraph = ({ data, visibleLevels, zoom }) => {
           {yTicks.map((tick) => {
             const y = chartHeight - (tick / maxY) * (chartHeight - paddingTop - paddingBottom) - paddingBottom
             return (
-              <text key={tick} x={0} y={y + 4} textAnchor='start' fill='rgba(255,255,255,0.4)' fontSize='10px'>
+              <text key={tick} x={0} y={y + 4} textAnchor='start' fill='rgb(var(--overlay, 255 255 255) / 0.4)' fontSize='10px'>
                 {tick}%
               </text>
             )
@@ -151,7 +151,7 @@ const SimpleLineGraph = ({ data, visibleLevels, zoom }) => {
                 y1={y}
                 x2={graphWidth}
                 y2={y}
-                stroke={tick === 100 ? 'rgba(79, 195, 247, 0.3)' : 'rgba(255,255,255,0.05)'}
+                stroke={tick === 100 ? 'rgba(79, 195, 247, 0.3)' : 'rgb(var(--overlay, 255 255 255) / 0.05)'}
                 strokeWidth={tick === 100 ? '1.5' : '1'}
               />
             )
@@ -202,7 +202,7 @@ const SimpleLineGraph = ({ data, visibleLevels, zoom }) => {
             <path
               d={getPath(smaPts)}
               fill='none'
-              stroke='rgba(255, 255, 255, 0.5)'
+              stroke='rgb(var(--overlay, 255 255 255) / 0.5)'
               strokeWidth='2.5'
               strokeDasharray='4,3'
             />
@@ -262,7 +262,7 @@ const SimpleLineGraph = ({ data, visibleLevels, zoom }) => {
                   <text
                     x='0'
                     y='14'
-                    fill='rgba(255,255,255,0.5)'
+                    fill='rgb(var(--overlay, 255 255 255) / 0.5)'
                     fontSize='12px'
                     textAnchor='start'
                     textTransform='uppercase'

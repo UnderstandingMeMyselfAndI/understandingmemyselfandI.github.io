@@ -76,7 +76,9 @@ test('a wrong passcode says so, and typing on a keyboard works', async ({ page }
   await setPasscode(page)
   await page.reload()
   await press(page, ['1', '2', '3', 'Delete last digit'])
-  await expect(page.getByLabel('Passcode', { exact: true })).toHaveValue('12')
+  await expect(page.getByLabel('Passcode: 2 entered')).toBeVisible()
+  await press(page, ['Show passcode'])
+  await expect(page.getByLabel('Passcode: 2 entered')).toHaveText('12')
   await press(page, ['Clear', '1', '1', '1', '1', '1', '1', 'Unlock'])
   await expect(page.getByText('Incorrect passcode')).toBeVisible()
   await page.keyboard.type(PASSCODE)
@@ -122,3 +124,43 @@ test('a forgotten passcode can be reset, which deletes everything', async ({ pag
   await press(page, ['Delete everything'])
   await expect(heading(page)).toHaveCount(0)
 })
+
+test('the browser is never given a passcode to save or fill in', async ({ page }) => {
+  await openApp(page, '/more')
+  await moreTile(page, 'Passcode').click()
+  const field = page.getByLabel(/^Passcode/)
+  await expect(field).toHaveCSS('-webkit-text-security', 'disc')
+  await expect(page.locator('input[type="password"]')).toHaveCount(0)
+  await page.locator('.pc-dialog__actions').getByRole('button', { name: 'Cancel' }).click()
+  await setPasscode(page)
+
+  // Changing it, turning it off and turning on biometrics ask for it too.
+  for (const option of [/^Change/, /^Disable/, /^Biometrics/]) {
+    await page.goto('/')
+    await expect(heading(page)).toBeVisible()
+    await expect(page.locator('input, form')).toHaveCount(0)
+    await press(page, [...PASSCODE, 'Unlock'])
+    await tab(page, 'More').click()
+    await moreTile(page, 'Passcode').click()
+    await page.getByRole('button', { name: option }).click()
+    await expect(page.locator('.pc-form input').first()).toHaveCSS('-webkit-text-security', 'disc')
+    await expect(page.locator('input[type="password"]')).toHaveCount(0)
+  }
+})
+
+for (const [width, height] of [[320, 480], [360, 640], [414, 896], [1280, 800]]) {
+  test(`the keys are wider than tall and all on screen at ${width} by ${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    await openApp(page, '/more')
+    await setPasscode(page)
+    await page.reload()
+    for (const name of ['7', 'Delete last digit', '3', 'Help']) {
+      const key = await page.getByRole('button', { name, exact: true }).boundingBox()
+      expect(key.width).toBeGreaterThan(key.height)
+      expect(key.height).toBeGreaterThanOrEqual(44)
+      expect(key.x + key.width).toBeLessThanOrEqual(width)
+      expect(key.y + key.height).toBeLessThanOrEqual(height)
+    }
+    await expect(page.getByRole('button', { name: 'Show passcode' })).toBeInViewport({ ratio: 1 })
+  })
+}

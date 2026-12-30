@@ -261,22 +261,22 @@ u,
 .orange-ul,
 .white-ul {
   width: auto;
-  text-decoration-color: var(--accent-alt);
+  text-decoration-color: var(--highlight-alt, var(--accent-alt));
   text-decoration-thickness: 0.55em;
   text-underline-offset: -0.355em;
   text-decoration-skip-ink: none;
 }
 
 .yellow-ul {
-  text-decoration-color: var(--accent);
+  text-decoration-color: var(--highlight, var(--accent));
 }
 
 .blue-ul {
-  text-decoration-color: var(--secondary);
+  text-decoration-color: var(--highlight-soft, var(--secondary));
 }
 
 .orange-ul {
-  text-decoration-color: var(--accent-alt);
+  text-decoration-color: var(--highlight-alt, var(--accent-alt));
 }
 
 .white-ul {

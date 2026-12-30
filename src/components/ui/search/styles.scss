@@ -11,9 +11,9 @@
     padding: 0.75rem 0.75rem;
     margin: 0.5rem 0 1rem auto;
     width: 100%;
-    background: rgba(10, 10, 10, 0.45);
+    background: var(--field-surface, rgba(10, 10, 10, 0.45));
     border: none;
-    outline: 1px solid rgba(100, 100, 100, 0.3);
+    outline: 1px solid var(--input-outline, rgba(100, 100, 100, 0.3));
     box-shadow: var(--box-shadow-dark);
     transition: all 0.35s ease-in-out;
     border-radius: 2px;
@@ -24,7 +24,7 @@
       top: 15vh;
       left: 5%;
       z-index: 6500;
-      background: rgba(10, 10, 10, 1);
+      background: var(--field-surface, rgb(10, 10, 10));
       width: 90%;
       transition: all 0.5s ease-in-out;
       display: none;

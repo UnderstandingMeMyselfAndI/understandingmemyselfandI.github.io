@@ -131,13 +131,13 @@ body {
 
     &__btn-reject {
 
-      color: var(--btn-reject);
+      color: var(--btn);
       background: var(--btn-reject-surface);
       transition: all 0.3s ease;
     }
 
     &__btn-reject:hover {
-      color: var(--btn-reject-hover);
+      color: var(--btn-hover);
       background: var(--btn-reject-surface-hover);
       transition: all 0.3s ease;
     }

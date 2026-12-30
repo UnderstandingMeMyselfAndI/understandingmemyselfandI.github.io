@@ -230,3 +230,23 @@ body #root .modal {
         }
     }
 }
+
+// Uses the width of a phone: the same side spacing as a normal screen, for forms and lists of links.
+body #root .modal.modal--roomy {
+    padding: 0;
+
+    .modal__wrap {
+        width: 100%;
+        max-width: 480px;
+        padding: 1.5rem var(--gutters);
+    }
+
+    .modal__inner {
+        gap: 1.25rem;
+        padding: 0;
+    }
+
+    .modal__content {
+        text-wrap-style: auto;
+    }
+}
