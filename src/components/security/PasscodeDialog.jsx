@@ -26,7 +26,7 @@ import "./passcodeDialog.scss"
 
 function DialogShell({ title, onClose, children }) {
   return (
-      <Modal title={title} onCancel={onClose} showConfirm={false} showCancel={false}>
+      <Modal title={title} classes={["modal--roomy"]} onCancel={onClose} showConfirm={false} showCancel={false}>
       {children}
       </Modal>
     

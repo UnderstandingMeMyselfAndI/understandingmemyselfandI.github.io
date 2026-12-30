@@ -10,15 +10,19 @@
   color: #fff;
   overflow-y: auto;
   text-shadow: none;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
 }
 
 .lock__body {
+  // Keys are always round: as wide as the screen allows, and small enough for all of them to fit in its height.
+  --gap: 0.75rem;
+  --key: max(44px, min(84px, (100vw - 2rem - 3 * var(--gap)) / 4, (100dvh - 15.5rem) / 4));
+
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   gap: 1rem;
-  width: 100%;
-  max-width: 380px;
+  width: calc(4 * var(--key) + 3 * var(--gap));
   min-height: min-content;
   margin: 0 auto;
 
@@ -27,20 +31,23 @@
   }
 }
 
-.lock__display {
-  position: relative;
-  text-align: right;
+.lock__digits {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  height: 4rem;
+  font-size: 2.6rem;
+  font-weight: 300;
+  line-height: 1;
+  outline: none;
 
-  input {
-    width: 100%;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: #fff;
-    font: 300 3rem / 1.3 system-ui, sans-serif;
-    letter-spacing: 0.02em;
-    text-align: right;
-    outline: none;
+  i {
+    width: 0.8rem;
+    height: 0.8rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #fff;
   }
 }
 
@@ -53,7 +60,10 @@
   h1 {
     margin: 0;
     color: #b0b0b0;
-    font: 400 1rem / 1.4 system-ui, sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    font-variation-settings: "wght" 400;
+    line-height: 1.4;
   }
 }
 
@@ -81,24 +91,16 @@
   min-height: 1.4em;
   margin: 0;
   color: #ffb340;
-  font: 400 1rem / 1.4 system-ui, sans-serif;
-}
-
-.lock__count {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
+  font-size: 1rem;
+  line-height: 1.4;
+  text-align: right;
 }
 
 .lock__keys {
-  --key: min(78px, 11.5dvh);
-
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, var(--key));
   grid-auto-rows: var(--key);
-  gap: 0.75rem;
+  gap: var(--gap);
 }
 
 // `body #root` and `button` beat the app's own button styles, which must not show here.
@@ -108,7 +110,7 @@ body #root .lock button.lock__key {
   width: 100%;
   max-width: none;
   height: 100%;
-  min-height: 48px;
+  min-height: 0;
   padding: 0;
   border: 0;
   border-radius: 999px;
@@ -116,7 +118,7 @@ body #root .lock button.lock__key {
   box-shadow: none;
   background: #333;
   color: #fff;
-  font: 400 1.9rem / 1 system-ui, sans-serif;
+  font: 500 calc(var(--key) * 0.4) / 1 "Plus Jakarta Sans", system-ui, sans-serif;
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
@@ -139,14 +141,15 @@ body #root .lock button.lock__key {
     color: #000;
 
     svg {
-      width: 32px;
-      height: 32px;
+      width: calc(var(--key) * 0.38);
+      height: calc(var(--key) * 0.38);
       fill: #000;
     }
   }
 
   &.lock__key--equals {
     grid-row: span 2;
+    font-size: calc(var(--key) * 0.55);
     background: #ff9f0a;
     color: #000;
   }
@@ -170,21 +173,5 @@ body #root .lock button.lock__key {
     background: var(--input-background);
     color: #fff;
     font: inherit;
-  }
-}
-
-// The same side spacing as the SOS screen, so the links have room.
-body #root .modal.lock__help {
-  padding: 0;
-
-  .modal__wrap {
-    width: 100%;
-    max-width: 480px;
-    padding: 1.5rem var(--gutters);
-  }
-
-  .modal__inner {
-    gap: 1.25rem;
-    padding: 0;
   }
 }

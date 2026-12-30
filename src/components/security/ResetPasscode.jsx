@@ -48,6 +48,7 @@ const ResetPasscode = ({ onClose }) => {
   return (
     <Modal
       title={text.title}
+      classes={["modal--roomy"]}
       showCancel
       confirmLabel={waiting ? `${text.wait} ${cooldown}s` : step === WAIT ? text.confirm : text.next}
       confirmDisabled={blocked}

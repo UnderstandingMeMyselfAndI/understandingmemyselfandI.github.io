@@ -11,7 +11,8 @@ async function recordWin(page, title) {
 }
 
 async function unlock(page, passcode) {
-  await page.getByLabel('Passcode', { exact: true }).fill(passcode)
+  await expect(heading(page)).toBeVisible()
+  await page.keyboard.type(passcode)
   await page.getByRole('button', { name: 'Unlock', exact: true }).click()
 }
 
