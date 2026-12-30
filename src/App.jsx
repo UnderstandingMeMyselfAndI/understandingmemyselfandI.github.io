@@ -1,5 +1,5 @@
 'use client'
-import { useEffect } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import Routing from '@components/routing/Routing'
 import { useThemeStore } from '@store/useThemeStore'
 import useAppStore from '@store/useAppStore'
@@ -17,7 +17,9 @@ import ActivityHost from './components/activity/ActivityHost'
 import { prefetchAllActivities } from './components/activity/activityLoaders'
 import SecurityGate from '@security/SecurityGate'
 import LockScreen from '@security/LockScreen'
+import UnlockSplash from '@security/UnlockSplash'
 import useLocked from '@security/useLocked'
+import { hasPasscode } from '@utils/securityGate'
 import Toolbar from '@ui/toolbar/Toolbar'
 import Tour from '@ui/tour/Tour'
 import HomeScreen from '@components/home/HomeScreen'
@@ -38,6 +40,16 @@ function App() {
   const savedConsent = localStorage.getItem('cookieConsent')
   const hasHydrated = useAppStore((s) => s._hasHydrated)
   const locked = useLocked()
+  const [wasLocked, setWasLocked] = useState(locked)
+  const [showSplash, setShowSplash] = useState(false)
+  const hideSplash = useCallback(() => setShowSplash(false), [])
+
+  // Set while drawing, not in an effect, so the screen underneath never shows first. After resetting a
+  // forgotten passcode there is no passcode, and no splash.
+  if (locked !== wasLocked) {
+    setWasLocked(locked)
+    setShowSplash(!locked && hasPasscode())
+  }
 
   const theme = useThemeStore((s) => s.theme)
 
@@ -80,6 +92,7 @@ function App() {
           <SnackBars />
           <PasscodeDialogController />
         </SecurityGate>
+        {showSplash && <UnlockSplash onDone={hideSplash} />}
         {quickExitEnabled && <Exit />}
       </div>
 

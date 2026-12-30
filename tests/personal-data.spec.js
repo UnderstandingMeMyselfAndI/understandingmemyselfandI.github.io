@@ -179,7 +179,19 @@ for (const width of [320, 360, 390, 1280]) {
       expect(box.x).toBeGreaterThanOrEqual(0)
       expect(box.x + box.width).toBeLessThanOrEqual(list.x + list.width + 1)
     }
-    if (width >= 360) expect(new Set(boxes.map((box) => Math.round(box.y))).size).toBe(1)
+    expect(new Set(boxes.map((box) => Math.round(box.y))).size).toBe(1)
+    if (width < 350) {
+      // Only a symbol, until it is tapped.
+      await controls[3].click()
+      await expect(controls[0]).toBeHidden()
+      expect((await controls[3].boundingBox()).width).toBeGreaterThan(200)
+      await controls[3].fill('bed')
+      await expect(page.getByRole('button', { name: 'Made my bed, Today' })).toBeVisible()
+      await controls[3].fill('')
+      await controls[3].blur()
+      await expect(controls[0]).toBeVisible()
+      return
+    }
     const cut = await controls[3].evaluate((input) => {
       const probe = Object.assign(document.createElement('span'), { textContent: input.placeholder })
       probe.style.cssText = `position:absolute;font:${getComputedStyle(input).font}`

@@ -164,3 +164,29 @@ for (const [width, height] of [[320, 480], [360, 640], [414, 896], [1280, 800]])
     await expect(page.getByRole('button', { name: 'Show passcode' })).toBeInViewport({ ratio: 1 })
   })
 }
+
+test('the Ummi logo plays after the right passcode and never before, and a tap skips it', async ({ page }) => {
+  await openApp(page, '/more')
+  await setPasscode(page)
+  await page.goto('/days-counter')
+  const splash = page.locator('.unlock-splash')
+  await press(page, ['1', '1', '1', '1', '1', '1', 'Unlock'])
+  await expect(page.getByText('Incorrect passcode')).toBeVisible()
+  await expect(page.locator('.ummi-logo')).toHaveCount(0)
+
+  await press(page, [...PASSCODE, 'Unlock'])
+  await expect(splash).toBeVisible()
+  await expect(splash).toHaveCount(0) // on its own
+  await expect(page).toHaveURL('/days-counter')
+  await expect(page.getByRole('button', { name: '(0/10)' })).toBeVisible()
+
+  await page.reload()
+  await press(page, [...PASSCODE, 'Unlock'])
+  const exit = page.getByRole('button', { name: 'Quick exit' })
+  expect(await exit.evaluate((el) => {
+    const { x, y, width, height } = el.getBoundingClientRect()
+    return el.contains(document.elementFromPoint(x + width / 2, y + height / 2))
+  })).toBe(true)
+  await splash.click()
+  await expect(splash).toHaveCount(0, { timeout: 300 }) // long before it would end
+})
