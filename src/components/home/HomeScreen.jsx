@@ -42,12 +42,8 @@ const HomeScreen = () => {
 
   return (
     <div className='home'>
-      {showGreeting && isEarlyVisit && (
-        <>
-          <Header />
-          <Welcome onSeeTools={() => goToTools()} showToolsLink={toolsEnabled} />
-        </>
-      )}
+      {showGreeting && <Header />}
+      {showGreeting && isEarlyVisit && <Welcome onSeeTools={() => goToTools()} showToolsLink={toolsEnabled} />}
       {showGreeting && !isEarlyVisit && <WelcomeBack onSeeTools={() => goToTools()} showToolsLink={toolsEnabled} />}
       {toolsEnabled && (
         <div className='home__screen home__tools' ref={toolsRef}>

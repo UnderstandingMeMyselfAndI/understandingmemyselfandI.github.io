@@ -152,13 +152,11 @@ const Quiz = () => {
 
   return (
     <section id={name} className={`activity activity-${name} activity--titled fixed show`}>
-      <ActivityHeader id={23} onClose={view === "stats" ? () => setView("start") : handleClose}>
-        {started && (
-          <button className='cancel-btn' onClick={resetQuiz}>
-            Exit
-          </button>
-        )}
-      </ActivityHeader>
+      {/* Closing the results or a quiz goes back to the start of the quiz. Closing that leaves it. */}
+      <ActivityHeader
+        id={23}
+        onClose={view === "stats" ? () => setView("start") : started ? resetQuiz : handleClose}
+      />
       <div className='inner'>
         {view === "start" ? (
           <QuizStart onStart={handleStart} levels={questions.levels} />

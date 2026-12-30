@@ -3,7 +3,6 @@ import PropTypes from "prop-types"
 import parse from "html-react-parser"
 import DOMPurify from "dompurify"
 import usePrivateStore from "@store/usePrivateStore"
-import Logo from "@ui/logo/Logo"
 import SeeTools from "./SeeTools"
 import { strings } from "@data/config"
 
@@ -17,7 +16,6 @@ const WelcomeBack = ({ onSeeTools, showToolsLink }) => {
 
   return (
     <section className='home__screen home__welcome home__welcome--back' id='welcome'>
-      <Logo />
       <h1>{title}</h1>
       <p className='home__lead'>{parse(DOMPurify.sanitize(message))}</p>
       {showToolsLink && (

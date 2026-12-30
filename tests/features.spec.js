@@ -50,3 +50,13 @@ test('the Wheel of Life dialogs can be closed', async ({ page }) => {
   await page.locator('.modal').getByRole('button', { name: 'Okay' }).click()
   await expect(page.locator('.modal')).toHaveCount(0)
 })
+
+test('closing a quiz goes back to its start, and closing that leaves it', async ({ page }) => {
+  await openApp(page, '/recovery-quiz')
+  await page.getByRole('button', { name: 'Start Quiz' }).click()
+  await expect(page.getByText('1 of 15')).toBeVisible()
+  await page.locator('.activity .close-btn').click()
+  await expect(page.getByRole('button', { name: 'Start Quiz' })).toBeVisible()
+  await page.locator('.activity .close-btn').click()
+  await expect(page).toHaveURL('/')
+})

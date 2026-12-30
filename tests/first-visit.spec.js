@@ -51,3 +51,21 @@ test('the optional tour can be followed to the end', async ({ page }) => {
   await page.getByRole('button', { name: 'Done' }).click()
   await expect(page.getByRole('heading', { name: 'Quick exit' })).toBeHidden()
 })
+
+test('scrolling down turns "Understanding" and "Myself", and going back up plays the opening again', async ({ page }) => {
+  await openApp(page)
+  const understanding = page.locator('.header__w0w')
+  const word = page.locator('.header__w0')
+  const height = async () => (await understanding.boundingBox()).height
+  await expect(word).toHaveCSS('opacity', '1')
+  const upright = await height()
+
+  await page.locator('.main').evaluate((main) => main.scrollTo(0, 200))
+  await expect(word).toHaveCSS('color', 'rgb(255, 165, 8)')
+  await expect.poll(height).toBeGreaterThan(upright * 5)
+
+  await page.locator('.main').evaluate((main) => main.scrollTo(0, 0))
+  await expect(word).toHaveCSS('opacity', '0') // starting again
+  await expect(word).toHaveCSS('opacity', '1')
+  await expect.poll(height).toBeCloseTo(upright, 0)
+})

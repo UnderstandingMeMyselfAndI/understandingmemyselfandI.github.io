@@ -37,29 +37,6 @@ body div.main section.activity-quiz {
     box-shadow: none;
   }
 
-  .cancel-btn {
-    background: var(--surface-secondary);
-    color: var(--primary);
-    border: 1px solid var(--primary);
-    padding: 0.5rem 1rem;
-    border-radius: 20px;
-    cursor: pointer;
-    font-size: 0.9rem;
-    font-weight: 600;
-    font-variation-settings: 'wght' 600;
-    transition: all 0.2s ease;
-    box-shadow: none;
-
-    &:hover {
-      background: var(--surface-secondary);
-      transform: translateY(-1px);
-    }
-
-    &:active {
-      transform: translateY(0);
-    }
-  }
-
   .inner {
     position: absolute;
     z-index: 15001;

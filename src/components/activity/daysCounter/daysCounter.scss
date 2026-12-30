@@ -320,10 +320,9 @@
     &::placeholder {
       color: var(--placeholder);
       opacity: 0.75;
-
-      font-weight: 500;
-      font-variation-settings: "wght" 500;
-      font-size: variables.$lrg_size;
+      // The same as a typed name.
+      font: inherit;
+      font-variation-settings: inherit;
     }
 
     &:focus {

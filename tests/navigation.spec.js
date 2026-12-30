@@ -36,8 +36,7 @@ test('More shows only its buttons, and each section opens on its own', async ({ 
     ['About Ummi', '/footer', page.getByText('Big up yourself,')],
     ['Privacy Policy', '/privacy-policy', page.getByText('Your data and privacy')],
   ]) {
-    // Tap the right side: the quick exit button floats over the left column on phones.
-    await moreTile(page, name).click({ position: { x: 100, y: 20 } })
+    await moreTile(page, name).click()
     await expect(page).toHaveURL(path)
     await expect(page.getByRole('heading', { name, exact: true })).toBeVisible()
     await expect(content).toBeVisible()

@@ -2,6 +2,17 @@
 <html lang="en" style="touch-action: pan-x pinch-zoom; scroll-behavior: auto" class="">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // After a quick exit, Back must not show Ummi again. See src/utils/quickExit.js.
+      try {
+        if (sessionStorage.getItem('ummi.left')) {
+          if (performance.getEntriesByType('navigation')[0]?.type === 'back_forward') {
+            document.documentElement.style.display = 'none'
+            location.replace('https://www.google.com/')
+          } else sessionStorage.removeItem('ummi.left')
+        }
+      } catch {}
+    </script>
     <link rel="icon" type="image/svg+xml" href="/icons/UmmiIcon2.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta

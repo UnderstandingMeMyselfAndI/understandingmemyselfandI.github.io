@@ -6,7 +6,7 @@
   --breakpoint-mobile: 768px;
   --breakpoint-sml: 420px;
   --gutters: 1.25rem;
-  --activity-header-height: calc(4rem + env(safe-area-inset-top));
+  --activity-header-height: calc(4.5rem + env(safe-area-inset-top));
 
   --max-width: 600px;
   --max-inner-width: 600px;

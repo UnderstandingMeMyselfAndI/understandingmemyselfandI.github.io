@@ -74,11 +74,10 @@ function App() {
           {activity === SOS_ID && <SosScreen />}
           {tourOpen && <Tour />}
 
-          {quickExitEnabled && <Exit />}
-
           <SnackBars />
           <PasscodeDialogController />
         </SecurityGate>
+        {quickExitEnabled && <Exit />}
       </div>
 
       <Backdrop initialImageId={2} initialDelay={3000} interval={6000} parallaxStrength={0} className='backdrop' />

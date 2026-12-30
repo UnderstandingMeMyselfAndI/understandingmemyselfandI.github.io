@@ -3,6 +3,7 @@
 @import '@scss/globals.css';
 
 section#header {
+  --header-orange: rgb(255, 165, 8); // the same orange as the first version of the app
   // position: relative;
 
   -webkit-user-select: none;
@@ -31,6 +32,16 @@ section#header .header {
   min-height: 100vh;
   margin: 0;
   padding: 0;
+
+  // Marks the top of the page. Once it is scrolled away, the words turn.
+  &__top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 12%;
+    pointer-events: none;
+  }
 
   &__group-wrap {
     position: absolute;
@@ -129,12 +140,16 @@ section#header .header {
     // color: var(--text-primary);
   }
 
-  &__w0 {
-    // opacity: 0;
+  &__w0,
+  &__w1,
+  &__w2 {
+    transition: color 0.35s ease-in-out;
+  }
 
+  &__w0 {
 
     &.leaving {
-      color: var(--accent);
+      color: var(--header-orange);
     }
   }
 
@@ -154,7 +169,7 @@ section#header .header {
     }
 
     &.leaving {
-      color: var(--accent);
+      color: var(--header-orange);
     }
   }
 
@@ -166,7 +181,7 @@ section#header .header {
 
   &__w2 {
     &.leaving {
-      color: var(--accent);
+      color: var(--header-orange);
     }
   }
 
@@ -178,7 +193,7 @@ section#header .header {
 
   &__w3 {
     transform: rotateY(720deg);
-    color: var(--accent-alt);
+    color: var(--header-orange);
   }
 
   &__w4w {
@@ -190,28 +205,4 @@ section#header .header {
   &__w4 {
     transform-origin: 0% 100%;
   }
-
-  // &__arrow-group-1 {
-  //   position: fixed;
-  //   top: 70%;
-  // }
-
-  // &__arrow-group-3 {
-  //   position: fixed;
-  //   top: 70%;
-  // }
-
-  // &__arrow-cont {
-  //   &.a1 {
-  //     opacity: 0;
-  //     transform: scaleY(-100%);
-  //   }
-  // }
-
-  // &__arrow {
-  //   width: 34px;
-  //   height: 34px;
-  //   opacity: 0.75;
-  //   fill: var(--secondary);
-  // }
 }

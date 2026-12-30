@@ -948,10 +948,11 @@ const strings = {
         { target: ".tools-wrapper", title: "The tools", text: "Swipe up and down to browse. Tap one to see what it is and when it can help." },
         { target: ".tools__views", title: "Your own tools", text: "Tap Add inside a tool to save it. You can then make your saved tools your home screen." },
         { target: ".toolbar", title: "Getting around", text: "Use these tabs to log your wins, count your days and get help fast with SOS. Everything else, including settings, is in More." },
-        { target: ".exit-wrap", title: "Quick exit", text: "Leaves Ummi and opens Google straight away. Drag it wherever you like, or turn it off in Settings." },
+        { target: ".quick-exit", title: "Quick exit", text: "This symbol is always at the top right. One tap leaves Ummi and opens Google straight away. You can turn it off in Settings." },
       ],
     },
   },
+  quickExit: { label: "Quick exit" },
   sos: {
     title: "SOS",
     intro: "If you or someone else is in danger, call your local emergency number now.",

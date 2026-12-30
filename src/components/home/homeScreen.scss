@@ -2,24 +2,29 @@
 
 // The page scrolls inside .main. Each part of the home screen fills it and snaps into place.
 .main:has(.home) {
-  scroll-snap-type: y mandatory;
+  // Not mandatory: that would skip the space where "Understanding" and "Myself" turn.
+  scroll-snap-type: y proximity;
 }
 
 // Room for the tab bar, so that the last part can reach the top of the screen.
 .home {
   padding-bottom: var(--tab-bar-height);
 
+  &__screen {
+    scroll-snap-align: start;
+  }
+
   &__screen,
   section#header {
-    scroll-snap-align: start;
     box-sizing: border-box;
     min-height: var(--screen-height);
   }
 
   section#header {
-    margin-bottom: 0;
+    // Room for the words that turn when scrolling down.
+    margin-bottom: 40dvh;
     height: var(--screen-height);
-    overflow: hidden;
+    overflow: visible;
 
     .header {
       min-height: 100%;
