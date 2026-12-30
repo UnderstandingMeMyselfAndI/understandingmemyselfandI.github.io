@@ -8,7 +8,7 @@
     position: absolute;
     border-radius: var(--border-radius);
     outline: 2px solid var(--accent);
-    box-shadow: 0 0 0 200vmax rgba(10, 8, 25, 0.75);
+    box-shadow: 0 0 0 200vmax var(--tour-shade, rgba(10, 8, 25, 0.75));
     transition: all 0.25s ease;
   }
 
@@ -22,7 +22,7 @@
     max-width: 420px;
     padding: 1.25rem;
     border-radius: var(--border-radius-lrg);
-    background: #2e2a5c;
+    background: var(--solid-surface-deep, #2e2a5c);
     color: #fff;
     text-align: left;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);

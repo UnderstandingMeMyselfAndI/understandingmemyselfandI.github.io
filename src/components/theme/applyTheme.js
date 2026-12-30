@@ -5,7 +5,7 @@ export const DEFAULT_THEME = 'full-colour'
 // index.html reads the same key before the app loads, so the page never flashes the wrong theme.
 export const THEME_KEY = 'ummi-theme'
 
-const BROWSER_BAR = { light: '#f5f4f9', dark: '#121316', 'full-colour': '#151515' }
+const BROWSER_BAR = { light: '#f5f5f5', dark: '#121316', 'full-colour': '#151515' }
 
 export function readTheme() {
   try {

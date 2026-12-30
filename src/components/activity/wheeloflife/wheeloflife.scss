@@ -17,7 +17,7 @@ section#wheel-of-life {
   overflow: hidden;
   padding: 0.75rem;
 
-  background: rgba(57, 51, 104, 0.5);
+  background: rgba(51, 51, 51, 0.5);
 
   // Colours of the wheel, the same as the first version of the app
   --wheel-orange: rgb(255, 165, 8);
@@ -42,15 +42,15 @@ section#wheel-of-life {
 
 // Darker lines and numbers, so the wheel can be read on a light background
 body.light section#wheel-of-life {
-  background: rgba(230, 227, 240, 0.5);
+  background: rgba(229, 229, 229, 0.5);
 
   --wheel-orange: #a85a00;
   --wheel-number-color: #a85a00;
-  --wheel-lavender: #5a4db8;
-  --wheel-outer-border-color: rgba(57, 51, 104, 0.35);
-  --wheel-divider-color: rgba(57, 51, 104, 0.7);
-  --wheel-subsection-color: rgba(57, 51, 104, 0.35);
-  --wheel-keyline: rgba(57, 51, 104, 0.3);
+  --wheel-lavender: #4a4a4a;
+  --wheel-outer-border-color: rgba(51, 51, 51, 0.35);
+  --wheel-divider-color: rgba(51, 51, 51, 0.7);
+  --wheel-subsection-color: rgba(51, 51, 51, 0.35);
+  --wheel-keyline: rgba(51, 51, 51, 0.3);
   text-shadow: none;
 
   &::after {
