@@ -7,7 +7,9 @@ const background = (page, selector) =>
   page.locator(selector).first().evaluate((element) => getComputedStyle(element).backgroundColor)
 
 test('the app starts in full colour, and a chosen theme is still there next time', async ({ page }) => {
-  await openApp(page, '/settings')
+  await openApp(page, '/more')
+  await moreTile(page, 'Theme').click()
+  await expect(page).toHaveURL('/theme')
   await expect(page.getByRole('radio', { name: 'Full colour' })).toBeChecked()
   await expect(page.locator('.backdrop-image').first()).toBeAttached()
 
@@ -83,6 +85,7 @@ for (const theme of ['light', 'dark']) {
       '/footer',
       '/privacy-policy',
       '/settings',
+      '/theme',
       '/recovery-timeline',
       '/wheel-of-life',
       '/units-calculator',
@@ -95,3 +98,19 @@ for (const theme of ['light', 'dark']) {
     expect(Object.fromEntries(Object.entries(faint).filter(([, found]) => found.length))).toEqual({})
   })
 }
+
+test('the snackbar is orange with dark text in every theme, and clear of quick exit', async ({ page }) => {
+  for (const theme of ['light', 'dark', 'full-colour']) {
+    await page.addInitScript((value) => localStorage.setItem('ummi-theme', value), theme)
+    if (theme === 'light') await openApp(page, '/tools/h-a-l-t-')
+    else await page.reload()
+    await expect(page.locator('html')).toHaveAttribute('data-theme', theme)
+    await page.getByText(/^(Add|Remove)$/).click()
+    const snackbar = page.locator('.snackbar-alert')
+    await expect(snackbar).toHaveCSS('background-color', 'rgb(240, 165, 43)')
+    await expect(snackbar).toHaveCSS('color', 'rgb(27, 27, 31)')
+    await expect(snackbar).toHaveCSS('border-radius', '4px')
+    const exit = await page.getByRole('button', { name: 'Quick exit' }).boundingBox()
+    await expect.poll(async () => (await snackbar.boundingBox()).y).toBeGreaterThanOrEqual(exit.y + exit.height)
+  }
+})

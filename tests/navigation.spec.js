@@ -31,7 +31,7 @@ test('More shows only its buttons, and each section opens on its own', async ({ 
   await expect(page.locator('.more .activity')).toHaveCount(0)
   for (const [name, path, content] of [
     ['Lingo & Phrases', '/lingo-and-phrases', page.getByPlaceholder(/Search Lingo/)],
-    ['Share', '/share', page.getByText('scan the QR Code')],
+    ['Theme', '/theme', page.getByRole('radio').first()],
     ['Newsletter', '/newsletter', page.getByRole('textbox').first()],
     ['About Ummi', '/footer', page.getByText('Big up yourself,')],
     ['Privacy Policy', '/privacy-policy', page.getByText('Your data and privacy')],
@@ -44,6 +44,23 @@ test('More shows only its buttons, and each section opens on its own', async ({ 
     await closeActivity(page)
     await expect(page).toHaveURL('/more')
   }
+})
+
+test('Share opens from the title bar of More, clear of the title and quick exit', async ({ page }) => {
+  await openApp(page, '/more')
+  await page.setViewportSize({ width: 320, height: 568 })
+  await expect(moreTile(page, 'Share')).toHaveCount(0)
+  const share = page.getByRole('button', { name: 'Share Ummi' })
+  const title = await page.getByRole('heading', { name: 'More' }).boundingBox()
+  const icon = await share.boundingBox()
+  const exit = await page.getByRole('button', { name: 'Quick exit' }).boundingBox()
+  expect(title.x + title.width).toBeLessThanOrEqual(icon.x)
+  expect(icon.x + icon.width).toBeLessThanOrEqual(exit.x)
+  await share.click()
+  await expect(page).toHaveURL('/share')
+  await expect(page.getByText('scan the QR Code')).toBeVisible()
+  await closeActivity(page)
+  await expect(page).toHaveURL('/more')
 })
 
 test('the back button returns to the screen before', async ({ page }) => {

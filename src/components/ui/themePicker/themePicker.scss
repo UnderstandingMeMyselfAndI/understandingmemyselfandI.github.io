@@ -1,20 +1,7 @@
-@use '@scss/variables';
-
 .theme-picker {
   width: 100%;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: none;
-
-  legend {
-    margin: 0 0 0.75rem auto; // Settings lines its titles up on the right
-    padding: 0;
-    color: var(--accent);
-    font-size: variables.$med_size;
-    font-weight: 700;
-    font-variation-settings: 'wght' 700;
-  }
+  max-width: 480px;
+  margin: 1.5rem auto 0;
 
   &__options {
     display: grid;
@@ -49,7 +36,7 @@
     flex-direction: column;
     justify-content: flex-end;
     gap: 6px;
-    height: 84px;
+    height: 150px;
     padding: 10px;
     border-radius: var(--border-radius-lrg);
     outline: 1px solid var(--input-border);

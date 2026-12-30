@@ -10,45 +10,41 @@ div.snackbars {
   font-weight: 600;
   font-variation-settings: "wght" 600;
 
+  // Below the quick exit button, which would otherwise cover the end of the message.
+  .snackBar.MuiSnackbar-root {
+    top: calc(env(safe-area-inset-top) + 68px);
+  }
+
+  // The same orange and dark text in every theme, so the message is always easy to read.
   div.snackbar-alert {
-    color: var(--text-primary);
+    --snackbar-text: #1b1b1f;
+
+    color: var(--snackbar-text);
+    background: #f0a52b !important;
+    border-radius: 4px;
     display: flex;
     align-content: center;
     flex-flow: row wrap;
     align-items: center;
     box-shadow: var(--box-shadow), var(--box-shadow);
     padding: 0.5rem 1.5rem 0.5rem 1rem;
-    position: relative;
-
-    &::after {
-      position: absolute;
-      content: "";
-      width: 100%;
-      height: 100%;
-      top: 0;
-      left: 0;
-      z-index: -1;
-      background: var(--background-linear-gradient);
-      border-radius: var(--border-radius);
-      opacity: 0.5;
-    }
-
-    &::before {
-      position: absolute;
-      content: "";
-      width: 100%;
-      height: 100%;
-      top: 0;
-      left: 0;
-      z-index: -2;
-      opacity: 1;
-      background: var(--surface-primary);
-      border-radius: var(--border-radius);
-    }
 
     button {
+      color: var(--snackbar-text);
+      background: transparent;
       box-shadow: none;
-      border: 1px solid var(--secondary);
+      border: 1px solid var(--snackbar-text);
+      border-radius: 4px;
+
+      &:focus-visible {
+        outline: 2px solid var(--snackbar-text);
+        outline-offset: 2px;
+      }
+    }
+
+    svg {
+      color: var(--snackbar-text);
+      fill: var(--snackbar-text);
     }
   }
 

@@ -24,7 +24,7 @@ Never skip or loosen a test to make it pass.
 
 - Components are `.jsx` with a default export, in a folder with a lowercase first letter. Styles go in
   an `.scss` file beside the component, using the CSS variables in `src/scss/globals.css`.
-- There are three themes: light, dark and full colour, the default. Light and dark are in `src/scss/themes.scss`.
+- There are three themes: light, dark and full colour, the default. People choose one under More, Theme. Light and dark are in `src/scss/themes.scss`.
   Use the colour variables, so a style works in all three. `tests/themes.spec.js` fails on faint text in light and dark.
   Peng is always very dark grey.
 - Import with the aliases in `vite.config.js`, such as `@components`, `@store` and `@utils`.

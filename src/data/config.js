@@ -917,7 +917,7 @@ const strings = {
     },
   ],
   themes: {
-    title: "Theme",
+    label: "Choose a theme",
     names: { light: "Light", dark: "Dark", "full-colour": "Full colour" },
   },
   home: {
@@ -943,7 +943,7 @@ const strings = {
       openOnMine: "Show <b>My Tools</b> when opening Ummi",
       empty: "Open a tool and tap Add to save it to your own tools.",
     },
-    more: { title: "More" },
+    more: { title: "More", share: "Share Ummi" },
     tour: {
       next: "Next",
       back: "Back",

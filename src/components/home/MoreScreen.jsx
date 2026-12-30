@@ -2,7 +2,7 @@ import useAppStore from "@store/useAppStore"
 import usePrivateStore from "@store/usePrivateStore"
 import { prefetchActivity } from "@activity/activityLoaders"
 import { strings } from "@data/config"
-import { MORE_ID } from "@data/screens"
+import { MORE_ID, SHARE_ID, THEME_ID } from "@data/screens"
 import Lingo from "@activity/lingo/Lingo"
 import NewsletterSignUp from "@activity/newsletterSignup/NewsletterSignUp"
 import InstallCTA from "@activity/install/InstallCTA"
@@ -10,12 +10,14 @@ import Footer from "@activity/footer/Footer"
 import Share from "@activity/footer/Share"
 import ActivityHeader from "@ui/activityHeader/ActivityHeader"
 import IconLock from "@icons/IconLock"
+import IconShare from "@icons/IconShare"
 import IconView from "@icons/IconView"
+import ThemePicker from "@ui/themePicker/ThemePicker"
 import { MORE_TILES, isAvailable } from "./features"
 import "./moreScreen.scss"
 
-// Tiles that open here, above the tab bar. The others open through ActivityHost.
-const SECTIONS = { 13: Lingo, 14: Share, 15: NewsletterSignUp, 16: InstallCTA, 18: Footer }
+// What opens here, above the tab bar. The other tiles open through ActivityHost.
+const SECTIONS = { 13: Lingo, [SHARE_ID]: Share, 15: NewsletterSignUp, 16: InstallCTA, 18: Footer, [THEME_ID]: ThemePicker }
 
 const INSTALL_ID = 16
 const runsInstalled = window.matchMedia("(display-mode: standalone)").matches
@@ -25,6 +27,7 @@ const MoreScreen = () => {
   const setActivity = useAppStore((s) => s.setActivity)
   const setTourOpen = useAppStore((s) => s.setTourOpen)
   const requestPasscodeDialog = useAppStore((s) => s.requestPasscodeDialog)
+  const quickExitEnabled = useAppStore((s) => s.quickExitEnabled)
   const appState = useAppStore()
   const privateState = usePrivateStore()
 
@@ -45,7 +48,18 @@ const MoreScreen = () => {
   return (
     <div className='more'>
       <section className='more__menu' id='more'>
-        <h1>{strings.home.more.title}</h1>
+        <div className='more__title-bar'>
+          <h1>{strings.home.more.title}</h1>
+          <button
+            type='button'
+            className='more__share'
+            aria-label={strings.home.more.share}
+            title={strings.home.more.share}
+            onClick={() => setActivity(SHARE_ID)}>
+            <IconShare />
+          </button>
+          {quickExitEnabled && <span className='more__quick-exit-space' />}
+        </div>
         <div className='more__grid'>
           {tiles.map(({ id, title, url, Icon }) => (
             <button

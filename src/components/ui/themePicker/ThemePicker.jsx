@@ -8,8 +8,7 @@ const ThemePicker = () => {
   const setTheme = useThemeStore((s) => s.setTheme)
 
   return (
-    <fieldset className='theme-picker'>
-      <legend>{strings.themes.title}</legend>
+    <div className='theme-picker' role='radiogroup' aria-label={strings.themes.label}>
       <div className='theme-picker__options'>
         {THEMES.map((name) => (
           <label className='theme-picker__option' key={name}>
@@ -23,7 +22,7 @@ const ThemePicker = () => {
           </label>
         ))}
       </div>
-    </fieldset>
+    </div>
   )
 }
 
