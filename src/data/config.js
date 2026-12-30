@@ -912,6 +912,42 @@ const strings = {
       },
     },
   ],
+  home: {
+    seeTools: "See the tools",
+    takeTour: "Take a quick tour",
+    hintNone: "Save the tools that work for you and you can make them your home screen.",
+    hintSaved: "Open My tools and you can make them your home screen.",
+    welcome: {
+      title: "Welcome to Ummi",
+      intro: "Ummi is a free companion app for addiction recovery. It puts the tools taught in recovery groups in your pocket.",
+      points: [
+        { title: "Find what works for you", text: "Tools from ACT, CBT, DBT and SMART, explained in plain language." },
+        { title: "Build your own toolbox", text: "Save the tools you like and make them your home screen." },
+        { title: "Private", text: "No account needed. What you save stays on your device." },
+      ],
+    },
+    tabs: { label: "Main", tools: "Tools", wins: "Wins", days: "Days", more: "More" },
+    views: {
+      label: "Which tools to show",
+      mine: "My tools",
+      all: "All tools",
+      openOnMine: "Open Ummi on my tools",
+      empty: "Open a tool and tap Add to save it to your own tools.",
+    },
+    more: { title: "More" },
+    tour: {
+      next: "Next",
+      back: "Back",
+      done: "Done",
+      skip: "Close",
+      steps: [
+        { target: ".tools-wrapper", title: "The tools", text: "Swipe up and down to browse. Tap one to see what it is and when it can help." },
+        { target: ".tools__views", title: "Your own tools", text: "Tap Add inside a tool to save it. You can then make your saved tools your home screen." },
+        { target: ".toolbar", title: "Getting around", text: "Use these tabs to log your wins and count your days. Everything else, including settings, is in More." },
+        { target: ".exit-wrap", title: "Quick exit", text: "Leaves Ummi and opens Google straight away. Drag it wherever you like, or turn it off in Settings." },
+      ],
+    },
+  },
   toolbox: {
     added: "Added to your toolbox",
     removed: "Removed from your toolbox",

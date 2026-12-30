@@ -3,50 +3,32 @@ import { useEffect } from 'react'
 import Routing from '@components/routing/Routing'
 import { useThemeStore } from '@store/useThemeStore'
 import useAppStore from '@store/useAppStore'
-import { usePrivateStore } from '@store/usePrivateStore'
 import applyTheme from '@components/theme/applyTheme'
-import Header from '@activity/header/Header.jsx'
-import Footer from '@activity/footer/Footer'
-import Introduction from '@activity/introduction/Introduction'
-import YourPrivacyCTA from '@activity/privacy/YourPrivacyCTA'
-import ToolsCTA from '@activity/tools/ToolsCTA.jsx'
-import WallpapersCTA from '@activity/wallpapers/WallpapersCTA'
 import Backdrop from '@components/backdrop/Backdrop'
 
 import SnackBars from '@ui/snackbars/SnackBars.jsx'
 import PasscodeDialogController from './components/security/PasscodeDialogController'
-import InstallCTA from '@activity/install/InstallCTA'
-import DaysCounterCTA from '@activity/daysCounter/DaysCounterCTA'
-import AppMenu from '@ui/menu/AppMenu'
-import ActivityGroup from '@activity/activityGroup/ActivityGroup'
 import CookieConsent from '@activity/cookieConsent/CookieConsent'
 import UmmiAgeGate from '@components/ageGate/UmmiAgeGate'
 import AppLoading from '@ui/loading/AppLoading'
-import NewsletterSignUp from '@activity/newsletterSignup/NewsletterSignUp'
 import Exit from '@ui/exit/Exit'
 import Vcn from '@components/visits/Vcn.jsx'
-import Lingo from '@activity/lingo/Lingo'
-import UnitsCalculatorCTA from '@activity/unitsCalculator/UnitsCalculatorCTA'
-import WheelOfLifeCTA from '@activity/wheeloflife/WheelOfLifeCTA'
-import TimelineCTA from '@activity/timeline/TimelineCTA'
-import QuizCTA from '@activity/quiz/QuizCTA'
 import ActivityHost from './components/activity/ActivityHost'
 import { prefetchAllActivities } from './components/activity/activityLoaders'
 import SecurityGate from '@security/SecurityGate'
 import Toolbar from '@ui/toolbar/Toolbar'
-import ToolbarWidgets from '@ui/toolbar/ToolbarWidgets'
+import Tour from '@ui/tour/Tour'
+import HomeScreen from '@components/home/HomeScreen'
+import MoreScreen from '@components/home/MoreScreen'
+import { HOME_IDS, MORE_IDS } from '@data/screens'
 import './App.scss'
 import './scss/_fonts.scss'
 
 window.__APP_LOADED = true
 
 function App() {
-  const toolsEnabled = usePrivateStore((s) => s.toolsEnabled)
-  const daysCounterEnabled = usePrivateStore((s) => s.daysCounterEnabled)
-  const unitsCalculatorEnabled = usePrivateStore((s) => s.unitsCalculatorEnabled)
-  const wheelOfLifeEnabled = usePrivateStore((s) => s.wheelOfLifeEnabled)
-  const quizEnabled = usePrivateStore((s) => s.quizEnabled)
-
+  const activity = useAppStore((s) => s.activity)
+  const tourOpen = useAppStore((s) => s.tourOpen)
   const quickExitEnabled = useAppStore((s) => s.quickExitEnabled)
   const ageVerified = useAppStore((s) => s.ageVerified)
   const savedConsent = localStorage.getItem('cookieConsent')
@@ -84,28 +66,11 @@ function App() {
        
         <SecurityGate>
           {/* Security gated content*/}
-          <AppMenu />
           <Toolbar />
-          <ToolbarWidgets />
           <ActivityHost />
-          <ActivityGroup>
-            
-            <Header />
-            <Introduction />
-            {toolsEnabled && <ToolsCTA />}
-            {daysCounterEnabled && <DaysCounterCTA />}
-            {unitsCalculatorEnabled && <UnitsCalculatorCTA />}
-            <TimelineCTA />
-            {wheelOfLifeEnabled && <WheelOfLifeCTA />}
-            <Lingo />
-            {quizEnabled && <QuizCTA />}
-            <WallpapersCTA />
-            <YourPrivacyCTA />
-            <NewsletterSignUp />
-            <InstallCTA />
-            <Footer />
-           
-          </ActivityGroup>
+          {HOME_IDS.includes(activity) && <HomeScreen />}
+          {MORE_IDS.includes(activity) && <MoreScreen />}
+          {tourOpen && <Tour />}
 
           {quickExitEnabled && <Exit />}
 

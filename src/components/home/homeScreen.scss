@@ -1,0 +1,134 @@
+@use "@scss/variables";
+
+// The page scrolls inside .main. Each part of the home screen fills it and snaps into place.
+.main:has(.home) {
+  scroll-snap-type: y mandatory;
+}
+
+// Room for the tab bar, so that the last part can reach the top of the screen.
+.home {
+  padding-bottom: var(--tab-bar-height);
+
+  &__screen,
+  section#header {
+    scroll-snap-align: start;
+    box-sizing: border-box;
+    min-height: var(--screen-height);
+  }
+
+  section#header {
+    margin-bottom: 0;
+    height: var(--screen-height);
+    overflow: hidden;
+
+    .header {
+      min-height: 100%;
+    }
+  }
+
+  &__tools {
+    height: var(--screen-height);
+    overflow: hidden;
+  }
+
+  &__welcome {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: calc(1rem + env(safe-area-inset-top)) var(--gutters) 0.5rem;
+    color: var(--on-secondary);
+    text-shadow: var(--text-shadow-dark);
+
+    h1 {
+      margin: 0;
+      font-size: variables.$h1_size;
+      line-height: 1.15;
+      color: var(--accent);
+    }
+
+    .ummi-logo img {
+      width: 88px;
+    }
+  }
+
+  &__lead {
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.4;
+  }
+
+  &__points {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+
+    li {
+      padding: 0.6rem 1rem;
+      border-radius: var(--border-radius);
+      background: color-mix(in srgb, var(--btn-surface, #3c426d) 80%, transparent);
+      line-height: 1.4;
+    }
+
+    strong,
+    span {
+      display: block;
+    }
+
+    strong {
+      font-weight: 700;
+      font-variation-settings: "wght" 700;
+    }
+
+    span {
+      font-size: 0.95rem;
+    }
+  }
+
+  &__hint {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+
+  button.home__see-tools {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.25rem 1rem;
+    background: none;
+    outline: none;
+    color: var(--on-secondary);
+
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+    }
+
+    svg {
+      width: 32px;
+      height: 32px;
+      animation: see-tools 2s ease-in-out infinite;
+    }
+  }
+}
+
+@keyframes see-tools {
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home button.home__see-tools svg {
+    animation: none;
+  }
+}

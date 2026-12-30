@@ -1,19 +1,24 @@
-// import React from 'react';
-// import PropTypes from "prop-types"
-import ButtonSimple from '@buttons/ButtonSimple'
-import  './toolbarBtn.scss';
+import PropTypes from "prop-types"
+import "./toolbarBtn.scss"
 
-const ToolbarBtn = ({icon, label}) => {
+const ToolbarBtn = ({ icon, label, active = false, onClick, onPointerDown }) => (
+  <button
+    type='button'
+    className={"toolbarBtn" + (active ? " active" : "")}
+    aria-current={active ? "page" : undefined}
+    onPointerDown={onPointerDown}
+    onClick={onClick}>
+    <span className='toolbarBtn__icon'>{icon}</span>
+    {label}
+  </button>
+)
 
-    return (
-        <ButtonSimple label={label} classes={["toolbarBtn"]}>
-            <div className="toolbarBtn__icon">{icon}</div>
-        </ButtonSimple>
-    );
-};
+ToolbarBtn.propTypes = {
+  icon: PropTypes.node.isRequired,
+  label: PropTypes.string.isRequired,
+  active: PropTypes.bool,
+  onClick: PropTypes.func.isRequired,
+  onPointerDown: PropTypes.func,
+}
 
-// Toolbar.propTypes = {
-
-// };
-
-export default ToolbarBtn;
+export default ToolbarBtn

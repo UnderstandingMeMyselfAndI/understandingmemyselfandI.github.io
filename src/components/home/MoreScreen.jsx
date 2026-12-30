@@ -1,0 +1,90 @@
+import { useEffect } from "react"
+import useAppStore from "@store/useAppStore"
+import usePrivateStore from "@store/usePrivateStore"
+import { prefetchActivity } from "@activity/activityLoaders"
+import { activities } from "@data/config"
+import { strings } from "@data/config"
+import { MORE_IDS } from "@data/screens"
+import Lingo from "@activity/lingo/Lingo"
+import YourPrivacyCTA from "@activity/privacy/YourPrivacyCTA"
+import NewsletterSignUp from "@activity/newsletterSignup/NewsletterSignUp"
+import InstallCTA from "@activity/install/InstallCTA"
+import Footer from "@activity/footer/Footer"
+import IconEventList from "@icons/IconEventList"
+import IconInformation from "@icons/IconInformation"
+import IconLiquor from "@icons/IconLiquor"
+import IconMobileArrowDown from "@icons/IconMobileArrowDown"
+import IconMobileArrowUpRight from "@icons/IconMobileArrowUpRight"
+import IconQuiz from "@icons/IconQuiz"
+import IconRewards from "@icons/IconRewards"
+import IconSettings from "@icons/IconSettings"
+import IconView from "@icons/IconView"
+import IconWallpaper from "@icons/IconWallpaper"
+import IconWheel from "@icons/IconWheel"
+import "./moreScreen.scss"
+
+// Activity id and icon, in the order shown.
+const TILES = [
+  [21, IconEventList],
+  [22, IconWheel],
+  [5, IconLiquor],
+  [13, IconInformation],
+  [23, IconQuiz],
+  [24, IconRewards],
+  [6, IconWallpaper],
+  [14, IconMobileArrowUpRight],
+  [16, IconMobileArrowDown],
+  [12, IconSettings],
+]
+
+const MoreScreen = () => {
+  const activity = useAppStore((s) => s.activity)
+  const setActivity = useAppStore((s) => s.setActivity)
+  const setTourOpen = useAppStore((s) => s.setTourOpen)
+  const appState = useAppStore()
+  const privateState = usePrivateStore()
+
+  const isAvailable = ({ conditions = [] }) =>
+    conditions.every(({ state, value }) => (state in privateState ? privateState : appState)[state] === value)
+
+  const tiles = TILES.map(([id, Icon]) => ({ ...activities.find((a) => a.id === id), Icon })).filter(isAvailable)
+
+  // Sections of this screen, such as Lingo, open by scrolling to them.
+  useEffect(() => {
+    if (!MORE_IDS.includes(activity)) return
+    const { anchorID } = activities.find((a) => a.id === activity)
+    if (anchorID) document.getElementById(anchorID)?.scrollIntoView({ block: "start" })
+  }, [activity])
+
+  return (
+    <div className='more'>
+      <section className='more__menu' id='more'>
+        <h1>{strings.home.more.title}</h1>
+        <div className='more__grid'>
+          {tiles.map(({ id, title, url, Icon }) => (
+            <button
+              type='button'
+              className='more__tile'
+              key={id}
+              onPointerDown={() => prefetchActivity(url)}
+              onClick={() => setActivity(id)}>
+              <Icon />
+              <span>{title}</span>
+            </button>
+          ))}
+          <button type='button' className='more__tile' onClick={() => setTourOpen(true)}>
+            <IconView />
+            <span>{strings.home.takeTour}</span>
+          </button>
+        </div>
+      </section>
+      <Lingo />
+      <YourPrivacyCTA />
+      <NewsletterSignUp />
+      <InstallCTA />
+      <Footer />
+    </div>
+  )
+}
+
+export default MoreScreen

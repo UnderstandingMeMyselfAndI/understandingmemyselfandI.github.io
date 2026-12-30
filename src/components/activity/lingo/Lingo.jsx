@@ -103,7 +103,6 @@ const Lingo = () => {
   const inViewRef = useOnInView(
     (inView) => {
       if (!inView) {
-        setActivity(-1)
         setIsModal(false)
       }
     },

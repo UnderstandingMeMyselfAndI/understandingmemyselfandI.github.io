@@ -2,6 +2,8 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "ummi-app",
   "compatibility_date": "2026-10-12",
+  // Lets Cloudflare build a preview for branches other than main.
+  "previews": {},
   "assets": {
     "not_found_handling": "single-page-application",
   },

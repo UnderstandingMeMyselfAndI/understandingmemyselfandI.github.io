@@ -15,7 +15,6 @@ const styles = {
   alignItems: 'center',
   fontSize: '0.8rem',
   color: '#e7aafa',
-  outline: '10px solid yellow',
   gap: '1rem',
 }
 const styles_bar_container = {

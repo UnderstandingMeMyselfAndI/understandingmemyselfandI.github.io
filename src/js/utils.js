@@ -120,6 +120,9 @@ export function setBrowserHistory(url, title) {
     document.title = title
   }
 
+  // Already there, for example after the back button. Pushing again would trap people on the page.
+  if (new URL(url, window.location.href).pathname === window.location.pathname) return
+
   if (history.pushState) {
     window.history.pushState({ page: title }, '', url)
   }

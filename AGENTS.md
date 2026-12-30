@@ -27,6 +27,7 @@ Never skip or loosen a test to make it pass.
 - A new activity needs an entry in `src/data/activities.js` and a loader in
   `src/components/activity/activityLoaders.js`. The loader key must equal the activity's `url`.
   Never change existing activity ids, because other code refers to them.
+- `src/data/screens.js` lists which activity ids share the Home and More screens and show the tab bar.
 - React Compiler is not switched on in `vite.config.js`, although the README says it is.
 
 ## User data

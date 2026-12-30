@@ -44,6 +44,8 @@
 
   --burger-stack-height: 50px;
   --toolbar-menu-height: 60px;
+  --tab-bar-height: calc(var(--toolbar-menu-height) + env(safe-area-inset-bottom));
+  --screen-height: calc(100dvh - var(--tab-bar-height));
 }
 
 .baseline {

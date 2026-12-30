@@ -1,8 +1,14 @@
 @use "@scss/variables";
 @import "@scss/globals.css";
 
+// Fills its part of the home screen.
+.home__tools > .activity-tools {
+  height: 100%;
+  padding: 0;
+  width: 100%;
+}
+
 #the-tools {
-  scroll-margin-top: 20vh;
   margin: 0 auto;
   max-width: none;
 }
@@ -25,24 +31,20 @@ body .activity-recovery-tools-cta {
 // }
 
 body section#the-tools {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
+  position: relative;
+  width: 100%;
+  height: 100%;
   padding: 0;
   margin: 0 auto;
   line-height: 1;
 
   .tools-wrapper {
     // contains the tools
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translate(-50%, 0);
+    flex: 1;
+    min-height: 0;
     display: flex;
     flex-direction: column;
-    height: 100vh;
+    width: 100%;
     overflow: hidden;
     max-width: var(--max-width);
     margin: 0 auto;
@@ -56,8 +58,12 @@ body section#the-tools {
 
   .tools {
     position: relative;
-    padding: var(--gutters);
-    width: calc(100% - var(--gutters)*2);
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    padding: calc(var(--gutters) + env(safe-area-inset-top)) var(--gutters) 0;
 
     header {
       width: 100%;
@@ -85,7 +91,7 @@ body section#the-tools {
         transition: color 0.2s var(--transition-ease);
 
         &.your-tools {
-          color: var(--keyline);
+          color: var(--accent);
           transition: color 0.2s var(--transition-ease);
         }
       }

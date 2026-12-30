@@ -10,6 +10,7 @@ const DEFAULTS = {
   yourToolsEnabled: true,
   toolboxFilterEnabled: true,
   filterTools: false,
+  myToolsHome: false, // open the app on the saved tools
   toolsEnabled: true,
   
 
@@ -65,6 +66,7 @@ export const usePrivateStore = create((set, get) => {
           ...s,
           ...DEFAULTS,
           ...app,
+          filterTools: Boolean(app.myToolsHome && app.userToolIDs?.length),
           status: 'ready',
           hydrated: true,
         }))
@@ -77,6 +79,7 @@ export const usePrivateStore = create((set, get) => {
 
     // --- Tools -----------------------------------------------------------
     setFilterTools: (v) => update({ filterTools: v }),
+    setMyToolsHome: (v) => update({ myToolsHome: v }),
     setToolIDs: (ids) => update({ userToolIDs: ids }),
     addTool: (id) => {
       if (get().userToolIDs.includes(id)) return

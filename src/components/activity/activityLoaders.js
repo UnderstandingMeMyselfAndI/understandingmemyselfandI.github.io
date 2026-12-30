@@ -12,7 +12,6 @@ import { lazy } from 'react'
 // Keys must match `url` in @data/config exactly. Paths are relative to the
 // activity/ folder.
 export const ACTIVITY_LOADERS = {
-  tools: () => import('./tools/Tools.jsx'),
   'days-counter': () => import('./daysCounter/DaysCounter'),
   'units-calculator': () => import('./unitsCalculator/UnitsCalculator'),
   'wallpaper-gallery': () => import('./wallpapers/WallpaperGallery'),

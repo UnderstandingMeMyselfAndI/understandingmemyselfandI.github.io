@@ -5,6 +5,7 @@ import { trackEvent } from '@js/analytics/analytics'
 import data from '@data/tools'
 import { getUrlPathSegments, isEmpty, sanitizeStringForUrl, setBrowserHistory } from '@js/utils.js'
 import { strings } from '@data/config'
+import { TOOLS_ID } from '@data/screens'
 
 // TODO: #14 Ga event names need to be changed phrase_viewed - > [name of phrase]_viewed
 // TODO: #15 Ga event names need to be changed acronym_viewed - > [name of acronym]_tool_viewed
@@ -26,6 +27,12 @@ const acronyms = data.tools.nodes.reduce((acc, acronym) => {
   return acc
 }, {})
 
+const toolsBySlug = Object.fromEntries(
+  data.tools.nodes.map((tool) => [sanitizeStringForUrl(tool.title.toLowerCase()), tool]),
+)
+
+const TOOL_DETAIL_ID = 17
+
 // --- Best Practices ---
 // Using window.origin is often cleaner if the port is standard.
 // The original implementation is kept for correctness with custom ports.
@@ -33,6 +40,7 @@ const appURL = `${window.location.protocol}//${window.location.host}`
 
 const Routing = () => {
   const setActivity = useAppStore((s) => s.setActivity)
+  const setAcronymID = useAppStore((s) => s.setAcronymID)
   const acronymID = useAppStore((s) => s.acronymID)
   const gae = useAppStore((s) => s.gae) // Google analytics enabled
   const isFirstPageLoad = useRef(true)
@@ -126,6 +134,12 @@ const Routing = () => {
     // console.log('activity', activity)
     // console.log('isFirstPageLoad.current', isFirstPageLoad.current)
 
+    // A tool sets its own address in the effect below.
+    if (activity === TOOL_DETAIL_ID) {
+      isFirstPageLoad.current = false
+      return
+    }
+
     if (activity !== -1 && !isFirstPageLoad.current && activityObj?.title && activityObj?.url) {
       // console.log('activitiesById', activitiesById)
       doSetBrowserHistory(activityObj, activityObj.title)
@@ -146,7 +160,7 @@ const Routing = () => {
   // --- Best Practices: useEffect for Side Effects ---
   // This effect handles setting the URL when a tool/acronym is selected.
   useEffect(() => {
-    if (acronymID === -1) return
+    if (acronymID === -1 || activity !== TOOL_DETAIL_ID) return
     const acronym = acronyms[acronymID]
     const activityObjTools = activitiesById[1]
 
@@ -161,7 +175,7 @@ const Routing = () => {
       trackEvent(`${acronym.title}_tool_viewed`, {}, gae)
     }
     // console.groupEnd()
-  }, [acronymID, gae])
+  }, [acronymID, activity, gae])
 
   const logChildRoute = useCallback(
     (segments) => {
@@ -187,7 +201,10 @@ const Routing = () => {
     // console.log('handleUrlChange')
     const segments = getUrlPathSegments()
 
-    if (segments.length === 0) return
+    if (segments.length === 0) {
+      useAppStore.getState().goHome()
+      return
+    }
 
     // --- Performance: O(1) lookup ---
     const activityObj = activitiesByUrl[segments[0]] || null
@@ -196,7 +213,15 @@ const Routing = () => {
       return
     }
 
-    // console.log('setActivity id:', activityObj?.id)
+    // A tool's own address, such as /tools/h-a-l-t-
+    const tool = activityObj.id === TOOLS_ID && segments[1] && toolsBySlug[segments[1]]
+    if (tool) {
+      setAcronymID(tool.id)
+      setActivity(TOOL_DETAIL_ID)
+      logChildRoute(segments)
+      return
+    }
+
     setActivity(activityObj.id ?? -1)
     if (!activityObj.modal) {
       // console.log('scroll to ', activityObj?.anchorID)
@@ -211,7 +236,7 @@ const Routing = () => {
     }
 
     isFirstPageLoad.current = false
-  }, [setActivity, logChildRoute])
+  }, [setActivity, setAcronymID, logChildRoute])
 
   // --- Best Practices: Centralized Effect for Event Listeners ---
   // Manages all history/navigation event listeners in one place.

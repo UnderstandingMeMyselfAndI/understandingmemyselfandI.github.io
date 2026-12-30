@@ -4,6 +4,7 @@
 
 import { create } from "zustand"
 import { loadConfig, saveConfig } from "@utils/settingsStorage"
+import { MORE_IDS, TAB_BAR_IDS } from "@data/screens"
 
 const DEFAULTS = {
   // Theme & accessibility
@@ -61,6 +62,8 @@ const EPHEMERAL = {
   showSnackbar: false,
   passcodeDialogRequest: 0,
   activity: -1,
+  cameFromMore: false,
+  tourOpen: false,
   childRoute: [],
   accData: [],
   showToolsOnly: false,
@@ -172,7 +175,15 @@ export const useAppStore = create((set, get) => {
     setShowSnackbar: (v) => set({ showSnackbar: v }),
     setSnackbarAction: (v) => set({ snackbarAction: v }),
     requestPasscodeDialog: () => set((s) => ({ passcodeDialogRequest: s.passcodeDialogRequest + 1 })),
-    setActivity: (v) => set({ activity: v }),
+    // Activities close by going to -1. One opened from More goes back to More instead.
+    setActivity: (v) =>
+      set((s) => {
+        const closing = v === -1 && !TAB_BAR_IDS.includes(s.activity)
+        if (closing && s.cameFromMore) return { activity: MORE_IDS[0] }
+        return { activity: v, cameFromMore: TAB_BAR_IDS.includes(v) ? MORE_IDS.includes(v) : s.cameFromMore }
+      }),
+    goHome: () => set({ activity: -1, cameFromMore: false }),
+    setTourOpen: (v) => set({ tourOpen: v }),
     setChildRoute: (v) => set({ childRoute: v }),
     setAccData: (v) => set({ accData: v }),
     setShowToolsOnly: (v) => set({ showToolsOnly: v }),

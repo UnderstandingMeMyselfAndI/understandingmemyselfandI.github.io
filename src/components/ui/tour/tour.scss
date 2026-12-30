@@ -1,0 +1,79 @@
+.tour {
+  position: fixed;
+  inset: 0;
+  z-index: 156000; // above the quick exit button, which the tour points at
+  overflow: hidden;
+
+  &__spotlight {
+    position: absolute;
+    border-radius: var(--border-radius);
+    outline: 2px solid var(--accent);
+    box-shadow: 0 0 0 200vmax rgba(10, 8, 25, 0.75);
+    transition: all 0.25s ease;
+  }
+
+  &__card {
+    position: absolute;
+    left: 50%;
+    bottom: calc(var(--tab-bar-height) + 1rem);
+    transform: translateX(-50%);
+    box-sizing: border-box;
+    width: calc(100% - 2rem);
+    max-width: 420px;
+    padding: 1.25rem;
+    border-radius: var(--border-radius-lrg);
+    background: #2e2a5c;
+    color: #fff;
+    text-align: left;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+
+    &--top {
+      top: calc(1rem + env(safe-area-inset-top));
+      bottom: auto;
+    }
+
+    h2 {
+      margin: 0.25rem 0 0.5rem;
+      font-size: 1.35rem;
+      line-height: 1.25;
+      color: #f5a623;
+    }
+
+    p {
+      margin: 0 0 1rem;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+  }
+
+  &__count {
+    font-size: 0.8rem;
+    opacity: 0.8;
+  }
+
+  &__buttons {
+    display: flex;
+    justify-content: space-between;
+
+    button {
+      padding: 0.75rem 1.5rem;
+    }
+
+    button.tour__quiet {
+      padding-inline: 0.5rem;
+      background: none;
+      outline: none;
+      color: #fff;
+    }
+
+    button:focus-visible {
+      outline: 2px solid #f5a623;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tour__spotlight {
+    transition: none;
+  }
+}

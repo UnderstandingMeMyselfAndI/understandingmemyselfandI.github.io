@@ -71,14 +71,22 @@ const useScrollEffects = (config = DEFAULT_CONFIG, scrollContainer = null) => {
       item.element.style.transform = `scale(${scale})`
     })
 
-    rafId.current = requestAnimationFrame(calculateEffects)
   }, [config, scrollContainer])
+
+  // Recalculate once per frame while something moves, not all the time: this list stays on the home screen.
+  const requestUpdate = useCallback(() => {
+    if (rafId.current) return
+    rafId.current = requestAnimationFrame(() => {
+      rafId.current = null
+      calculateEffects()
+    })
+  }, [calculateEffects])
 
   const start = useCallback(() => {
     if (isActive.current) return
     isActive.current = true
-    rafId.current = requestAnimationFrame(calculateEffects)
-  }, [calculateEffects])
+    requestUpdate()
+  }, [requestUpdate])
 
   const stop = useCallback(() => {
     isActive.current = false
@@ -90,7 +98,8 @@ const useScrollEffects = (config = DEFAULT_CONFIG, scrollContainer = null) => {
 
   const registerItem = useCallback((index, element, isCarouselItem = true) => {
     itemsRef.current[index] = { element, isCarouselItem }
-  }, [])
+    requestUpdate()
+  }, [requestUpdate])
 
   const unregisterItem = useCallback((index) => {
     itemsRef.current[index] = null
@@ -98,8 +107,15 @@ const useScrollEffects = (config = DEFAULT_CONFIG, scrollContainer = null) => {
 
   useEffect(() => {
     start()
-    return () => stop()
-  }, [start, stop])
+    const container = scrollContainer?.current ?? window
+    container.addEventListener("scroll", requestUpdate, { passive: true })
+    window.addEventListener("resize", requestUpdate)
+    return () => {
+      container.removeEventListener("scroll", requestUpdate)
+      window.removeEventListener("resize", requestUpdate)
+      stop()
+    }
+  }, [start, stop, requestUpdate, scrollContainer])
 
   return {
     start,
@@ -369,10 +385,11 @@ const MenuCarousel = ({ data, filterIDs, showFavourites, handleClick, descriptio
       style={{
         height: "100%",
         overflowY: "auto",
+        overscrollBehavior: "contain",
         position: "relative",
         WebkitOverflowScrolling: "touch",
       }}>
-      <div style={{ paddingTop: "50vh" }} />
+      <div style={{ paddingTop: "30vh" }} />
 
       <div className='accronym-menu'>{carouselItems}</div>
 
@@ -382,7 +399,7 @@ const MenuCarousel = ({ data, filterIDs, showFavourites, handleClick, descriptio
         </DescriptionItem>
       )}
 
-      <div style={{ paddingBottom: "50vh" }} />
+      <div style={{ paddingBottom: "30vh" }} />
     </div>
   )
 }

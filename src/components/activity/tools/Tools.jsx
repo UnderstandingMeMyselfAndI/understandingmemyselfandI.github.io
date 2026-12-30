@@ -2,11 +2,10 @@ import { useMemo, useEffect } from "react"
 import useAppStore from "@store/useAppStore"
 import usePrivateStore from "@store/usePrivateStore"
 import MenuCarousel from "@activity/tools/menuCarousel/MenuCarousel"
-import BadgeToolbox from "@ui/badges/BadgeToolbox"
 import parse from "html-react-parser"
 import DOMPurify from "dompurify"
 import { prefetchActivity } from "@activity/activityLoaders"
-import CloseBtn from "@buttons/close/CloseBtn"
+import ToolViews from "./ToolViews"
 import toolsData from "@data/tools.js"
 import { strings } from "@data/config.js"
 import "./tools.scss"
@@ -17,11 +16,10 @@ const Tools = () => {
   const data = toolsData.tools.nodes
 
   const yourToolsEnabled = usePrivateStore((s) => s.yourToolsEnabled)
-  const filterTools = usePrivateStore((s) => s.filterTools)
+  const filterTools = usePrivateStore((s) => s.filterTools && s.yourToolsEnabled && s.userToolIDs.length > 0)
   const getActiveToolIDs = usePrivateStore((s) => s.getActiveToolIDs)
   const setActivity = useAppStore((s) => s.setActivity)
   const setAcronymID = useAppStore((s) => s.setAcronymID)
-  const setMenuCarouselPosition = useAppStore((s) => s.setMenuCarouselPosition)
 
   const content = strings.activity.find((a) => a.name === component_name) || null
 
@@ -48,11 +46,6 @@ const Tools = () => {
     setAcronymID(id)
   }
 
-  const handleClose = () => {
-    setMenuCarouselPosition(null)
-    setActivity(-1)
-  }
-
   const descriptionContent = content?.description && (
     <div className='tools-description'>
       {content.description.map((html, i) => (
@@ -65,15 +58,13 @@ const Tools = () => {
     <div className={`activity activity-${component_name}`}>
       <section id='the-tools'>
         <div className='tools'>
-          <CloseBtn onClick={handleClose} />
           <header>
             <div className='tools_title'>
-              <h2 className={filterTools ? "your-tools" : ""}>{filterTools ? "Your " : "All "} Tools</h2>
+              <h2 className={filterTools ? "your-tools" : ""}>{filterTools ? strings.home.views.mine : content?.title}</h2>
               <div className='tools__intro'>{content?.introduction}</div>
             </div>
-
-            <BadgeToolbox showBadge={yourToolsEnabled} />
           </header>
+          {yourToolsEnabled && <ToolViews showingMine={filterTools} />}
           <div className='tools-wrapper'>
             <MenuCarousel
               handleClick={handleClick}

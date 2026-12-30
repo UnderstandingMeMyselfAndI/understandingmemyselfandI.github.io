@@ -6,7 +6,7 @@ import parse from 'html-react-parser'
 import DOMPurify from 'dompurify'
 import useAppStore from '@store/useAppStore'
 import { strings } from '@data/config'
-import { useOnInView } from 'react-intersection-observer'
+import { getInstallPrompt } from '@utils/installPrompt'
 
 // import PWAInstall from '@khmyznikov/pwa-install/react-legacy'
 // import { PWAInstallElement } from '@khmyznikov/pwa-install'
@@ -25,28 +25,14 @@ const InstallCTA = () => {
     console.warn('No content found for activity "Install"')
   }
 
-  const setActivity = useAppStore((state) => state.setActivity)
-
-  const inViewRef = useOnInView(
-    (inView) => {
-      if (!inView) {
-        setActivity(-1)
-      }
-    },
-    {
-      threshold: 0.1,
-      rootMargin: '0% 0% 0% 0%',
-    },
-  )
-
   const appleUsersContent = 'Tap the <b><u>Share icon</u></b></b>'
   const appleUsersContent2 = '<br />on your device and then select <br /><b><u>Add to Home Screen</u></b>'
 
   const setIsInstalled = useAppStore((state) => state.setIsInstalled)
   const setIsInstallable = useAppStore((state) => state.setIsInstallable)
-  const [deferredPrompt, setDeferredPrompt] = useState(null)
+  const [deferredPrompt, setDeferredPrompt] = useState(getInstallPrompt)
   const [showInstallBtn, setShowInstallBtn] = useState(true)
-  const [showInstallCTA, setShowInstalCTA] = useState(false)
+  const [showInstallCTA, setShowInstalCTA] = useState(() => getInstallPrompt() !== null)
 
   useEffect(() => {
     setIsInstallable(showInstallCTA)
@@ -95,14 +81,14 @@ const InstallCTA = () => {
 
     deferredPrompt.prompt() // Show the prompt
 
-    const { choiceResult } = await deferredPrompt.userChoice
+    const choiceResult = await deferredPrompt.userChoice
 
     if (choiceResult.outcome === 'accepted') {
       // User accepted the PWA installation
       setShowInstallBtn(false)
     } else {
       // User dismissed the PWA installation
-      setShowInstallBtn(true)``
+      setShowInstallBtn(true)
     }
 
     // Clear the deferredPrompt so it can be garbage collected
@@ -114,7 +100,7 @@ const InstallCTA = () => {
   //TODO: #18 Create wide screen screenshots for install prompt
 
   return (
-    <section className={`activity activity-${name} show`} ref={inViewRef}>
+    <section className={`activity activity-${name} show`}>
       <div id='install'>
         <h3>
           <u className='yellow-ul'>{!showInstallBtn ? content?.cta?.postInstall?.title : content?.cta?.title}</u>
