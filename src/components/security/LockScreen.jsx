@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import PropTypes from "prop-types"
+import BackspaceOutlinedIcon from "@mui/icons-material/BackspaceOutlined"
 import { strings } from "@data/config"
 import { URGENT_LINKS } from "@data/helpLinks"
 import HelpLinks from "@components/sos/HelpLinks"
@@ -17,6 +18,9 @@ const text = strings.lock
 /**
  * The passcode screen, made to look like a calculator. Nothing on it, in the browser tab or in the address
  * may say what the app is or what is in it. That includes text that only a screen reader reads out.
+ *
+ * There is no input or form here on purpose. Browsers offer to save what is typed into one and then fill it
+ * in, so that anyone holding the phone would only have to press "=".
  */
 const LockScreen = ({ ready }) => {
   const [passcode, setPasscode] = useState("")
@@ -26,13 +30,17 @@ const LockScreen = ({ ready }) => {
   const [panel, setPanel] = useState(null) // null, "help" or "reset"
   const [biometric] = useState(isBiometricEnabled)
   const biometricAttempted = useRef(false)
+  const displayRef = useRef(null)
 
   useDisguise()
 
-  const type = (value) => {
+  const type = (change) => {
     setError("")
-    setPasscode(digitsOnly(value))
+    setPasscode((current) => digitsOnly(change(current)))
   }
+  const add = (value) => type((current) => current + value)
+  const removeLast = () => type((current) => current.slice(0, -1))
+  const clear = () => type(() => "")
 
   // On success the app replaces this screen.
   const attempt = async (open, failure) => {
@@ -48,8 +56,7 @@ const LockScreen = ({ ready }) => {
     }
   }
 
-  const submit = (event) => {
-    event.preventDefault()
+  const submit = () => {
     if (!passcode) return
     setPasscode("")
     attempt(() => unlock(passcode), text.wrong)
@@ -63,15 +70,33 @@ const LockScreen = ({ ready }) => {
     unlockWithBiometric().catch(() => {}) // the key on the screen tries again
   }, [ready, biometric])
 
+  useEffect(() => displayRef.current?.focus(), [])
+
+  // For a real keyboard. A phone's own keyboard never opens.
+  useEffect(() => {
+    if (panel) return undefined
+    const handleKeyDown = (event) => {
+      if (event.ctrlKey || event.metaKey || event.altKey) return
+      if (/^\d$/.test(event.key)) add(event.key)
+      else if (event.key === "Backspace") removeLast()
+      else if (event.key === "Escape") clear()
+      // On a button, Enter already presses that button.
+      else if (event.key === "Enter" && !event.target.closest?.("button")) submit()
+    }
+    window.addEventListener("keydown", handleKeyDown)
+    return () => window.removeEventListener("keydown", handleKeyDown)
+  })
+
   const digit = (value, extra = "") => (
-    <button key={value} type='button' className={"lock__key" + extra} onClick={() => type(passcode + value)}>
+    <button key={value} type='button' className={"lock__key" + extra} onClick={() => add(value)}>
       {value}
     </button>
   )
 
   return (
     <main className='lock'>
-      <form className='lock__body' onSubmit={submit}>
+      {/* A click must not move the focus to a key, or Enter would press that key again. */}
+      <div className='lock__body' onMouseDown={(event) => event.preventDefault()}>
         <div className='lock__display'>
           <div className='lock__line'>
             <h1>{text.title}</h1>
@@ -83,44 +108,43 @@ const LockScreen = ({ ready }) => {
               {visible ? <IconView /> : <IconViewOff />}
             </button>
           </div>
-          {/* The keys below replace the phone's own keyboard. A real keyboard works too. */}
-          <input
-            type={visible ? "text" : "password"}
-            inputMode='none'
-            aria-label={text.input}
-            autoComplete='off'
-            autoFocus
-            value={passcode}
-            onChange={(event) => type(event.target.value)}
-          />
+          <div
+            className='lock__digits'
+            ref={displayRef}
+            tabIndex={-1}
+            role='status'
+            aria-label={`${text.input}: ${passcode.length} ${text.entered}`}>
+            {visible ? passcode : [...passcode].map((_, i) => <i key={i} />)}
+          </div>
           <p className='lock__message' role='alert'>
             {error}
           </p>
-          <span className='lock__count' aria-live='polite'>
-            {passcode && `${passcode.length} ${text.entered}`}
-          </span>
         </div>
 
-        {/* Keeps the cursor in the display, so typing on a real keyboard still works after a tap. */}
-        <div className='lock__keys' onMouseDown={(event) => event.preventDefault()}>
+        <div className='lock__keys'>
           {["7", "8", "9"].map((value) => digit(value))}
           <button
             type='button'
             className='lock__key lock__key--light'
             aria-label={text.back}
-            onClick={() => type(passcode.slice(0, -1))}>
-            ⌫
+            onClick={removeLast}>
+            <BackspaceOutlinedIcon />
           </button>
           {["4", "5", "6"].map((value) => digit(value))}
           <button
             type='button'
             className='lock__key lock__key--light'
             aria-label={text.clear}
-            onClick={() => type("")}>
+            onClick={clear}>
             C
           </button>
           {["1", "2", "3"].map((value) => digit(value))}
-          <button type='submit' className='lock__key lock__key--equals' aria-label={text.unlock} disabled={busy}>
+          <button
+            type='button'
+            className='lock__key lock__key--equals'
+            aria-label={text.unlock}
+            disabled={busy}
+            onClick={submit}>
             =
           </button>
           <button
@@ -142,10 +166,10 @@ const LockScreen = ({ ready }) => {
             </button>
           )}
         </div>
-      </form>
+      </div>
 
       {panel === "help" && (
-        <Modal title={text.help} classes={["lock__help"]} showCancel cancelLabel={text.close} onCancel={() => setPanel(null)}>
+        <Modal title={text.help} classes={["modal--roomy"]} showCancel cancelLabel={text.close} onCancel={() => setPanel(null)}>
           <p className='sos__intro'>{strings.sos.intro}</p>
           <HelpLinks links={URGENT_LINKS} urgent />
           <button type='button' className='sos__btn' onClick={() => setPanel("reset")}>

@@ -8,6 +8,10 @@ import IconViewOff from '@icons/IconViewOff'
 import './passcodeDialog.scss'
 import { digitsOnly, MAX_PASSCODE_LENGTH as MAX_LENGTH } from '@utils/securityGate'
 
+// Browsers and password managers offer to save what is typed into a password input. A saved passcode opens the
+// app for anyone holding the phone, so where CSS can hide the digits this is a plain text input.
+const canMask = CSS.supports('-webkit-text-security', 'disc')
+
 export default function PasscodeField({ id, label, value, onChange, autoFocus = false, hint }) {
   const [visible, setVisible] = useState(false)
   const inputRef = useRef(null)
@@ -50,11 +54,14 @@ export default function PasscodeField({ id, label, value, onChange, autoFocus = 
         <input
           id={id}
           ref={inputRef}
-          className='pc-field__input'
-          type={visible ? 'text' : 'password'}
+          className={'pc-field__input' + (visible ? '' : ' pc-field__input--hidden')}
+          type={canMask || visible ? 'text' : 'password'}
           inputMode='numeric'
           pattern='[0-9]*'
           autoComplete='off'
+          data-1p-ignore=''
+          data-bwignore=''
+          data-lpignore='true'
           value={value}
           onChange={handleChange}
           maxLength={MAX_LENGTH}
