@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useSwipeable } from 'react-swipeable'
-import CloseBtn from '@ui/buttons/close/CloseBtn'
+import ActivityHeader from '@ui/activityHeader/ActivityHeader'
 import IconCloseSmallBold from '@icons/IconCloseSmallBold'
 import IconArrowChevronLeft from '@icons/IconArrowChevronLeft'
 import IconArrowChevronRight from '@icons/IconArrowChevronRight'
@@ -262,7 +262,7 @@ const DaysCounter = () => {
   // }
 
   return (
-    <section className={`activity activity-${name} `}>
+    <section className={`activity activity-${name} activity--titled`}>
       
       {showSettings && 
       <Modal className={`${name}__dc-settings-modal `} onConfirm={handleCloseSettings} confirmLabel={"Close"} >
@@ -344,14 +344,10 @@ const DaysCounter = () => {
         </div>
       </Modal>
         }
+      <ActivityHeader id={2} onClose={handleClose} />
       <div className={`days-counter`}>
         <div className='days-counter__wrap'>
           <div className='days-counter__inner'>
-            <CloseBtn classes='days-counter__close-btn' onClick={handleClose} />
-
-            <header className='days-counter__header'>
-              <h3>{component_strings.title}</h3>
-            </header>
 
             {showDialog && (
               <Dialog

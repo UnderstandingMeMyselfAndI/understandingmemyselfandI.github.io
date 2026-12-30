@@ -1,7 +1,7 @@
 import React, { useState, useRef, useMemo } from "react"
 import useAppStore from "@store/useAppStore"
 import usePrivateStore from "@store/usePrivateStore"
-import CloseBtn from "@buttons/close/CloseBtn"
+import ActivityHeader from '@ui/activityHeader/ActivityHeader'
 import { strings } from "@data/config"
 import Confirm from "@ui/confirm/Confirm"
 import Modal from "@ui/modal/Modal"
@@ -285,7 +285,7 @@ const WheelOfLife = () => {
 
   return (
     <>
-      <section id={name} className={`activity activity-${name}`}>
+      <section id={name} className={`activity activity-${name} activity--titled`}>
         {showConfirm && (
           <Confirm
             title={confirmConfig.title}
@@ -299,13 +299,9 @@ const WheelOfLife = () => {
           />
         )}
 
-        <CloseBtn onClick={handleClose} />
+        <ActivityHeader id={22} onClose={handleClose} />
         <div className={`inner wheel-layout ${isCompareMode ? "mode-compare" : ""}`}>
           <header className='wol__header wheel-header'>
-            <div className='wol__header-top header-top'>
-              <h1>Wheel of Life</h1>
-            </div>
-
             <div className='wol__preferences wheel-preferences'>
               <div className='wol__wheel-count wheel-count'>
                 <div>{wheelHistory.length}</div>
@@ -347,12 +343,11 @@ const WheelOfLife = () => {
               {compareBtn(isCompareMode)}
               <div
                 className={
-                  "wol__control-btn btn" + (rememberWheels && wheelHistory.length > 1 ? "active " : " inactive")
+                  "wol__control-btn btn" + (rememberWheels && wheelHistory.length > 1 ? " active" : " inactive")
                 }
                 onClick={() => (wheelHistory.length > 0 ? handleDeleteAll() : null)}>
                 <DeleteForeverIcon />
               </div>
-              {console.log("isWheelComplete", isWheelComplete(), " rememberWheels ", rememberWheels)}
               <div
                 className={
                   "wol__control-btn btn" +

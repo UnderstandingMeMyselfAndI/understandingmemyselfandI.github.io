@@ -1,0 +1,53 @@
+@use "@scss/variables";
+
+body #root .activity.activity--titled {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  margin: 0;
+  padding-top: var(--activity-header-height);
+}
+
+body #root .activity .activity-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9000; // above the feature's content, below dialogs
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  height: var(--activity-header-height);
+  margin: 0;
+  padding: env(safe-area-inset-top) 0.5rem 0 var(--gutters);
+  background: var(--btn-surface, #3c426d);
+
+  &__title {
+    flex: 1;
+    min-width: 0; // lets a long title wrap instead of pushing the buttons out
+    margin: 0;
+    padding: 0;
+    font-size: 1.5rem;
+    line-height: 1.1;
+    font-weight: 800;
+    font-variation-settings: "wght" 800;
+    text-align: left;
+    color: var(--accent);
+  }
+
+  .close-btn {
+    position: relative;
+    inset: auto;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    transform: none;
+  }
+
+  .close-btn-wrap {
+    transform: translate(-50%, -50%);
+  }
+}

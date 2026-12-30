@@ -1,7 +1,7 @@
 import { useState, useRef, useCallback, useEffect } from 'react'
 import useAppStore from '@store/useAppStore'
 import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined'
-import CloseBtn from '@ui/buttons/close/CloseBtn'
+import ActivityHeader from '@ui/activityHeader/ActivityHeader'
 
 import DoneIcon from '@mui/icons-material/Done'
 import RestartAltOutlinedIcon from '@mui/icons-material/RestartAltOutlined'
@@ -859,15 +859,15 @@ const PengGameAI = () => {
 
   // JSX – added new sliders in settings modal
   return (
-    <section id={name} className={`activity activity-${name} show fixed`}>
-      {!showSettings && <CloseBtn onClick={handleClose} />}
-      <div className='peng-game-inner'>
-        <div className='peng-game-header'>
-          <button className='btn settings-button' onClick={openSettings}>
+    <section id={name} className={`activity activity-${name} activity--titled show fixed`}>
+      {!showSettings && (
+        <ActivityHeader id={24} onClose={handleClose}>
+          <button className='btn settings-button' onClick={openSettings} aria-label='Game settings'>
             <SettingsOutlinedIcon />
           </button>
-          <h1 className='peng-game-title'>A Game of Peng</h1>
-        </div>
+        </ActivityHeader>
+      )}
+      <div className='peng-game-inner'>
         <div className='score-board'>
           <div className='peng-game-player'>
             <div className='peng-game-player-score'>{scores.left}</div>

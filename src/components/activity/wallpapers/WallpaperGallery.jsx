@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef, useCallback, useMemo } from 'react'
 import useAppStore from '@store/useAppStore'
 import { activities } from '@data/config'
-import CloseBtn from '@components/ui/buttons/close/CloseBtn'
+import ActivityHeader from '@ui/activityHeader/ActivityHeader'
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft'
 import ChevronRightIcon from '@mui/icons-material/ChevronRight'
 import CloseIcon from '@mui/icons-material/Close'
@@ -482,11 +482,10 @@ const WallpaperGallery = () => {
 
   // Main Gallery Mode
   return open ? (
-    <div id={name} className={'activity ' + 'activity-' + name + (open ? ' show' : ' hide')}>
+    <div id={name} className={'activity activity--titled ' + 'activity-' + name + (open ? ' show' : ' hide')}>
+      <ActivityHeader id={6} onClose={handleClose} />
       <section className={name}>
         <header className='gallery-header'>
-          <CloseBtn className='close-btn' onClick={handleClose} />
-          <h3>Wallpapers</h3>
           <div className='instruction'>
             <div>Download for Free</div>
             <div className='counter'>

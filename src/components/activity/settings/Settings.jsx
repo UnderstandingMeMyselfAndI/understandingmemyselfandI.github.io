@@ -5,7 +5,7 @@ import { hasPasscode } from '@utils/securityGate'
 import { strings } from '@data/config.js'
 import parse from 'html-react-parser'
 import DOMPurify from 'dompurify'
-import CloseBtn from '@buttons/close/CloseBtn'
+import ActivityHeader from '@ui/activityHeader/ActivityHeader'
 import Modal from '@ui/modal/Modal'
 import settingsData from '@data/dataSettings.js'
 import './settings.scss'
@@ -90,7 +90,7 @@ const Settings = () => {
   }
 
   return (
-    <section id='settings' className={`activity activity-${name} bg `}>
+    <section id='settings' className={`activity activity-${name} activity--titled bg `}>
       {showDeleteIDBDialog && (
         <Modal
           title={strings_component.actions.data.delete.title}
@@ -124,13 +124,12 @@ const Settings = () => {
         </Modal>
       )}
 
+      <ActivityHeader id={12} onClose={handleClose} />
       <div className='settings'>
-        <h3>{parse(strings_component.title)}</h3>
         <div className='settings__head'>
           <div className='settings__section-title'>{parse(strings_component.content.section.title)}</div>
           <div className='settings__section-content'>{parse(strings_component.content.section.content)}</div>
         </div>
-        <CloseBtn onClick={handleClose} />
 
         {settingsData.map((group, groupKey) => (
           <div className='settings__group' key={groupKey}>

@@ -31,36 +31,6 @@
   padding: 0;
 
 
-  &__close-btn {
-    display: block;
-  }
-
-  // &__wrapper {
-  header {
-    color: var(--primary);
-    text-align: left;
-    position: absolute;
-    left: auto;
-    width: 100%;
-    top: var(--gutters);
-
-    @media screen and (width>=768px) {
-      text-align: center;
-    }
-  }
-
-  h3 {
-    padding: 0;
-    margin: 0;
-    width: calc(100% - 70px);
-    line-height: 1;
-    font-weight: 800;
-    font-variation-settings: "wght" 800;
-    text-align: left;
-  }
-
-  // }
-
   &__wrap {
     margin: 0;
     padding: 0;
@@ -70,10 +40,9 @@
 
   &__inner {
     width: calc(100dvw - var(--gutters)*2);
-    box-sizing: border-box;
     height: 100%;
-    // Keep the counter below the title, and scroll when the screen is too short for it.
-    padding: calc(4.25rem + env(safe-area-inset-top)) 0 1rem;
+    // Scroll when the screen is too short for the counter.
+    padding: 0.5rem 0 1rem;
     overflow-y: auto;
     flex: 1;
     display: flex;

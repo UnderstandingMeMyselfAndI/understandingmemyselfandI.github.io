@@ -1,7 +1,7 @@
 // src/components/activity/smallWins/SmallWins.jsx
 import { useEffect } from 'react'
 import useAppStore from '@store/useAppStore'
-import CloseBtn from '@buttons/close/CloseBtn'
+import ActivityHeader from '@ui/activityHeader/ActivityHeader'
 import { onBeforeLock } from '@utils/sessionLock'
 import { useSmallWinsStore } from '@store/useSmallWinsStore'
 import { STRINGS } from '@data/dataSmallWins.js'
@@ -67,9 +67,9 @@ export default function SmallWins() {
   return (
     <section
       id={SMALL_WINS_NAME}
-      className={`small-wins activity fixed activity-${SMALL_WINS_NAME} show`}
+      className={`small-wins activity fixed activity-${SMALL_WINS_NAME} activity--titled show`}
       aria-labelledby='small-wins-heading'>
-      <CloseBtn onClick={handleClose} />
+      <ActivityHeader id={25} headingId='small-wins-heading' onClose={handleClose} />
       <div className='inner'>
         <SmallWinsBody />
       </div>

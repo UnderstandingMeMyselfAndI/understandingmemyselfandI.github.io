@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import useAppStore from '@store/useAppStore'
-import CloseBtn from '../../ui/buttons/close/CloseBtn'
+import ActivityHeader from '@ui/activityHeader/ActivityHeader'
 import parse from 'html-react-parser'
 import DOMPurify from 'dompurify'
 import { activities } from '@data/config'
@@ -140,14 +140,10 @@ const UnitsCalculator = () => {
   const totalDrinkCount = drinks.reduce((sum, d) => sum + d.count, 0)
 
   return (
-    <section id='activity-units-calculator' className={`activity activity-${name} fixed open `}>
+    <section id='activity-units-calculator' className={`activity activity-${name} activity--titled fixed open `}>
+      <ActivityHeader id={5} onClose={handleClose} />
       <div className='inner'>
-        {!isMeasuresVisible && <CloseBtn className='close-btn-activity' onClick={handleClose} />}
         <div className='wrap'>
-          <header>
-            <h3>Units Calculator</h3>
-          </header>
-
           <div className='ummi-uc__row ummi-uc__selected-measures'>
             {drinks.length > 0 ? <div className='ummi-uc__selected-measures-instruction'>Tap row to remove</div> : null}
             {drinks.length === 0 ? (
@@ -262,7 +258,6 @@ const UnitsCalculator = () => {
 
           {isMeasuresVisible && (
             <div className='ummi-uc__row ummi-uc__measures-list' onClick={() => setIsMeasuresVisible(false)}>
-              <CloseBtn className='close-btn-measures' handleClick={() => setIsMeasuresVisible(false)} />
               <div className='ummi-uc__measures-list-inner' onClick={(e) => e.stopPropagation()}>
                 <div className='ummi-uc__measure-multiplier'>
                   <label htmlFor='multiplier'>No of:</label>

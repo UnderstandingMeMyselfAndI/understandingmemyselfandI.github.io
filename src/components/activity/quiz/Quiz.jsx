@@ -6,7 +6,7 @@ import QuizQuestion from "./quizQuestion/QuizQuestion"
 import QuizStart from "./quizStart/QuizStart"
 import QuizStats from "./quizStats/QuizStats"
 import questions from "@data/quiz.js"
-import CloseBtn from "@components/ui/buttons/close/CloseBtn"
+import ActivityHeader from '@ui/activityHeader/ActivityHeader'
 import useQuizStore from "./useQuizStore"
 // import { strings } from '@data/config'
 import useAppStore from "@store/useAppStore"
@@ -151,14 +151,15 @@ const Quiz = () => {
   }
 
   return (
-    <section id={name} className={`activity activity-${name} fixed show`}>
-      <div className='inner'>
-        <CloseBtn className='close-btn' onClick={view === "stats" ? () => setView("start") : handleClose} />
+    <section id={name} className={`activity activity-${name} activity--titled fixed show`}>
+      <ActivityHeader id={23} onClose={view === "stats" ? () => setView("start") : handleClose}>
         {started && (
           <button className='cancel-btn' onClick={resetQuiz}>
             Exit
           </button>
         )}
+      </ActivityHeader>
+      <div className='inner'>
         {view === "start" ? (
           <QuizStart onStart={handleStart} levels={questions.levels} />
         ) : view === "stats" ? (

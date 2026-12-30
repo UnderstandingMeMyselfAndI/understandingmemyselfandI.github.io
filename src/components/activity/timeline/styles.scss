@@ -6,7 +6,7 @@
 div#recovery-timeline {
   position: fixed;
   pointer-events: all;
-  background: var(---surface-primary);
+  background: transparent;
   width: 100dvw;
   height: 100dvh;
   /* Mobile fix */
@@ -17,8 +17,20 @@ div#recovery-timeline {
   left: 0;
   overflow: hidden;
 
-  button.close-btn {
-    right: 2rem;
+  // The opening notice, below the title bar
+  .confirm-pop-up {
+    top: var(--activity-header-height);
+
+    // On phones, keep the text clear of the quick exit button.
+    @media (width < 768px) {
+      .confirm-pop-up-inner {
+        padding: 2rem 1rem;
+      }
+
+      .confirm-pop-up-instruction {
+        padding: 0 0.5rem 0 3.25rem;
+      }
+    }
   }
 
   &:after {
@@ -28,7 +40,8 @@ div#recovery-timeline {
     left: 0;
     width: 100%;
     height: 100%;
-    background: var(--surface-secondary);
+    background: var(--surface-primary);
+    opacity: 0.6;
     z-index: -1;
   }
 }
@@ -37,9 +50,9 @@ div#recovery-timeline {
 .main-scroll-container,
 .section-background-layer,
 .minimap-container {
-  height: 100vh;
+  height: calc(100vh - var(--activity-header-height));
   /* Fallback for old browsers */
-  height: 100dvh;
+  height: calc(100dvh - var(--activity-header-height));
   /* Modern mobile fix */
   text-wrap-style: balance;
 }
@@ -55,7 +68,7 @@ $minimap-w: 50px;
 .timeline-wrapper {
   position: relative;
   width: 100vw;
-  height: 100vh;
+  height: calc(100vh - var(--activity-header-height));
   background: $bg-color;
   color: $text;
   overflow: hidden;
@@ -67,7 +80,7 @@ $minimap-w: 50px;
   height: 100%;
   position: absolute; // Relative to the fixed overlay
   right: 8px;
-  top: 0;
+  top: var(--activity-header-height);
   z-index: 100;
   // background: rgba(0, 0, 0, 0.3);
 
@@ -170,9 +183,9 @@ $minimap-w: 50px;
 .intro-section {
   position: relative;
   width: 100%;
-  height: 100vh;
+  height: calc(100vh - var(--activity-header-height));
   /* Fallback */
-  height: 100dvh;
+  height: calc(100dvh - var(--activity-header-height));
   /* Mobile Full Height */
   display: flex;
   justify-content: center;
@@ -191,9 +204,16 @@ $minimap-w: 50px;
   text-align: center;
   row-gap: 2rem;
 
+  // On phones, keep the text clear of the quick exit button.
+  @media (width < 768px) {
+    p {
+      padding: 0 2rem 0 5rem;
+    }
+  }
+
   h1 {
     font-size: clamp(3rem, 8vw, 6rem);
-    color: var(--secondary);
+    color: var(--text-primary);
     margin: 0;
     text-transform: uppercase;
     letter-spacing: 4px;
@@ -206,7 +226,7 @@ $minimap-w: 50px;
 
   p {
     font-size: 1rem;
-    color: #bbb;
+    color: var(--text-primary);
     margin: 0;
     max-width: var(--max-width);
   }
@@ -315,7 +335,7 @@ $minimap-w: 50px;
 // --- PINNED BACKGROUND ---
 .section-background-layer {
   // CRITICAL: Must be full viewport height to pin correctly
-  height: 100vh;
+  height: calc(100vh - var(--activity-header-height));
   width: 100%;
   position: absolute;
   top: 0;
@@ -353,7 +373,7 @@ $minimap-w: 50px;
 
 .huge-title {
   font-size: clamp(2.5rem, 5vw, 4rem);
-  color: var(--secondary);
+  color: var(--text-primary);
   letter-spacing: -0.2;
   line-height: 1;
   margin-left: 1rem;
@@ -386,7 +406,6 @@ $minimap-w: 50px;
 }
 
 .event-card {
-  background: var(--secondary);
   padding: 2rem 1rem;
   max-width: 325px;
   width: 100%;
@@ -401,7 +420,7 @@ $minimap-w: 50px;
   }
 
   p {
-    color: #bbb;
+    color: var(--text-primary);
     line-height: 1.6;
     font-size: 1.1rem;
     margin: 0;
@@ -427,7 +446,7 @@ $minimap-w: 50px;
     left: 0;
     width: 100%;
     height: 100%;
-    background: var(--surface-secondary);
+    background: var(--surface-primary);
     z-index: -1;
     border-radius: var(--border-radius);
   }

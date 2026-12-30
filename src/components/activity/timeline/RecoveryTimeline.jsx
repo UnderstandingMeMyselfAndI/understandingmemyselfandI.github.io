@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { TIMELINE_DATA } from '@data/timelineData'
 import useAppStore from '@store/useAppStore'
-import CloseBtn from '@components/ui/buttons/close/CloseBtn'
+import ActivityHeader from '@ui/activityHeader/ActivityHeader'
 import { strings } from '@data/config'
 import parse from 'html-react-parser'
 import DOMPurify from 'dompurify'
@@ -97,7 +97,8 @@ const RecoveryTimeline = () => {
   const minimapTicks = Array.from({ length: 100 }).map((_, i) => i)
 
   return (
-    <div id={name} className={`activity activity-${name}`}>
+    <div id={name} className={`activity activity-${name} activity--titled`}>
+      <ActivityHeader id={21} onClose={handleClose} />
       {showConfirm ? (
         <Confirm
           title={content.confirm.title}
@@ -110,7 +111,6 @@ const RecoveryTimeline = () => {
         />
       ) : (
         <>
-          <CloseBtn onClick={handleClose} />
           {/* MINIMAP */}
           <div className='minimap-container'>
             <div className='minimap-track' ref={minimapRef} onClick={handleClick}>

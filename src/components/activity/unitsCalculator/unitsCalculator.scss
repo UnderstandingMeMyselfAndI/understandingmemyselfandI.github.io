@@ -47,6 +47,7 @@ body section#activity-units-calculator {
     justify-content: space-between;
     align-items: center;
     max-width: var(--max-width);
+    margin: 0 auto;
 
     >* {
       // outline: 1px solid grey;
@@ -371,7 +372,8 @@ body section#activity-units-calculator {
           gap: 0.75rem;
           border-radius: var(--border-radius);
           font-size: variables.$btn_size;
-          width: 100px;
+          min-width: 116px;
+          padding-inline: 0.75rem;
           text-align: center;
         }
 
@@ -495,7 +497,7 @@ body section#activity-units-calculator {
           }
 
           >div:last-child {
-            color: var(--keyline);
+            color: var(--accent);
             font-size: variables.$h3_size;
             font-variation-settings: 'wght' 800;
           }
@@ -503,7 +505,7 @@ body section#activity-units-calculator {
 
         &__drinks-count {
           font-size: 0.9rem;
-          color: var(--grey);
+          color: var(--text-secondary);
           font-weight: 400;
           font-variation-settings: 'wght' 400;
         }

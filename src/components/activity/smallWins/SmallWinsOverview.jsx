@@ -223,16 +223,13 @@ export default function SmallWinsOverview() {
 
   return (
     <div className='small-wins-overview'>
-      <header className='small-wins-overview__header'>
-        <h1 className='small-wins-overview__title' id='small-wins-heading'>
-          {STRINGS.overviewTitle}
-        </h1>
-        {entries.length > 0 && (
+      {entries.length > 0 && (
+        <div className='small-wins-overview__header'>
           <span className='small-wins-overview__count'>
             {entries.length === 1 ? '1 win' : `${entries.length} wins`}
           </span>
-        )}
-      </header>
+        </div>
+      )}
 
       <div className='small-wins-overview__tabs' role='tablist' aria-label={STRINGS.overviewTitle}>
         {!query && (

@@ -162,6 +162,22 @@ body {
   z-index: 100;
 }
 
+// Draw form fields, such as dates, in colours that suit the theme.
+body.dark {
+  color-scheme: dark;
+}
+
+body.light {
+  color-scheme: light;
+}
+
+// Every feature's layout is written for this box model.
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 section.activity,
 div.activity {
   position: relative;
@@ -169,7 +185,7 @@ div.activity {
   top: 0;
   left: 0;
   padding: 0 var(--gutters);
-  width: calc(100dvw - var(--gutters)*2);
+  width: 100%;
   flex-flow: column wrap;
   align-content: center;
   align-items: center;

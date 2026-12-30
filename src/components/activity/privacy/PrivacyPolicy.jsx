@@ -1,5 +1,5 @@
 import useAppStore from '@store/useAppStore'
-import CloseBtn from '@buttons/close/CloseBtn'
+import ActivityHeader from '@ui/activityHeader/ActivityHeader'
 import Backdrop from '@components/backdrop/Backdrop'
 
 import './privacyPolicy.scss'
@@ -18,10 +18,9 @@ const PrivacyPolicy = () => {
   }
 
   return (
-    <div id='privacy' className={`activity activity-${name} fixed show`}>
-      <CloseBtn onClick={handleClose} className='close-btn' />
+    <div id='privacy' className={`activity activity-${name} activity--titled fixed show`}>
+      <ActivityHeader id={10} onClose={handleClose} />
       <div className='inner'>
-        <h1>Privacy Policy</h1>
         <h2>Your data and privacy</h2>
         <div className='last-updated'>Last Updated: December 21, 2025</div>
 

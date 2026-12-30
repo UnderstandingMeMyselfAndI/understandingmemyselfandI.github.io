@@ -5,35 +5,14 @@ body section#settings.activity-settings {
   position: fixed;
   top: 0;
   left: 0;
-  box-sizing: border-box;
-  width: 100%;
   // The page itself does not scroll, so this screen has to.
-  height: 100dvh;
   overflow: hidden auto;
   overscroll-behavior: contain;
-  padding-top: 0;
   padding-bottom: calc(2rem + env(safe-area-inset-bottom));
   text-align: right;
 
-  .close-btn {
-    position: fixed;
-    z-index: 2;
-  }
-
-  // The title bar stays in place, so text does not scroll under the close button.
-  h3 {
-    position: sticky;
-    top: 0;
-    z-index: 1;
-    margin: 0 calc(var(--gutters) * -1);
-    padding: calc(1.25rem + env(safe-area-inset-top)) var(--gutters) 1.25rem;
-    background: var(--btn-surface, #3c426d);
-    text-align: left;
-    color: var(--accent);
-  }
-
   .settings {
-    margin: 0 auto;
+    margin: 1.25rem auto 0;
     padding: 0;
     display: flex;
     flex-flow: column nowrap;

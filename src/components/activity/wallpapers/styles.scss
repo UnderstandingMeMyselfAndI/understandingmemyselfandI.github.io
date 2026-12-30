@@ -204,9 +204,10 @@ body div#wallpaper-gallery.activity-wallpaper-gallery {
 
   section.wallpaper-gallery {
     position: absolute;
+    top: var(--activity-header-height);
     padding: 0;
-    height: 100dvh;
-    width: 100dvw;
+    height: calc(100dvh - var(--activity-header-height));
+    width: 100%;
     max-width: var(--max-width);
     margin: 0 auto;
     overflow: hidden;
