@@ -1,0 +1,92 @@
+import { test as base, expect } from '@playwright/test'
+
+/**
+ * Every test gets a new, empty browser with the internet blocked, so nothing reaches Google or
+ * YouTube. `external` lists what the app tried to reach. An uncaught error in the app fails the test.
+ */
+export const test = base.extend({
+  external: [
+    async ({ context, baseURL }, run) => {
+      const requests = []
+      await context.route(
+        (url) => url.origin !== baseURL,
+        (route) => {
+          requests.push(route.request().url())
+          return route.abort()
+        },
+      )
+      await run(requests)
+    },
+    { auto: true },
+  ],
+  pageErrors: [
+    async ({ page }, run) => {
+      const errors = []
+      page.on('pageerror', (error) => errors.push(error.message))
+      await run(errors)
+      expect(errors, 'uncaught errors in the app').toEqual([])
+    },
+    { auto: true },
+  ],
+})
+
+export { expect }
+
+/** Opens the app as someone who has confirmed their age and refused cookies. */
+export async function openApp(page, path = '/') {
+  await page.goto(path)
+  await page.getByRole('button', { name: 'Yes', exact: true }).click()
+  await page.getByRole('button', { name: 'Reject All' }).click()
+  await expect(page.getByText('Our Cookies')).toBeHidden()
+}
+
+export const tab = (page, name) =>
+  page.getByRole('navigation', { name: 'Main' }).getByRole('button', { name, exact: true })
+
+export const moreTile = (page, name) => page.locator('.more__grid').getByRole('button', { name })
+
+export const closeActivity = (page) => page.locator('.activity .close-btn').first().click()
+
+/** What is on disk in the settings store, including encrypted records, as text to compare. */
+const readSettings = (page) =>
+  page.evaluate(
+    () =>
+      new Promise((resolve, reject) => {
+        const open = indexedDB.open('ummi-db')
+        open.onerror = () => reject(open.error)
+        open.onsuccess = () => {
+          const all = open.result.transaction('settings').objectStore('settings').getAll()
+          all.onerror = () => reject(all.error)
+          all.onsuccess = () => {
+            open.result.close()
+            const bytes = (value) => (ArrayBuffer.isView(value) ? [...value] : [...new Uint8Array(value)])
+            resolve(
+              JSON.stringify(all.result, (_key, value) =>
+                value instanceof ArrayBuffer || ArrayBuffer.isView(value) ? bytes(value) : value,
+              ),
+            )
+          }
+        }
+      }),
+  )
+
+async function settledSettings(page) {
+  let last
+  await expect(async () => {
+    const previous = last
+    last = await readSettings(page)
+    expect(last).toBe(previous)
+  }).toPass({ intervals: [250] })
+  return last
+}
+
+/**
+ * Does something that changes a setting or counter, and waits until it is on disk. The app saves in the
+ * background with nothing on screen to say so, and a test can leave the page faster than a person can.
+ */
+export async function andSave(page, action) {
+  const before = await settledSettings(page)
+  await action()
+  await expect.poll(() => readSettings(page)).not.toBe(before)
+  await settledSettings(page)
+}

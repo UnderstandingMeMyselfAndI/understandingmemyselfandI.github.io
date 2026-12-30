@@ -65,8 +65,13 @@ export async function loadApp() {
   }
 }
 
-export async function saveApp(app) {
-  await savePrivate(APP_KEY, app)
+// One save at a time, so an older one cannot finish last and replace a newer one.
+let lastAppSave = Promise.resolve()
+
+export function saveApp(app) {
+  const save = lastAppSave.then(() => savePrivate(APP_KEY, app))
+  lastAppSave = save.catch(() => {})
+  return save
 }
 
 /** Returns null if there is no such record or it cannot be opened. Throws while locked. */
