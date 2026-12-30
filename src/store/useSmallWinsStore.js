@@ -23,16 +23,6 @@ function mergePerson(list, person) {
   return next
 }
 
-export function isDirty(draft, baseline) {
-  if (!draft || !baseline) return false
-  return (
-    draft.title !== baseline.title ||
-    draft.description !== baseline.description ||
-    draft.date !== baseline.date ||
-    (draft.whoWith || []).join('\u0000') !== (baseline.whoWith || []).join('\u0000')
-  )
-}
-
 function isEmptyDraft(draft) {
   if (!draft) return true
   return !draft.title.trim() && !draft.description.trim() && (draft.whoWith || []).length === 0
@@ -74,6 +64,12 @@ const INITIAL = {
   editorMode: null, // 'create' | 'edit' | null
 }
 
+// Nudge the user to set a passcode, once per day, only after a
+// genuinely meaningful write.
+function remindAboutPasscode(saved) {
+  if (!isEmptyDraft(saved)) schedulePasscodeReminder()
+}
+
 export const useSmallWinsStore = create((set, get) => {
   const flushSave = async () => {
     const { draft } = get()
@@ -82,27 +78,27 @@ export const useSmallWinsStore = create((set, get) => {
     set({ saveStatus: 'saving' })
     try {
       const saved = await storage.saveEntry(draft)
-      set((state) => ({
-        entries: sortEntries(mergeEntry(state.entries, saved)),
-        draft: state.draft && state.draft.id === saved.id ? saved : state.draft,
-        baseline: state.draft && state.draft.id === saved.id ? saved : state.baseline,
-        saveStatus: 'saved',
-        error: null,
-      }))
-
-      // Nudge the user to set a passcode, once per day, only after a
-      // genuinely meaningful write.
-      const isMeaningful =
-        Boolean(saved.title?.trim()) || Boolean(saved.description?.trim()) || (saved.whoWith?.length || 0) > 0
-
-      if (isMeaningful) schedulePasscodeReminder()
+      set((state) => {
+        const baseline = state.draft?.id === saved.id ? saved : state.baseline
+        // Something was typed during the save. Keep it: its own save is already on the way.
+        if (state.draft !== draft) return { baseline, error: null }
+        return {
+          entries: sortEntries(mergeEntry(state.entries, saved)),
+          draft: saved,
+          baseline,
+          saveStatus: 'saved',
+          error: null,
+        }
+      })
+      remindAboutPasscode(saved)
     } catch (err) {
       set({ saveStatus: 'error', error: String(err?.message || err) })
     }
   }
 
+  let autosave = Promise.resolve()
   const scheduleSave = debounce(() => {
-    flushSave()
+    autosave = flushSave()
   }, AUTOSAVE_DEBOUNCE_MS)
 
   return {
@@ -219,6 +215,7 @@ export const useSmallWinsStore = create((set, get) => {
 
     deleteEntry: async (id) => {
       scheduleSave.cancel()
+      await autosave // or it could bring the deleted win back
       try {
         await storage.deleteEntry(id)
         set((state) => ({
@@ -235,12 +232,8 @@ export const useSmallWinsStore = create((set, get) => {
       }
     },
 
-    requestClose: async () => {
-      const { draft, baseline } = get()
-      if (draft && isDirty(draft, baseline)) return false
-      await get().saveAndClose()
-      return true
-    },
+    /** Saves and closes. Returns false, and stays open, if the win could not be saved. */
+    requestClose: () => get().saveAndClose(),
     closeSession: async () => {
       const saved = await get().saveAndClose()
       if (!saved) {
@@ -253,12 +246,14 @@ export const useSmallWinsStore = create((set, get) => {
     },
     saveAndClose: async () => {
       scheduleSave.cancel()
+      await autosave // or an older version could be written after this one
 
       const { draft } = get()
       if (draft) {
         try {
           const saved = await storage.saveEntry(draft)
           set((state) => ({ entries: sortEntries(mergeEntry(state.entries, saved)) }))
+          remindAboutPasscode(saved)
         } catch (err) {
           set({ error: String(err?.message || err), saveStatus: 'error' })
           return false

@@ -6,8 +6,6 @@ const heading = (page) => page.getByRole('heading', { name: 'Enter Passcode' })
 async function recordWin(page, title) {
   await page.getByRole('button', { name: 'Record a win' }).first().click()
   await page.getByLabel('What was the win?').fill(title)
-  // Done asks whether to discard the win if it is tapped before the autosave has finished.
-  await expect(page.getByRole('status')).toHaveText('Saved')
   await page.getByRole('button', { name: 'Done' }).click()
   await expect(page.getByRole('button', { name: `${title}, Today` })).toBeVisible()
 }
@@ -22,6 +20,16 @@ test('a win is still there after closing the app', async ({ page }) => {
   await recordWin(page, 'Walked for ten minutes')
   await page.reload()
   await expect(page.getByText('Walked for ten minutes')).toBeVisible()
+})
+
+test('Done keeps the last words typed when a win is edited', async ({ page }) => {
+  await openApp(page, '/book-of-small-wins')
+  await recordWin(page, 'Rang a friend')
+  await page.getByRole('button', { name: 'Rang a friend, Today' }).click()
+  await page.getByLabel('What was the win?').fill('Rang a friend and went out')
+  await page.getByRole('button', { name: 'Done' }).click()
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Rang a friend and went out, Today' })).toBeVisible()
 })
 
 test('an unfinished win is kept when switching tab', async ({ page }) => {
