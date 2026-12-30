@@ -349,11 +349,9 @@ const DaysCounter = () => {
           <div className='days-counter__inner'>
             <CloseBtn classes='days-counter__close-btn' onClick={handleClose} />
 
-            {dates.length > 0 && (
-              <header className='days-counter__header'>
-                <h3>{component_strings.title}</h3>
-              </header>
-            )}
+            <header className='days-counter__header'>
+              <h3>{component_strings.title}</h3>
+            </header>
 
             {showDialog && (
               <Dialog
@@ -370,7 +368,6 @@ const DaysCounter = () => {
                 <p role='alert'>{component_strings.counter.load_error}</p>
               ) : dates.length === 0 ? (
                 <div className='days-counter__empty-state'>
-                  <h3>{component_strings.title}</h3>
                   <div className='days-counter__empty-wrap'>
                     <div className='days-counter__empty-title'>{component_strings.counter.add}</div>
                     <button onClick={addCounter} className='days-counter__add-another-btn'>
