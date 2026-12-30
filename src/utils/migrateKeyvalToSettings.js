@@ -7,10 +7,24 @@
 
 import { get, set, del } from 'idb-keyval'
 import { hasPasscode, isUnlocked, subscribeLockState } from './securityGate'
-import { loadApp, loadConfig, loadMeta, saveApp, saveConfig, saveMeta, clearAllSettings } from './settingsStorage'
+import { LEGACY_KEY, LEGACY_RENAMED_KEY } from './plaintextData'
+import {
+  loadApp,
+  loadConfig,
+  loadMeta,
+  loadPrivate,
+  saveApp,
+  saveConfig,
+  saveMeta,
+  savePrivateVerified,
+  deletePrivate,
+  clearAllSettings,
+} from './settingsStorage'
 
-const LEGACY_KEY = 'ummi'
-const LEGACY_RENAMED_KEY = 'ummi-migrated'
+// The old wheels that were imported, kept (encrypted) only until the plaintext
+// copy is gone. Without it, a copy that could not be deleted would bring back
+// wheels that the user has deleted since.
+const IMPORTED_WHEELS_KEY = 'wheelHistory.imported'
 const MIGRATION_VERSION = 5
 
 const ENCRYPTED_KEYS = [
@@ -84,9 +98,7 @@ function pick(state, keys) {
   return out
 }
 
-async function readLegacy() {
-  const raw = (await get(LEGACY_KEY)) ?? (await get(LEGACY_RENAMED_KEY))
-  if (!raw) return null
+function parseLegacy(raw) {
   try {
     const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw
     return parsed?.state ?? null
@@ -95,11 +107,60 @@ async function readLegacy() {
   }
 }
 
+async function readLegacy() {
+  return parseLegacy((await get(LEGACY_KEY)) ?? (await get(LEGACY_RENAMED_KEY)))
+}
+
 async function renameLegacy() {
   const raw = await get(LEGACY_KEY)
   if (!raw) return
   await set(LEGACY_RENAMED_KEY, raw)
   await del(LEGACY_KEY)
+}
+
+// Deletes a plaintext copy once everything in it is known to be encrypted.
+// Throws, and keeps the copy, if that cannot be confirmed.
+async function removeLegacyCopy(name) {
+  const raw = await get(name)
+  if (raw === undefined) return true
+  const state = parseLegacy(raw)
+  const wheels = state?.wheelHistory ?? []
+  if (!state || typeof state !== 'object' || !Array.isArray(wheels)) throw new Error(`"${name}" cannot be read.`)
+
+  const app = await loadApp()
+  if (!app) throw new Error('There are no encrypted settings to compare with.')
+
+  // A wheel that is not in the encrypted history was deleted by the user or never
+  // imported. We cannot tell, so it is imported, once. Newer settings win.
+  const current = app.wheelHistory ?? []
+  const imported = (await loadPrivate(IMPORTED_WHEELS_KEY)) ?? []
+  const known = new Set([...current, ...imported].map((wheel) => JSON.stringify(wheel)))
+  const missing = wheels.filter((wheel) => !known.has(JSON.stringify(wheel)))
+  const old = pick(state, ENCRYPTED_KEYS)
+  if (missing.length > 0 || Object.keys(old).some((key) => !(key in app))) {
+    const byDate = (a, b) => String(a?.date ?? '').localeCompare(String(b?.date ?? ''))
+    await savePrivateVerified('app', { ...old, ...app, wheelHistory: [...missing, ...current].sort(byDate) })
+  }
+  if (wheels.length > 0) await savePrivateVerified(IMPORTED_WHEELS_KEY, [...imported, ...missing, ...current])
+
+  // Another tab may have changed it meanwhile. Then it is checked next time.
+  if (JSON.stringify(await get(name)) !== JSON.stringify(raw)) return false
+  await del(name)
+  return true
+}
+
+async function removeLegacyCopies() {
+  if (hasPasscode() && !isUnlocked()) return
+  let allGone = true
+  for (const name of [LEGACY_KEY, LEGACY_RENAMED_KEY]) {
+    try {
+      if (!(await removeLegacyCopy(name))) allGone = false
+    } catch (err) {
+      allGone = false
+      console.error('[settings-migration] old copy kept, will retry:', err)
+    }
+  }
+  if (allGone && (await loadPrivate(IMPORTED_WHEELS_KEY))) await deletePrivate(IMPORTED_WHEELS_KEY)
 }
 
 async function moveEncryptedFieldsFromConfig() {
@@ -139,7 +200,19 @@ async function cleanupDeprecatedFields() {
   return true
 }
 
-export async function migrateIfNeeded() {
+// One run at a time. Callers must wait for it before they load the private store.
+let lastRun = Promise.resolve()
+export function migrateIfNeeded() {
+  const run = lastRun.then(async () => {
+    const result = await migrateFields()
+    await removeLegacyCopies()
+    return result
+  })
+  lastRun = run.catch(() => {})
+  return run
+}
+
+async function migrateFields() {
   const meta = await loadMeta()
   const currentVersion = meta?.migrationVersion ?? 0
 
@@ -202,11 +275,8 @@ export function watchForUnlockAndMigrate() {
 
 export async function resetMigrationForTesting() {
   const migrated = await get(LEGACY_RENAMED_KEY)
-  if (migrated) {
-    await set(LEGACY_KEY, migrated)
-    await del(LEGACY_RENAMED_KEY)
-  }
   await clearAllSettings()
+  if (migrated) await set(LEGACY_KEY, migrated)
   console.log('[settings-migration] reset. Reload to re-run migration.')
 }
 

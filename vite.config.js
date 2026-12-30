@@ -2,6 +2,7 @@ import path from "path"
 import fs from "fs"
 import { defineConfig, transformWithOxc } from "vite"
 import react from "@vitejs/plugin-react"
+// import transformJsxInJs from '@vitejs/plugin-transform-jsx-in-js';
 
 import { analyzer } from "vite-bundle-analyzer"
 import { VitePWA } from "vite-plugin-pwa"

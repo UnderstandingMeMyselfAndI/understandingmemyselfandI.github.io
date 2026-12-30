@@ -95,7 +95,21 @@ function getKeystore() {
   }
 
   keystoreInstance = new Keystore(browserStorage(), config, webauthn)
+  if (readRaw(REMOVING_KEY())) dropPasscode(keystoreInstance).catch(() => {})
   return keystoreInstance
+}
+
+// Removing a passcode takes several writes. Stopping between them would leave a
+// passcode that is set but that nothing opens, so a marker lets the next start
+// finish the job. Call this only when no data depends on the passcode any more.
+const REMOVING_KEY = () => `${prefix()}security.removingPasscode`
+
+async function dropPasscode(ks) {
+  writeRaw(REMOVING_KEY(), 'true')
+  const burned = ks.burn() // clears localStorage before it first waits
+  clearBiometricFlag()
+  removeRaw(REMOVING_KEY())
+  await burned
 }
 
 // --- biometric flag ------------------------------------------------------
@@ -195,6 +209,35 @@ function base64ToBytes(base64) {
   return out
 }
 
+// --- moving data between keys -------------------------------------------
+
+async function moveData(fromKey, toKey) {
+  const { reencryptAll } = await import('./smallWinsStorage')
+  // Repeat until nothing is left, in case something was saved with fromKey meanwhile.
+  while ((await reencryptAll(fromKey, toKey)) > 0);
+}
+
+// Setting or removing a passcode may have been cut short, leaving data under
+// the device key. Finish the move now that the passcode key is available.
+async function finishInterruptedMove(key) {
+  const raw = readRaw(`${prefix()}security.deviceKey`)
+  if (!raw) return
+  try {
+    await moveData(await importRawAesKey(base64ToBytes(raw)), key)
+  } catch (err) {
+    // Nothing is lost: it is tried again at the next unlock.
+    console.error('[securityGate] could not finish moving data:', err)
+  }
+}
+
+async function openWithSecret(secret) {
+  const key = await importSecretAsKey(secret)
+  await finishInterruptedMove(key)
+  activeKey = key
+  notify()
+  return true
+}
+
 // --- lifecycle -----------------------------------------------------------
 
 export function hasPasscode() {
@@ -243,18 +286,25 @@ export async function createPasscode(passcode) {
   const secret = ks.generateSecret()
   const newKey = await importSecretAsKey(secret)
 
-  // Setup the PIN before reencrypting. If we crash mid-reencryption, the PIN
-  // remains valid — the user can still unlock and see whatever data made it
-  // across. Reverse order would orphan data behind a keystore that has no
-  // matching secret, which is total loss on the next unlock.
-  await ks.setupPIN(passcode, secret)
-  activeKey = newKey
-
+  // Setup the PIN before reencrypting. If we crash before the data has moved,
+  // the PIN remains valid and unlock() finishes the move with the device key.
+  // Reverse order would orphan data behind a keystore that has no matching
+  // secret, which is total loss on the next unlock.
   try {
-    const { reencryptAll } = await import('./smallWinsStorage')
-    const { reencryptApp } = await import('./settingsStorage')
-    await reencryptAll(oldKey, newKey)
-    await reencryptApp(oldKey, newKey)
+    await ks.setupPIN(passcode, secret)
+    activeKey = newKey
+    await moveData(oldKey, newKey)
+  } catch (err) {
+    // Go back to having no passcode. If that fails too, the passcode stays set
+    // and the next unlock finishes the move.
+    try {
+      await moveData(newKey, oldKey)
+      await dropPasscode(ks)
+    } catch {
+      /* hasPasscode() below tells which state we are in */
+    }
+    activeKey = hasPasscode() ? newKey : oldKey
+    throw err
   } finally {
     // Subscribers must learn about the unlock even if reencryption failed.
     // That way the session state (isUnlocked, hasPasscode) is coherent and
@@ -269,10 +319,7 @@ export async function unlock(passcode) {
   const ks = getKeystore()
   const secret = await ks.unlockPIN(passcode)
   if (!secret) return false
-
-  activeKey = await importSecretAsKey(secret)
-  notify()
-  return true
+  return openWithSecret(secret)
 }
 
 export async function verifyPasscode(passcode) {
@@ -303,15 +350,21 @@ export async function disablePasscode(currentPasscode) {
   const oldKey = await importSecretAsKey(secret)
   const deviceKey = await getOrCreateDeviceKey()
 
-  const { reencryptAll } = await import('./smallWinsStorage')
-  const { reencryptApp } = await import('./settingsStorage')
-  await reencryptAll(oldKey, deviceKey)
-  await reencryptApp(oldKey, deviceKey)
-
-  await ks.burn()
-  clearBiometricFlag()
-
+  // Use the device key from here on, so that nothing new is saved under the
+  // passcode key. Drop the passcode only once all data has moved.
+  const previousKey = activeKey
   activeKey = deviceKey
+  try {
+    await moveData(oldKey, deviceKey)
+    await dropPasscode(ks)
+  } catch (err) {
+    if (hasPasscode()) {
+      await finishInterruptedMove(oldKey)
+      activeKey = previousKey
+      throw err
+    }
+  }
+
   notify()
   return true
 }
@@ -324,8 +377,7 @@ export async function resetPasscode() {
   await deleteAllData();
 
   resetDbConnection();
-  await ks.burn();
-  clearBiometricFlag();
+  await dropPasscode(ks);
 
   activeKey = null;
   notify();
@@ -362,10 +414,7 @@ export async function unlockWithBiometric() {
   const ks = getKeystore()
   const secret = await ks.unlockBiometric()
   if (!secret) return false
-
-  activeKey = await importSecretAsKey(secret)
-  notify()
-  return true
+  return openWithSecret(secret)
 }
 
 export async function disableBiometric(currentPasscode) {

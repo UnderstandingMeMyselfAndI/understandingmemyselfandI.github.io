@@ -42,6 +42,8 @@
   --box-shadow-dark: 0px 0px 6px rgba(50, 50, 50, 0.2);
   --box-shadow-wide: 0px 0px 16px rgba(10, 10, 10, 0.2);
 
+  --burger-stack-height: 50px;
+  --toolbar-menu-height: 60px;
 }
 
 .baseline {
@@ -61,6 +63,7 @@
   --surface-primary: #343a5f;
   --surface-secondary: #a08c7a;
   --surface-tertiary: #f3f1f1;
+  --surface-menu: #f3f1f1;
   --surface-error: #FBE5E5;
   --surface-warning: #d38212;
   --surface-disabled: #E8E8E8;

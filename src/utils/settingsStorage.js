@@ -1,13 +1,16 @@
 // Encrypted settings storage in ummi-db/settings.
-// Three keys:
+// Keys:
 //   'config' — plaintext JSON of non-sensitive fields
 //   'app'    — encrypted JSON of sensitive fields
+//   'daysCounter' — encrypted, see daysCounterStorage.js
+//   'wheelHistory.imported' — encrypted, short-lived, see migrateKeyvalToSettings.js
 //   '_meta'  — migration bookkeeping (plaintext)
 
 import { decryptJson, encryptJson } from './crypto'
 import { ensureKey, isDryRun } from './securityGate'
 import { SETTINGS_STORE, promisify, withStore } from './db'
 import { updateStorageUsage } from './storageQuota'
+import { clearPlaintextData } from './plaintextData'
 
 const CONFIG_KEY = 'config'
 const APP_KEY = 'app'
@@ -31,6 +34,17 @@ async function deleteRecord(key) {
   })
 }
 
+// Before a save replaces a record that this key cannot open, keep a copy of it.
+async function keepIfUnreadable(recordKey, key) {
+  const record = await readRecord(recordKey)
+  if (!record) return
+  try {
+    await decryptJson(key, record.payload)
+  } catch {
+    await putRecord({ ...record, key: `${recordKey}.unreadable.${Date.now()}` })
+  }
+}
+
 export async function loadConfig() {
   const record = await readRecord(CONFIG_KEY)
   return record?.value ?? null
@@ -52,10 +66,31 @@ export async function loadApp() {
 }
 
 export async function saveApp(app) {
+  await savePrivate(APP_KEY, app)
+}
+
+/** Returns null if there is no such record or it cannot be opened. Throws while locked. */
+export async function loadPrivate(recordKey) {
   const key = await ensureKey()
-  const payload = await encryptJson(key, app)
-  await putRecord({ key: APP_KEY, payload })
+  const record = await readRecord(recordKey)
+  if (!record) return null
+  try {
+    return await decryptJson(key, record.payload)
+  } catch {
+    return null
+  }
+}
+
+export async function savePrivate(recordKey, value) {
+  const key = await ensureKey()
+  const payload = await encryptJson(key, value)
+  await keepIfUnreadable(recordKey, key)
+  await putRecord({ key: recordKey, payload })
   await updateStorageUsage()
+}
+
+export async function deletePrivate(recordKey) {
+  await deleteRecord(recordKey)
 }
 
 export async function deleteApp() {
@@ -72,24 +107,19 @@ export async function saveMeta(meta) {
   await putRecord({ key: META_KEY, value: meta })
 }
 
-export async function clearAllSettings() {
-  await deleteRecord(CONFIG_KEY)
-  await deleteRecord(APP_KEY)
-  await deleteRecord(META_KEY)
-  await updateStorageUsage()
-}
-export async function reencryptApp(oldKey, newKey) {
-  const record = await readRecord(APP_KEY)
-  if (!record) return false
-  try {
-    const plaintext = await decryptJson(oldKey, record.payload)
-    const newPayload = await encryptJson(newKey, plaintext)
-    await putRecord({ key: APP_KEY, payload: newPayload })
-    return true
-  } catch {
-    // Blob was encrypted with a different key (e.g. stale after reset).
-    // Delete rather than corrupt; hydrate will use defaults.
-    await deleteRecord(APP_KEY)
-    return false
+/** Saves, reads back and compares. Use it before deleting another copy of the data. */
+export async function savePrivateVerified(recordKey, value) {
+  await savePrivate(recordKey, value)
+  if (JSON.stringify(await loadPrivate(recordKey)) !== JSON.stringify(value)) {
+    throw new Error('The encrypted copy does not match.')
   }
+}
+
+export async function clearAllSettings() {
+  // First, so that an interruption cannot leave old data to be imported again.
+  await clearPlaintextData()
+  await withStore(SETTINGS_STORE, 'readwrite', (s) => promisify(s.clear()), {
+    dryRun: isDryRun(),
+  })
+  await updateStorageUsage()
 }

@@ -7,6 +7,7 @@ import { useAppStore } from "@store/useAppStore"
 import { usePrivateStore } from "@store/usePrivateStore"
 import { migrateIfNeeded, watchForUnlockAndMigrate } from "@utils/migrateKeyvalToSettings"
 import { hasPasscode, subscribeLockState } from "@utils/securityGate"
+import { migrateDaysCounter } from "@utils/daysCounterStorage"
 import { initSessionLock, onBeforeLock } from "@utils/sessionLock"
 
 if (import.meta.env.DEV) {
@@ -49,6 +50,9 @@ ReactDOM.createRoot(document.getElementById("root")).render(
     // 3. On lock, clear all PII stores. On unlock, re-hydrate the private store.
     subscribeLockState(async ({ unlocked }) => {
       if (unlocked) {
+        migrateDaysCounter().catch((err) => console.error("[days-counter] migration will retry:", err))
+        // Finish any import first, or the store could save defaults over it.
+        await migrateIfNeeded().catch(() => {}) // logged by watchForUnlockAndMigrate
         await usePrivateStore.getState().hydrate()
         return
       }
@@ -57,6 +61,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
       usePrivateStore.getState().reset()
       const { useSmallWinsStore } = await import("@store/useSmallWinsStore")
       useSmallWinsStore.getState().reset()
+      // Days Counter keeps its data in component state, which the lock screen unmounts.
       // Add more PII stores here as features migrate.
     })
 
@@ -79,6 +84,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
 
     // 6. If no passcode, private store hydrates immediately from device key.
     if (!hasPasscode()) {
+      migrateDaysCounter().catch((err) => console.error("[days-counter] migration will retry:", err))
       await usePrivateStore.getState().hydrate()
     }
 

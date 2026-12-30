@@ -239,43 +239,45 @@ export async function pruneUnusedPeople(entries) {
 
 // --- maintenance ----------------------------------------------------------
 
+/**
+ * Moves every encrypted record in the database, in any store, from oldKey to
+ * newKey. All records move in one transaction, so an interruption moves none.
+ * Records that oldKey cannot open are left exactly as they are.
+ * Returns the number of records moved.
+ */
 export async function reencryptAll(oldKey, newKey) {
-  const entryRecords = await withStore(ENTRIES_STORE, 'readonly', (store) => promisify(store.getAll()), {
-    dryRun: isDryRun(),
-  })
-  const peopleRecords = await withStore(PEOPLE_STORE, 'readonly', (store) => promisify(store.getAll()), {
-    dryRun: isDryRun(),
-  })
-
-  const nextEntries = []
-  for (const record of entryRecords) {
-    const payload = await decryptJson(oldKey, record.payload)
-    nextEntries.push({ ...record, payload: await encryptJson(newKey, payload) })
+  const dryRun = isDryRun()
+  const db = await openDb(dryRun)
+  const moves = []
+  for (const name of db.objectStoreNames) {
+    const records = await withStore(name, 'readonly', (store) => promisify(store.getAll()), { dryRun })
+    for (const record of records) {
+      if (!record.payload) continue
+      let value
+      try {
+        value = await decryptJson(oldKey, record.payload)
+      } catch {
+        continue
+      }
+      moves.push({ name, record, next: { ...record, payload: await encryptJson(newKey, value) } })
+    }
   }
-  const nextPeople = []
-  for (const record of peopleRecords) {
-    const payload = await decryptJson(oldKey, record.payload)
-    nextPeople.push({ ...record, payload: await encryptJson(newKey, payload) })
-  }
+  if (moves.length === 0) return 0
 
-  await withStore(
-    ENTRIES_STORE,
-    'readwrite',
-    (store) => {
-      nextEntries.forEach((r) => store.put(r))
-      return null
-    },
-    { dryRun: isDryRun() },
-  )
-  await withStore(
-    PEOPLE_STORE,
-    'readwrite',
-    (store) => {
-      nextPeople.forEach((r) => store.put(r))
-      return null
-    },
-    { dryRun: isDryRun() },
-  )
+  await new Promise((resolve, reject) => {
+    const tx = db.transaction([...db.objectStoreNames], 'readwrite')
+    tx.oncomplete = () => resolve()
+    tx.onabort = () => reject(tx.error || new Error('Transaction aborted'))
+    moves.forEach(({ name, record, next }) => {
+      const store = tx.objectStore(name)
+      const current = store.get(record[store.keyPath])
+      current.onsuccess = () => {
+        // Skip a record that was saved or deleted while we were encrypting.
+        if (current.result?.payload?.ct === record.payload.ct) store.put(next)
+      }
+    })
+  })
+  return moves.length
 }
 
 export async function exportAll() {

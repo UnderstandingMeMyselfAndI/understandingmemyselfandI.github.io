@@ -1,146 +1,65 @@
-# Ummi Progressive Web App
+# Ummi app
 
-Ummi is a progressive web app that provides information and tools for people in addiction recovery
+Offline-first progressive web app with tools and information for people in addiction recovery.
+Entries are deeply personal, so privacy and never losing a user's data come before new features.
+React 19, Vite 8, Zustand, MUI 9, SCSS, GSAP. JavaScript, not TypeScript.
 
-## Code Style
+## Commands
 
-- Use React JSX JavaScript and the .jsx extension for all new components
-- Use vanilla Javascript for all data files and the .js extension
-- Use the '@aliasname' syntax for import statements using aliases define in vite.config.js
-- Follow ESLint configuration
-- Use 2 spaces for indentation
+- Install: `npm install`
+- Dev server: `npm run dev` (port 5174, also visible on the local network)
+- Build: `npm run build` (writes `dist/`)
+- Test: `npm test` (encryption, passcode and saved entries, a few seconds)
+- Lint what you changed: `npx eslint src/path/to/File.jsx`
 
-## Architecture
+`npm run lint` already reports hundreds of errors and also reads old copies in `.kilo/worktrees/`.
+Do not fix unrelated ones. The tests are in `src/utils/__tests__/` and cover storage and security only.
+Never skip or loosen a test to make it pass.
+`playwright.config.ts` is unused: Playwright is not a dependency.
 
-- Follow MVC pattern
-- Keep components under 200 lines
-- Use descriptive names for components
-- Use .scss files and selectors for css styling
-- Scss files for components should have the same name as the component, except with the starting letter as lovercase and use the .scss extension
-- Component .scss files should be imported into the component .jsx file
-- Use css variables from globals.css for component styling
-- Use dependency injection
-- If a component requires child components move these into a separate file next to the parent
-- If a child component implements generic functionality always check to see if a component already exists with the required functionality.
-- Use existing generic components that offer the required functionality instead of creating new components.
-- Create new components inside a directory with the same name but with a lowerscase first letter.
-- Use Zustand for state management.
-- Check existing Zustand stores in the "stores" directory for appropriate stores to use for state management.
+## Conventions
 
-- Create hooks in src/hooks directory
-- Any hook created should use the "hook[Hookname].js" naming format. The Hook name in the filename should be uppercase
-- Configuration files should be created in "src/data"
-- String should be used from the object in config.js
-- New component strings should be added into config.js using the foillowing object template:
-{
-    name: "book-of-small-wins",
-    title: "Book Of Small Wins",
-    slug: "book-of-small-wins",
-    url: "book-of-small-wins",
-    btnLabel: "Book of Small Wins",
-    actions: {
-        instructions: {
-            btns: {
-                open: "Instructions",
-                close: "Close",
-            },
-        },
-        wins: {
-            checkbox: {
-                label: "",
-            },
-            save: {
-                title: "",
-                msg: "",
-                incomplete: {
-                    title: "",
-                    msg: "",
-                },
+- Components are `.jsx` with a default export, in a folder with a lowercase first letter. Styles go in
+  an `.scss` file beside the component, using the CSS variables in `src/scss/globals.css`.
+- Import with the aliases in `vite.config.js`, such as `@components`, `@store` and `@utils`.
+- Reuse what is in `src/components/ui/` and `src/components/icons/` before adding a component.
+- User-facing text goes in the `strings` object in `src/data/config.js`, not in `src/data/strings.js`.
+- A new activity needs an entry in `src/data/activities.js` and a loader in
+  `src/components/activity/activityLoaders.js`. The loader key must equal the activity's `url`.
+  Never change existing activity ids, because other code refers to them.
+- React Compiler is not switched on in `vite.config.js`, although the README says it is.
 
-                success: {
-                    title: "",
-                    msg: "",
-                },
-                disabled: {
-                    title: "",
-                    msg: '',
-                },
+## User data
 
-                confirm: {
-                    title: "",
-                    msg: "",
-                    btn: {
-                        confirm: "",
-                        cancel:"",
-                    },
-                },
-            },
-            clear: {
-                title: "",
-                msg: "",
-                btn: {
-                    confirm: "Okay",
-                    cancel: "Cancel",
-                },
-            },
+- Personal data is encrypted in the IndexedDB database `ummi-db`. Follow `src/utils/smallWinsStorage.js`:
+  `ensureKey()`, then `encryptJson()`, then `withStore()`. Never store it as plaintext or send it anywhere.
+- For one small set of personal data, use an encrypted record in the existing `settings` store with
+  `savePrivate()` and `loadPrivate()`, as `src/utils/daysCounterStorage.js` does. It needs no schema change.
+- When moving old plaintext, delete it only after the encrypted copy was read back and matches
+  (`savePrivateVerified()`).
+- "Clear Your Data" and the passcode reset share one list of plaintext keys, `src/utils/plaintextData.js`.
+  Add any personal key that is not encrypted there.
+- Encrypted settings belong in `src/store/usePrivateStore.js`. `src/store/useAppStore.js` is saved
+  unencrypted, so it holds non-sensitive settings only.
+- A new store of personal data must also be added to `createMissingStores()` and the completeness check
+  in `src/utils/db.js`, to the clearing in `clearIDB()` and `resetPasscode()`, and to the reset on lock in
+  `src/main.jsx`. Missing one can lose or expose data.
+- Keep encrypted data in a field called `payload`. Passcode changes re-encrypt every record that has one,
+  through `reencryptAll()`, and `unlock()` finishes a change that was interrupted.
+- Never delete or overwrite a record because it cannot be decrypted. Skip it, or keep a copy.
+- Never change `APP_PRF_SALT` or `CIPHER_VERSION`: biometric unlock or existing entries would stop working.
+- `src/utils/storage.js` is an unused older copy. Do not import it. `idb-keyval` is legacy storage.
 
-            confirm: {
-                title: "",
-                msg: "",
-                btn: {
-                    confirm: "Okay",
-                    cancel: "Cancel",
-                },
-            },
-            delete: {
-                confirm: {
-                    title: "",
-                    msg: "",
-                },
-                noneSaved: {
-                    title: "",
-                    msg: "",
-                },
-            },
-        },
-    },
-    feature:{        
-        unused: {
-            cta: {
-                title: "",
-                content: [
-                    "",
-                    "",
-                ],
-            },
-            btn: {
-                label:"",
-            },
-        used: {
-            cta: {
-                title: "",
-                content: [
-                    "",
-                    "",
-                ],
-            },
-            btn: {
-                label:"",
-            },
-        },
-        
-    },
-}
+## Definition of done
 
-## Testing
+- ESLint reports nothing new in the files you changed, and you say what you could not test.
+- For interface changes, look at the page at phone and desktop width and check the console.
+- For storage or security changes, run `npm test`: nothing may fail. A new
+  store of personal data must also be filled in `addPersonalData()` and read in `readPersonalData()` in the test helpers.
+- Check biometric unlock by hand on a real device, because the tests cannot.
 
+## Boundaries
 
-## Security
-
-- Never commit API keys or secrets
-- Validate all user inputs
-- Use parameterized queries for database access
-- All data should be encrypted in-flight and at-rest.
-- All data should use existing local Storage IndexedDB called "ummi-db"
-- Use appropriate functions in crypto.js and db.js in the src/utils directory to store and encrypt data
-- Do not use remote data storage.
+- Ask first: new dependencies, changes to `src/sw.js`, the database schema or encryption.
+- Never push to `main` or `dev`: both are set up to deploy.
+- Never commit `.env` files or keys, and never edit `dist/`.

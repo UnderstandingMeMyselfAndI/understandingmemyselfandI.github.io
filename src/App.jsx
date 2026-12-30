@@ -33,6 +33,8 @@ import QuizCTA from '@activity/quiz/QuizCTA'
 import ActivityHost from './components/activity/ActivityHost'
 import { prefetchAllActivities } from './components/activity/activityLoaders'
 import SecurityGate from '@security/SecurityGate'
+import Toolbar from '@ui/toolbar/Toolbar'
+import ToolbarWidgets from '@ui/toolbar/ToolbarWidgets'
 import './App.scss'
 import './scss/_fonts.scss'
 
@@ -83,8 +85,8 @@ function App() {
         <SecurityGate>
           {/* Security gated content*/}
           <AppMenu />
-          {quickExitEnabled && <Exit />}
-          
+          <Toolbar />
+          <ToolbarWidgets />
           <ActivityHost />
           <ActivityGroup>
             

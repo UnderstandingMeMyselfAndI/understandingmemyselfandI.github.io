@@ -210,6 +210,7 @@ const strings = {
           year: "Per Year",
         },
         add: "Add Counter",
+        load_error: "Couldn't load your counters. Close this and try again.",
         delete: {
           confirm_delete: {
             title: "Delete Counter",

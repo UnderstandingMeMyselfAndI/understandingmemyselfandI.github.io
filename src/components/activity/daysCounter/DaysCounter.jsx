@@ -11,6 +11,8 @@ import Modal from '@ui/modal/Modal'
 import Dialog from '@ui/dialog/Dialog'
 import { prefetchActivity } from "@activity/activityLoaders"
 import { strings } from '@data/config.js'
+import { flushCounters, loadCounters, saveCounters } from '@utils/daysCounterStorage'
+import { onBeforeLock } from '@utils/sessionLock'
 import { weekPercentageProgress, monthPercentageProgress, yearPercentageProgress } from '@js/utils.js'
 import './daysCounter.scss'
 
@@ -46,14 +48,9 @@ const setTimes = (dates) => {
   })
   return newTimes
 }
-const getInitialDates = () => {
-  try {
-    const saved = localStorage.getItem('daysCounterDates')
-    return saved ? JSON.parse(saved) : []
-  } catch {
-    return []
-  }
-}
+
+onBeforeLock(flushCounters)
+
 const DaysCounter = () => {
   const name = 'days-counter'
   const url = 'days-counter'
@@ -74,7 +71,30 @@ const DaysCounter = () => {
   const [enableSavings, setEnableSavings] = useState(true)
   const [savingsPeriods, setSavingsPeriods] = useState({week:true,month:true,year:true})
   const [showDates, setShowDates] = useState({date:true,hours:true,mins:true})
-  const [dates, setDates] = useState(getInitialDates())
+  const [status, setStatus] = useState('loading') // 'loading' | 'ready' | 'error'
+  const [dates, setDatesState] = useState([])
+
+  useEffect(() => {
+    let cancelled = false
+    loadCounters()
+      .then((counters) => {
+        if (cancelled) return
+        setDatesState(counters)
+        setStatus('ready')
+      })
+      .catch((err) => {
+        console.error('[DaysCounter] load failed:', err)
+        if (!cancelled) setStatus('error')
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  const setDates = (counters) => {
+    setDatesState(counters)
+    saveCounters(counters).catch((err) => console.error('[DaysCounter] save failed:', err))
+  }
 
     useEffect(() => {
     // Prefetch it so the tap is instant.
@@ -130,14 +150,6 @@ const DaysCounter = () => {
   const getToday = () => {
     return new Date().toISOString().slice(0, 16)
   }
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('daysCounterDates', JSON.stringify(dates))
-    } catch {
-      // console.error('Failed to save to localStorage', e)
-    }
-  }, [dates])
 
   // Auto-detect currency only once on mount if no currency is set in store
   useEffect(() => {
@@ -354,7 +366,9 @@ const DaysCounter = () => {
             )}
 
             <div className='days-counter__container'>
-              {dates.length === 0 ? (
+              {status === 'loading' ? null : status === 'error' ? (
+                <p role='alert'>{component_strings.counter.load_error}</p>
+              ) : dates.length === 0 ? (
                 <div className='days-counter__empty-state'>
                   <h3>{component_strings.title}</h3>
                   <div className='days-counter__empty-wrap'>
