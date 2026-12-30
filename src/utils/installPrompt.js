@@ -12,3 +12,8 @@ window.addEventListener("appinstalled", () => {
 })
 
 export const getInstallPrompt = () => installPrompt
+
+/** An offer works once. Call this when it has been used. */
+export const clearInstallPrompt = () => {
+  installPrompt = null
+}

@@ -212,9 +212,7 @@ const activities = [
     modal: false,
     classes: "",
     anchorID: "",
-    conditions: [
-      { state: "isInstalled", value: false },
-    ],
+    conditions: [], // More hides it when Ummi runs as an installed app
   },
   {
     id: 17,

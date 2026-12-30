@@ -284,17 +284,21 @@ const strings = {
 
       cta: {
         title: "Install Ummi",
-        content: ["Install Ummi for quick access"],
-        btn: {
-          label: {
-            unused: "Install ",
-            used: "Install",
-          },
-        },
-        postInstall: {
-          title: "Thanks!",
-          content: ["Thanks for installing Ummi. It's now accessible on your device."],
-        },
+        text: "Open Ummi from its own icon, like any other app. It also works offline.",
+        privacyTitle: "Before you install",
+        privacy:
+          "Ummi's name and icon will show on this device, where anyone who uses it can see them. If that isn't safe for you, keep using Ummi in your browser.",
+        appleData:
+          "On Apple devices, the installed app starts empty. Anything you saved in this browser stays in this browser.",
+        about: "Tools and information for recovery.",
+        dialog: "Ummi's name and icon will show on this device, where anyone who uses it can see them.",
+        button: "Install Ummi",
+        unavailable:
+          "This browser can't install Ummi right now, or Ummi is already installed. You can keep using it here, or open app.ummi.now in Chrome, Edge or Safari to install it.",
+      },
+      installed: {
+        title: "Ummi is installed",
+        text: "You can open it from its icon on this device.",
       },
     },
     {
