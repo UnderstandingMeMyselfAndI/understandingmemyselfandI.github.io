@@ -179,7 +179,7 @@ body div.activity-newsletter-signup-form div.sib-form div#sib-form-container div
         text-align: center;
         background-color: transparent;
         max-width: 540px;
-        margin: 3rem auto;
+        margin: 0 auto;
         position: relative;
         border-radius: 6px;
         border-width: 1px;
@@ -190,7 +190,7 @@ body div.activity-newsletter-signup-form div.sib-form div#sib-form-container div
         display: flex;
         flex-flow: column wrap;
         row-gap: 1.5rem;
-        padding: 3rem 0;
+        padding: 1.5rem 0 3rem;
         justify-content: center;
 
         >div {
@@ -244,10 +244,8 @@ body div.activity-newsletter-signup-form div.sib-form div#sib-form-container div
           position: absolute;
           z-index: -1;
 
-          opacity: 0.3;
-          background-color: var(--surface-secondary);
-          outline: var(--keyline);
-          box-shadow: var(--box-shadow-dark);
+          // The page behind it already has the background every main feature has.
+          background-color: transparent;
         }
 
         p {
@@ -283,8 +281,8 @@ body div.activity-newsletter-signup-form div.sib-form div#sib-form-container div
 
           a {
             margin: 0 0.25rem;
-            text-decoration: none;
-            color: var(--secondary);
+            text-decoration: underline;
+            color: var(--on-secondary);
           }
         }
 
@@ -418,7 +416,7 @@ body div.activity-newsletter-signup-form div.sib-form div#sib-form-container div
 
         a {
           text-decoration: underline;
-          color: var(--secondary);
+          color: var(--on-secondary);
         }
 
         // Error states for validation

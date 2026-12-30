@@ -186,7 +186,7 @@ DescriptionItem.propTypes = {
 }
 
 const CUSTOM_CONFIG = {
-  minOpacity: 0.15,
+  minOpacity: 0.35,
   minScale: 0.3,
   fadeBoundary: 0.35,
   centerZoneHeight: 0.015,

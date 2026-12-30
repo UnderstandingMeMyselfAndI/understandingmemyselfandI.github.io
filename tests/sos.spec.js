@@ -82,3 +82,11 @@ test('help opens without the passcode, and shows nothing personal', async ({ pag
   await tab(page, 'SOS').click()
   await expect(page.getByRole('link', { name: 'Call Sam' })).toBeVisible()
 })
+
+test('what helps comes first, and the helpline is in view without scrolling', async ({ page }) => {
+  await openApp(page, '/sos')
+  await expect(page.getByRole('heading', { level: 2 }).first()).toHaveText('What helps me')
+  const link = await helpline(page).boundingBox()
+  const tabs = await page.getByRole('navigation', { name: 'Main' }).boundingBox()
+  expect(link.y + link.height).toBeLessThanOrEqual(tabs.y)
+})

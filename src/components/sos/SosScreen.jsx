@@ -14,16 +14,16 @@ const SosScreen = () => {
   return (
     <div className='sos' id='sos'>
       <h1>{text.title}</h1>
-      <p className='sos__intro'>{text.intro}</p>
-      <HelpLinks links={URGENT_LINKS} urgent />
-
       {/* Saving before the saved choices are loaded would replace them. */}
-      {settingsReady && (
-        <>
-          <Contacts />
-          <Shortcuts />
-        </>
-      )}
+      {settingsReady && <Shortcuts />}
+
+      <section className='sos__section' aria-labelledby='sos-urgent'>
+        <h2 id='sos-urgent'>{text.urgent}</h2>
+        <p className='sos__intro'>{text.intro}</p>
+        <HelpLinks links={URGENT_LINKS} urgent />
+      </section>
+
+      {settingsReady && <Contacts />}
 
       <section className='sos__section' aria-labelledby='sos-more'>
         <h2 id='sos-more'>{text.moreHelp}</h2>

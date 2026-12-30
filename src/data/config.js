@@ -956,6 +956,7 @@ const strings = {
   sos: {
     title: "SOS",
     intro: "If you or someone else is in danger, call your local emergency number now.",
+    urgent: "Get help now",
     moreHelp: "More help around the world",
     opens: "Opens",
     linksNote: "These open in your browser and need the internet. Your browser may keep them in its history.",
