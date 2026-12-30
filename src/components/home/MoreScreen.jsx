@@ -9,6 +9,7 @@ import InstallCTA from "@activity/install/InstallCTA"
 import Footer from "@activity/footer/Footer"
 import Share from "@activity/footer/Share"
 import ActivityHeader from "@ui/activityHeader/ActivityHeader"
+import IconLock from "@icons/IconLock"
 import IconView from "@icons/IconView"
 import { MORE_TILES, isAvailable } from "./features"
 import "./moreScreen.scss"
@@ -23,6 +24,7 @@ const MoreScreen = () => {
   const activity = useAppStore((s) => s.activity)
   const setActivity = useAppStore((s) => s.setActivity)
   const setTourOpen = useAppStore((s) => s.setTourOpen)
+  const requestPasscodeDialog = useAppStore((s) => s.requestPasscodeDialog)
   const appState = useAppStore()
   const privateState = usePrivateStore()
 
@@ -56,6 +58,10 @@ const MoreScreen = () => {
               <span>{title}</span>
             </button>
           ))}
+          <button type='button' className='more__tile' onClick={requestPasscodeDialog}>
+            <IconLock />
+            <span>{strings.home.passcode}</span>
+          </button>
           <button type='button' className='more__tile' onClick={() => setTourOpen(true)}>
             <IconView />
             <span>{strings.home.takeTour}</span>

@@ -95,6 +95,8 @@ const Routing = () => {
   // Lingo phrase view
   //-------------------------------------------------------------
   useEffect(() => {
+    // After unlocking, the address already says what was open. An earlier phrase must not replace it.
+    if (isFirstPageLoad.current) return
     if (typeof phrase !== 'string' || isEmpty(phrase)) return
 
     // console.groupCollapsed('prep log phrase view ')

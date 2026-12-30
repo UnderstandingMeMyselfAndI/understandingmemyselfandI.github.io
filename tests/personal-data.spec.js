@@ -1,7 +1,7 @@
 import { test, expect, andSave, openApp, tab } from './app.js'
 
 const PASSCODE = '482915'
-const heading = (page) => page.getByRole('heading', { name: 'Enter Passcode' })
+const heading = (page) => page.getByRole('heading', { name: 'Enter passcode' })
 
 async function recordWin(page, title) {
   await page.getByRole('button', { name: 'Record a win' }).first().click()
@@ -56,7 +56,7 @@ test('a passcode locks the wins, refuses a wrong code and opens with the right o
   await expect(page.getByRole('navigation', { name: 'Main' })).toHaveCount(0)
 
   await unlock(page, '000000')
-  await expect(page.getByText('Incorrect passcode.')).toBeVisible()
+  await expect(page.getByText('Incorrect passcode')).toBeVisible()
   await expect(heading(page)).toBeVisible()
 
   await unlock(page, PASSCODE)

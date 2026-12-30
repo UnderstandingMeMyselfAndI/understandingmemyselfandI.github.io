@@ -19,6 +19,16 @@
       name="description"
       content="Ummi - your Addiction Recovery Companion. A customisable app with recovery tools, days counters, recovery timeline, distraction games, and information to help on your addiction recovery journey." />
     <title>Ummi - Addiction Recovery Companion App</title>
+    <script>
+      // With a passcode set, the tab must not say what this is, even before the app has loaded.
+      // LockScreen does the rest. These are the keys that keystore-kit checks in isSetUp().
+      try {
+        if (['method', 'pin.encryptedKey', 'biometric.encryptedKey', 'encryptedKey'].some((key) => localStorage.getItem('ummi.' + key) !== null)) {
+          document.title = 'Calculator'
+          document.querySelector('link[rel="icon"]').href = '/icons/calculator.svg'
+        }
+      } catch {}
+    </script>
   </head>
   <body class="dark" style="background: #151515">
     <div id="root"></div>

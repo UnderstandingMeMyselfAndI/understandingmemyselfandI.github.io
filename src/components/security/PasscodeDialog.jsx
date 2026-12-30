@@ -10,6 +10,7 @@ import {
   isBiometricAvailable,
   isBiometricEnabled,
   lock,
+  MAX_PASSCODE_LENGTH as MAX_LENGTH,
   MIN_PASSCODE_LENGTH,
 } from "../../utils/securityGate"
 import IconChangeCircle from "@icons/IconChangeCircle"
@@ -17,8 +18,9 @@ import IconLock from "@icons/IconLock"
 import IconLockOpenRight from "@icons/IconLockOpenRight"
 import IconFingerprint from "@icons/IconFingerprint"
 import { useRegisterModal } from "@utils/modalDepth"
-import PasscodeField, { MAX_LENGTH } from "./PasscodeField"
+import PasscodeField from "./PasscodeField"
 import Modal from "@ui/modal/Modal"
+import { strings } from "@data/config"
 // import CloseBtn from "@buttons/close/CloseBtn"
 import "./passcodeDialog.scss"
 
@@ -64,6 +66,7 @@ function CreateView({ onDone, onCancel }) {
        <p className='pc-dialog__lede'>
           Secure your data with a passcode. Passcode enabled features require it to be entered correctly before accessing features.
         </p>
+      <p className='pc-dialog__lede'>{strings.lockExplained}</p>
       <div className='pc-dialog__warning pc-dialog__lede warning'> 
         <strong>WARNING:</strong>      
         If you forget your passcode, it cannot be reset or recovered. Save a copy of your passcode in a safe place.
@@ -108,6 +111,7 @@ function SettingsView({ onNavigate, onClose, biometricAvailable, biometricEnable
   return (
     <>
       <p className='pc-dialog__lede'>Your passcode further protects the data on this device.</p>
+      <p className='pc-dialog__lede'>{strings.lockExplained}</p>
       <div className='pc-dialog__menu'>
         <button
           type='button'

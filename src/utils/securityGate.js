@@ -8,6 +8,11 @@ import { Keystore, browserStorage, browserWebAuthn } from 'keystore-kit'
 export const MIN_PASSCODE_LENGTH = 6
 export const MAX_PASSCODE_LENGTH = 12
 
+export const digitsOnly = (value) =>
+  String(value || '')
+    .replace(/\D+/g, '')
+    .slice(0, MAX_PASSCODE_LENGTH)
+
 // 32-byte app-constant PRF salt. Must never change for a given app.
 const APP_PRF_SALT = new Uint8Array([
   0x55, 0x4d, 0x4d, 0x49, 0x2d, 0x73, 0x6d, 0x61, 0x6c, 0x6c, 0x2d, 0x77, 0x69, 0x6e, 0x73, 0x2d, 0x70, 0x72, 0x66,

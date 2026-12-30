@@ -918,6 +918,7 @@ const strings = {
   ],
   home: {
     seeTools: "See the tools",
+    passcode: "Passcode",
     takeTour: "Take a quick tour",
     hintNone: "Save the tools that work for you and you can make them your home screen.",
     hintSaved: "Open My tools and you can make them your home screen.",
@@ -953,6 +954,45 @@ const strings = {
     },
   },
   quickExit: { label: "Quick exit" },
+  unsupported: {
+    title: "Browser not supported",
+    text: "This app needs Web Crypto to encrypt your data. Please update your browser.",
+  },
+  // Shown while locked. Never name the app, a feature or recovery here.
+  lock: {
+    tabTitle: "Calculator",
+    title: "Enter passcode",
+    input: "Passcode",
+    show: "Show passcode",
+    hide: "Hide passcode",
+    entered: "entered",
+    back: "Delete last digit",
+    clear: "Clear",
+    unlock: "Unlock",
+    biometric: "Unlock with biometrics",
+    wrong: "Incorrect passcode",
+    biometricFailed: "Use your passcode",
+    help: "Help",
+    close: "Close",
+    forgot: "Forgot passcode?",
+    reset: {
+      title: "Reset passcode",
+      warning: "A forgotten passcode can't be recovered. Resetting it permanently deletes everything saved here on this device.",
+      remember: "If you might remember it, cancel and try again.",
+      type: "To confirm, type",
+      phrase: "DELETE MY DATA",
+      last: "Last chance. This can't be undone.",
+      next: "Continue",
+      wait: "Wait",
+      confirm: "Delete everything",
+      cancel: "Cancel",
+      back: "Back",
+      failed: "That didn't work. Please try again.",
+    },
+  },
+  // Shown when someone sets up or changes their passcode.
+  lockExplained:
+    "The passcode screen looks like a calculator and never mentions Ummi. Press = to unlock. Press ? for helplines, or if you forget your passcode.",
   sos: {
     title: "SOS",
     intro: "If you or someone else is in danger, call your local emergency number now.",
@@ -960,12 +1000,6 @@ const strings = {
     moreHelp: "More help around the world",
     opens: "Opens",
     linksNote: "These open in your browser and need the internet. Your browser may keep them in its history.",
-    locked: {
-      open: "Get help now",
-      back: "Back",
-      intro:
-        "If you or someone else is in danger, call your local emergency number now. You don't need your passcode for these.",
-    },
     contacts: {
       title: "My people",
       empty: "Add the people you'd want to reach in a hard moment, such as a friend, sponsor or key worker.",

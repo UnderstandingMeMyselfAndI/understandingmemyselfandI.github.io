@@ -6,13 +6,7 @@ import { useRef, useState } from 'react'
 import IconView from '@icons/IconView'
 import IconViewOff from '@icons/IconViewOff'
 import './passcodeDialog.scss'
-export const MAX_LENGTH = 12
-
-function digitsOnly(value) {
-  return String(value || '')
-    .replace(/\D+/g, '')
-    .slice(0, MAX_LENGTH)
-}
+import { digitsOnly, MAX_PASSCODE_LENGTH as MAX_LENGTH } from '@utils/securityGate'
 
 export default function PasscodeField({ id, label, value, onChange, autoFocus = false, hint }) {
   const [visible, setVisible] = useState(false)

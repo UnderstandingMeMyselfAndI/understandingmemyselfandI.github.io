@@ -16,6 +16,8 @@ import Vcn from '@components/visits/Vcn.jsx'
 import ActivityHost from './components/activity/ActivityHost'
 import { prefetchAllActivities } from './components/activity/activityLoaders'
 import SecurityGate from '@security/SecurityGate'
+import LockScreen from '@security/LockScreen'
+import useLocked from '@security/useLocked'
 import Toolbar from '@ui/toolbar/Toolbar'
 import Tour from '@ui/tour/Tour'
 import HomeScreen from '@components/home/HomeScreen'
@@ -34,6 +36,7 @@ function App() {
   const ageVerified = useAppStore((s) => s.ageVerified)
   const savedConsent = localStorage.getItem('cookieConsent')
   const hasHydrated = useAppStore((s) => s._hasHydrated)
+  const locked = useLocked()
 
   useEffect(() => {
     const theme = localStorage.getItem(useThemeStore.getState().storageKeyTheme)
@@ -58,6 +61,8 @@ function App() {
     return () => cancel(handle)
   }, [hasHydrated])
 
+  // First, and in place of everything else: the picture, logo, address and title all give Ummi away.
+  if (locked) return <LockScreen ready={hasHydrated} />
   if (!hasHydrated) return <AppLoading />
   if (!ageVerified) return <UmmiAgeGate />
 

@@ -1,6 +1,5 @@
 import { test, expect, andSave, openApp, tab } from './app.js'
 
-const PASSCODE = '482915'
 const helpline = (page) => page.getByRole('link', { name: /Find a helpline/ })
 
 async function addPerson(page, name, phone) {
@@ -56,31 +55,6 @@ test('tools and features added to SOS open from it and close back to it', async 
   await expect(page).toHaveURL('/wheel-of-life')
   await page.locator('.activity .close-btn').first().click()
   await expect(page).toHaveURL('/sos')
-})
-
-test('help opens without the passcode, and shows nothing personal', async ({ page }) => {
-  await openApp(page, '/sos')
-  await addPerson(page, 'Sam', '07700900123')
-  await tab(page, 'Wins').click()
-  await page.getByRole('button', { name: 'Secure', exact: true }).click()
-  await page.getByLabel(/^Passcode/).fill(PASSCODE)
-  await page.getByLabel('Confirm Passcode', { exact: true }).fill(PASSCODE)
-  await page.locator('.pc-form').getByRole('button', { name: 'Secure' }).click()
-  await page.locator('.pc-dialog__actions').getByRole('button', { name: 'Close' }).click()
-
-  await page.reload()
-  await expect(page.getByRole('heading', { name: 'Enter Passcode' })).toBeVisible()
-  await expect(helpline(page)).toHaveCount(0)
-  await page.getByRole('button', { name: 'Get help now' }).click()
-  await expect(helpline(page)).toBeVisible()
-  await expect(page.getByText('Sam')).toHaveCount(0)
-  await page.getByRole('button', { name: 'Back' }).click()
-  await expect(helpline(page)).toHaveCount(0)
-
-  await page.getByLabel('Passcode', { exact: true }).fill(PASSCODE)
-  await page.getByRole('button', { name: 'Unlock', exact: true }).click()
-  await tab(page, 'SOS').click()
-  await expect(page.getByRole('link', { name: 'Call Sam' })).toBeVisible()
 })
 
 test('what helps comes first, and the helpline is in view without scrolling', async ({ page }) => {

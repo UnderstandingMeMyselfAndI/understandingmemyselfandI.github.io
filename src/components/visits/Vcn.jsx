@@ -1,6 +1,9 @@
 import { useEffect } from 'react'
 import useAppStore from '@store/useAppStore'
 
+// Unlocking shows the app again without loading it. That is still the same visit.
+let counted = false
+
 const Vcn = () => {
   // set first visit date
   const setFVD = useAppStore((s) => s.setFVD)
@@ -18,6 +21,8 @@ const Vcn = () => {
   // increment visit count
 
   useEffect(() => {
+    if (counted) return
+    counted = true
     incVC()
     const sinceEpoch = Math.floor(Date.now() / 1000)
     setLVD(sinceEpoch)
