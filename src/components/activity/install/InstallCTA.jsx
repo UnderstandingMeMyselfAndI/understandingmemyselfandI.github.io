@@ -15,6 +15,12 @@ const startsEmpty = /Apple/.test(navigator.vendor)
 // The dialog says it is ready within about a second. After this long, say it can't install.
 const WAIT_MS = 2500
 
+// The dialog's text follows the device's light or dark setting, not Ummi's theme. Its Apple version would
+// take the theme's background, which can leave dark text on a dark page, so match the device instead.
+const dialogTint = () => ({
+  "--tint-color": window.matchMedia("(prefers-color-scheme: dark)").matches ? "#1e1e1e" : "#ffffff",
+})
+
 /**
  * Explains what installing does, then opens the dialog from pwa-install, which shows the browser's own
  * prompt or the steps for browsers without one. The dialog only exists while this section is open, so it
@@ -96,6 +102,7 @@ const InstallCTA = () => {
             icon='/icons/pwa-192x192.png'
             description={cta.about}
             install-description={cta.dialog}
+            styles={dialogTint()}
             manual-apple
             manual-chrome
             disable-screenshots
