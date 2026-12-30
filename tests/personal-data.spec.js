@@ -120,3 +120,38 @@ test('turning a feature off hides it, and it stays off', async ({ page }) => {
   await expect(tab(page, 'More')).toBeVisible()
   await expect(tab(page, 'Days')).toHaveCount(0)
 })
+
+test('the days counter counts seconds live, on one line that does not move', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 })
+  await openApp(page, '/days-counter')
+  await page.getByRole('button', { name: '(0/10)' }).click()
+  const tenYearsAgo = await page.evaluate(() => new Date(Date.now() - 3650 * 86_400_000).toISOString().slice(0, 16))
+  await page.locator('.days-counter__date-input').fill(tenYearsAgo)
+
+  const times = page.locator('.days-counter__stat-time')
+  await expect(times).toHaveCount(3)
+  const read = () =>
+    times.last().evaluate((el) => ({
+      seconds: Number(el.querySelector('.value').textContent.replace(/\D/g, '')),
+      width: el.getBoundingClientRect().width,
+    }))
+  const seen = []
+  for (let i = 0; i < 12; i++) {
+    seen.push(await read())
+    await page.waitForTimeout(300)
+  }
+  const gone = seen.at(-1).seconds - seen[0].seconds
+  expect(gone).toBeGreaterThanOrEqual(3)
+  expect(gone).toBeLessThanOrEqual(6)
+  expect(new Set(seen.map(({ width }) => Math.round(width * 10))).size).toBe(1)
+
+  const [first, last] = [await times.first().boundingBox(), await times.last().boundingBox()]
+  expect(last.y).toBeCloseTo(first.y, 0)
+  expect(first.x).toBeGreaterThanOrEqual(0)
+  expect(last.x + last.width).toBeLessThanOrEqual(360)
+  const number = await page.locator('.days-counter__stat-days .value').boundingBox()
+  const label = await page.locator('.days-counter__stat-days .label').boundingBox()
+  expect(label.x - (number.x + number.width)).toBeLessThan(16)
+  expect(label.x + label.width).toBeLessThanOrEqual(360)
+  await expect(page.getByRole('timer')).not.toHaveAttribute('aria-live', /polite|assertive/)
+})

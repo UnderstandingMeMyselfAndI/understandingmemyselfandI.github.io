@@ -14,6 +14,8 @@ import { strings } from '@data/config.js'
 import { flushCounters, loadCounters, saveCounters } from '@utils/daysCounterStorage'
 import { onBeforeLock } from '@utils/sessionLock'
 import { weekPercentageProgress, monthPercentageProgress, yearPercentageProgress } from '@js/utils.js'
+import LiveTime from './LiveTime'
+import { elapsedSince } from './elapsed'
 import './daysCounter.scss'
 
 const MAXIMUM_COUNTERS = 10
@@ -33,21 +35,6 @@ const COMMON_CURRENCIES = [
   { code: 'MXN', symbol: '$', label: 'MXN $' },
   { code: 'BRL', symbol: 'R$', label: 'BRL R$' },
 ]
-const setTimes = (dates) => {
-  const now = Date.now()
-  const newTimes = {}
-  dates.forEach((date, index) => {
-    if (date.selectedDate) {
-      const diff = now - new Date(date.selectedDate).getTime()
-      newTimes[index] = {
-        days: Math.floor(diff / (1000 * 60 * 60 * 24)),
-        hours: Math.floor(diff / (1000 * 60 * 60)),
-        minutes: Math.floor(diff / (1000 * 60)),
-      }
-    }
-  })
-  return newTimes
-}
 
 onBeforeLock(flushCounters)
 
@@ -382,25 +369,7 @@ const DaysCounter = () => {
                         <div key={date.id} className='days-counter__carousel-slide'>
                           <div className='days-counter__card'>
                             
-                            {/* {date.selectedDate ? ( */}
-                            <div className='days-counter__values'>
-                              <div className='days-counter__stat days-counter__stat-days'>
-                                <span className='value'>{setTimes(dates)[index]?.days?.toLocaleString() ?? 1}</span>
-                                <span className='label days'>days</span>
-                              </div>
-                              <div className='days-counter__stat days-counter__stat-hours-mins'>
-                                <div className='days-counter__stat-time'>
-                                  <span className='value'>{setTimes(dates)[index]?.hours?.toLocaleString() ?? 0}</span>
-                                  <span className='label'>hrs</span>
-                                </div>
-                                <div className='days-counter__stat-time '>
-                                  <span className='value'>
-                                    {setTimes(dates)[index]?.minutes?.toLocaleString() ?? 0}
-                                  </span>
-                                  <span className='label'>mins</span>
-                                </div>
-                              </div>
-                            </div>
+                            <LiveTime start={date.selectedDate} ticking={index === currentIndex} />
 
                             <div className='days-counter__card-date'>
                               <div className='days-counter__card-title'>
@@ -507,7 +476,7 @@ const DaysCounter = () => {
                               <div className='days-counter__savings-rate-all-time'>
                                 <span className='days-counter__total-value'>
                                   {date.dailyCost
-                                    ? formatMoney(date.dailyCost * setTimes(dates)[index]?.days, 0)
+                                    ? formatMoney(date.dailyCost * (elapsedSince(date.selectedDate)?.days ?? 0), 0)
                                     : '$00.00'}
                                 </span>
                                 <span className='days-counter__total-label'>

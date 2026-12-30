@@ -464,6 +464,14 @@
     }
   }
 
+  // Two classes, to beat the `width: 100%` further down. The label is placed from the edge of this box, so the
+  // box must be as wide as the number and not as wide as the line of hours, minutes and seconds.
+  &__stat.days-counter__stat-days {
+    width: fit-content;
+    margin: 0 auto;
+    flex-flow: row nowrap;
+  }
+
   &__stat-days {
     position: relative;
     display: flex;
@@ -517,6 +525,8 @@
   &__stat-time {
     display: flex;
     gap: 0.25rem;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums; // every digit is as wide, so nothing moves as the seconds change
   }
 
   &__stat-minutes,
