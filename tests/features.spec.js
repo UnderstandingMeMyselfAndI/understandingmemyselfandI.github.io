@@ -37,3 +37,16 @@ test('lingo can be searched', async ({ page }) => {
   await expect(page.locator('#lingo').getByText('Urge Surfing')).toBeVisible()
   await expect(page.locator('#lingo').getByText('Rock Bottom')).toHaveCount(0)
 })
+
+test('the Wheel of Life dialogs can be closed', async ({ page }) => {
+  await openApp(page, '/wheel-of-life')
+  await page.getByRole('button', { name: 'Instructions' }).click()
+  await expect(page.getByRole('heading', { name: 'How to use the Wheel of Life' })).toBeInViewport()
+  await page.locator('.modal').getByRole('button', { name: 'Close' }).click()
+  await expect(page.locator('.modal')).toHaveCount(0)
+
+  // Saving an unfinished wheel explains why it cannot be saved.
+  await page.locator('.wol__control-btn').nth(2).click()
+  await page.locator('.modal').getByRole('button', { name: 'Okay' }).click()
+  await expect(page.locator('.modal')).toHaveCount(0)
+})

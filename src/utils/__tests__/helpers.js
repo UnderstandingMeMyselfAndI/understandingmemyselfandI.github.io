@@ -8,6 +8,10 @@ export const WIN = {
   description: 'Thirty days sober. Très fier 💜',
   whoWith: ['Zoë', 'André'],
 }
+export const SETTINGS = {
+  wheelHistory: [{ health: 7 }],
+  sosContacts: [{ id: 'a', name: 'Zoë', phone: '+44 7700 900123' }],
+}
 export const COUNTERS = [
   { id: 1764547200001, selectedDate: '2026-11-24T08:30', label: 'No drinks 🌱', dailyCost: 12.75 },
   { id: 1764547200002, selectedDate: null, label: '', dailyCost: 0 },
@@ -32,7 +36,7 @@ export async function addPersonalData(app, win = WIN) {
   const blank = await app.wins.createEntry({ date: '2026-12-01' })
   const entry = await app.wins.saveEntry({ ...blank, ...win })
   await app.wins.upsertPerson('Zoë')
-  await app.settings.saveApp({ wheelHistory: [{ health: 7 }] })
+  await app.settings.saveApp(SETTINGS)
   await app.counters.saveCounters(COUNTERS)
   return entry
 }

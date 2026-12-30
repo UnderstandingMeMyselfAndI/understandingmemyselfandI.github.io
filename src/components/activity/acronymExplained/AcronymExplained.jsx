@@ -10,6 +10,7 @@ import parse from "html-react-parser"
 import DOMPurify from "dompurify"
 import data from "@data/tools.js"
 import videos from "@data/videosNew.js"
+import { SOS_ID, TOOLS_ID } from "@data/screens"
 
 import IconCognition from "@icons/IconCognition"
 import IconVideoLibrary from "@icons/IconVideoLibrary"
@@ -37,6 +38,7 @@ const AcronymExplained = () => {
   const yourToolsEnabled = usePrivateStore((s) => s.yourToolsEnabled)
   const setShowAccCard = useAppStore((s) => s.setShowAccCard)
   const setActivity = useAppStore((s) => s.setActivity)
+  const cameFromSos = useAppStore((s) => s.cameFromSos)
 
   // Derived, not stored. No setState-in-effect, no cascading render.
   const acronymData = useMemo(() => getAccData(acronymID), [acronymID])
@@ -52,7 +54,7 @@ const AcronymExplained = () => {
 
   const handleClose = () => {
     setShowAccCard(false)
-    setActivity(1)
+    setActivity(cameFromSos ? SOS_ID : TOOLS_ID)
   }
 
   const smoothScrollToVideo = (e) => {

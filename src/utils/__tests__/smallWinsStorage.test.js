@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { COUNTERS, WIN, addPersonalData, openApp, rawStores, readPersonalData } from './helpers'
+import { COUNTERS, SETTINGS, WIN, addPersonalData, openApp, rawStores, readPersonalData } from './helpers'
 
 it('saves an entry and reads it back after a reload', async () => {
   const saved = await addPersonalData(await openApp())
@@ -9,7 +9,7 @@ it('saves an entry and reads it back after a reload', async () => {
     titles: [WIN.title],
     descriptions: [WIN.description],
     people: ['Zoë'],
-    settings: { wheelHistory: [{ health: 7 }] },
+    settings: SETTINGS,
     counters: COUNTERS,
   })
 })

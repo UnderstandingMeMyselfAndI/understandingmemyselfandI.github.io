@@ -19,6 +19,11 @@ const DEFAULTS = {
   rememberWheels: false,
   wheelOfLifeEnabled: true,
 
+  // SOS
+  sosToolIDs: [],
+  sosFeatureIDs: [],
+  sosContacts: [], // { id, name, phone }
+
   // Feature flags (personal choices about which features to use)
   daysCounterEnabled: true,
   quizEnabled: true,
@@ -39,6 +44,8 @@ function pickPersisted(state) {
   for (const k of PERSISTED_FIELDS) out[k] = state[k]
   return out
 }
+
+const toggled = (ids, id) => (ids.includes(id) ? ids.filter((other) => other !== id) : [...ids, id])
 
 export const usePrivateStore = create((set, get) => {
   const persist = async () => {
@@ -106,6 +113,18 @@ export const usePrivateStore = create((set, get) => {
       update({ wheelHistory: get().wheelHistory.filter((_, i) => i !== index) })
     },
     clearWheelHistory: () => update({ wheelHistory: [] }),
+
+    // --- SOS ---------------------------------------------------------------
+    toggleSosTool: (id) => update({ sosToolIDs: toggled(get().sosToolIDs, id) }),
+    toggleSosFeature: (id) => update({ sosFeatureIDs: toggled(get().sosFeatureIDs, id) }),
+    saveSosContact: (contact) => {
+      const contacts = get().sosContacts
+      const exists = contacts.some(({ id }) => id === contact.id)
+      update({
+        sosContacts: exists ? contacts.map((c) => (c.id === contact.id ? contact : c)) : [...contacts, contact],
+      })
+    },
+    removeSosContact: (id) => update({ sosContacts: get().sosContacts.filter((c) => c.id !== id) }),
 
     // --- Feature flags ---------------------------------------------------
 

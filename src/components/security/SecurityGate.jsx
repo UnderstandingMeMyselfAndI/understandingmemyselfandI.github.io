@@ -15,6 +15,7 @@ import {
 import { cryptoAvailable } from "../../utils/crypto"
 import { useRegisterModal } from "../../utils/modalDepth"
 import Modal from "@ui/modal/Modal"
+import LockedHelp from "@components/sos/LockedHelp"
 import PasscodeField from "./PasscodeField"
 import "./securityGate.scss"
 
@@ -218,6 +219,7 @@ export default function SecurityGate({ children, onLocked, onClose }) {
                 </button>
               </div>
             </form>
+            <LockedHelp />
           </div>
         </Modal>
 

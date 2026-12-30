@@ -16,6 +16,7 @@ test('the tabs switch screens and mark where you are', async ({ page }) => {
   for (const [name, path] of [
     ['Wins', '/book-of-small-wins'],
     ['Days', '/days-counter'],
+    ['SOS', '/sos'],
     ['More', '/more'],
     ['Tools', '/tools'],
   ]) {
@@ -70,7 +71,7 @@ for (const [url, title, name = url] of FEATURES) {
   })
 }
 
-for (const path of ['/', '/more', '/lingo-and-phrases', '/days-counter', '/book-of-small-wins', '/tools/h-a-l-t-', '/settings']) {
+for (const path of ['/', '/more', '/sos', '/lingo-and-phrases', '/days-counter', '/book-of-small-wins', '/tools/h-a-l-t-', '/settings']) {
   test(`${path} fits the width of the screen`, async ({ page }) => {
     await openApp(page, path)
     await page.waitForLoadState('networkidle')

@@ -13,7 +13,7 @@ const Modal = ({
   onCancel,
   classes,
   showCancel = false,
-  showConfirm = false,
+  showConfirm = Boolean(onConfirm), // without it, a dialog with one button could not be closed
 }) => {
   const handleCancel = () => {
     if (!onCancel) { console.warn("No cancel handler passed to modal"); return }

@@ -5,7 +5,7 @@ import { trackEvent } from '@js/analytics/analytics'
 import data from '@data/tools'
 import { getUrlPathSegments, isEmpty, sanitizeStringForUrl, setBrowserHistory } from '@js/utils.js'
 import { strings } from '@data/config'
-import { TOOLS_ID } from '@data/screens'
+import { TOOLS_ID, TOOL_DETAIL_ID } from '@data/screens'
 
 // TODO: #14 Ga event names need to be changed phrase_viewed - > [name of phrase]_viewed
 // TODO: #15 Ga event names need to be changed acronym_viewed - > [name of acronym]_tool_viewed
@@ -30,8 +30,6 @@ const acronyms = data.tools.nodes.reduce((acc, acronym) => {
 const toolsBySlug = Object.fromEntries(
   data.tools.nodes.map((tool) => [sanitizeStringForUrl(tool.title.toLowerCase()), tool]),
 )
-
-const TOOL_DETAIL_ID = 17
 
 // --- Best Practices ---
 // Using window.origin is often cleaner if the port is standard.

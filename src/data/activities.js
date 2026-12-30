@@ -336,6 +336,18 @@ const activities = [
     anchorID: "more",
     conditions: [],
   },
+  {
+    id: 27,
+    url: "sos",
+    title: "SOS",
+    menuPosition: 20,
+    menu: false,
+    shortcuts: true,
+    modal: false,
+    classes: "",
+    anchorID: "sos",
+    conditions: [],
+  },
 ].map((item) => ({ ...item, icon: null }))
 
 export { activities }

@@ -20,7 +20,8 @@ import Toolbar from '@ui/toolbar/Toolbar'
 import Tour from '@ui/tour/Tour'
 import HomeScreen from '@components/home/HomeScreen'
 import MoreScreen from '@components/home/MoreScreen'
-import { HOME_IDS, MORE_IDS } from '@data/screens'
+import SosScreen from '@components/sos/SosScreen'
+import { HOME_IDS, MORE_IDS, SOS_ID } from '@data/screens'
 import './App.scss'
 import './scss/_fonts.scss'
 
@@ -70,6 +71,7 @@ function App() {
           <ActivityHost />
           {HOME_IDS.includes(activity) && <HomeScreen />}
           {MORE_IDS.includes(activity) && <MoreScreen />}
+          {activity === SOS_ID && <SosScreen />}
           {tourOpen && <Tour />}
 
           {quickExitEnabled && <Exit />}
