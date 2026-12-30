@@ -1,18 +1,9 @@
-@use "sass:color";
 @use "@scss/variables";
 @import "@scss/globals.css";
 
 // --- 1. Global Variables ---
-$color-bg: #ffffff;
-$color-bg-dark: #1a1a1a;
-$color-text-primary: #333333;
-$color-text-dark-mode: #f0f0f0;
-$color-text-secondary: #666666;
-$color-grid-lines: #e0e0e0;
 $color-primary: #007bff;
 $color-highlight: rgba(0, 123, 255, 0.25);
-$color-btn-bg: #f8f9fa;
-$color-btn-border: #ddd;
 
 section#wheel-of-life {
   position: fixed;
@@ -26,135 +17,114 @@ section#wheel-of-life {
   overflow: hidden;
   padding: 0.75rem;
 
-  // Colours and sizes of the wheel itself
-  --wheel-outer-border-color: color-mix(in srgb, var(--text-primary) 45%, transparent);
-  --wheel-outer-border-width: 12px;
-  --wheel-divider-color: color-mix(in srgb, var(--text-primary) 45%, transparent);
-  --wheel-subsection-color: color-mix(in srgb, var(--text-primary) 25%, transparent);
-  --wheel-subsection-width: 1px;
-  // -------------------------------------------------
+  background: rgba(57, 51, 104, 0.5);
 
-  // &:after {
-  //   content: '';
-  //   position: absolute;
-  //   top: 0;
-  //   left: 0;
-  //   width: 100%;
-  //   height: 100%;
-  //   background: var(--surface-secondary);
-  //   z-index: -1;
-  // }
+  // Colours of the wheel, the same as the first version of the app
+  --wheel-orange: rgb(255, 165, 8);
+  --wheel-number-color: rgba(255, 165, 0, 0.7);
+  --wheel-lavender: #897ce7;
+  --wheel-outer-border-color: rgba(188, 182, 234, 0.3);
+  --wheel-outer-border-width: 12px;
+  --wheel-divider-color: rgba(188, 182, 234, 0.9);
+  --wheel-divider-width: 1px;
+  --wheel-subsection-color: rgba(188, 182, 234, 0.6);
+  --wheel-subsection-width: 1px;
+  --wheel-keyline: rgba(204, 204, 204, 0.2);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 10, 10, 0.4);
+    z-index: -1;
+  }
+}
+
+// Darker lines and numbers, so the wheel can be read on a light background
+body.light section#wheel-of-life {
+  background: rgba(230, 227, 240, 0.5);
+
+  --wheel-orange: #a85a00;
+  --wheel-number-color: #a85a00;
+  --wheel-lavender: #5a4db8;
+  --wheel-outer-border-color: rgba(57, 51, 104, 0.35);
+  --wheel-divider-color: rgba(57, 51, 104, 0.7);
+  --wheel-subsection-color: rgba(57, 51, 104, 0.35);
+  --wheel-keyline: rgba(57, 51, 104, 0.3);
+  text-shadow: none;
+
+  &::after {
+    background: rgba(255, 255, 255, 0.4);
+  }
 }
 
 body #root .wol {
   &__header {
     flex: 0 0 auto;
-    // outline: 1px solid rgba(50, 50, 50, 0.75);
-    padding-top: 1.5rem;
-    justify-content: space-between;
-    text-align: center;
     display: flex;
     flex-flow: column nowrap;
-    row-gap: 1rem;
-    max-width: var(--max-width);
-    margin: 0;
-    padding: 0.5rem 0 0 0.5rem;
+    align-items: center;
+    row-gap: 0.75rem;
+    width: 100%;
+    max-width: 480px;
+    text-align: center;
+  }
 
-    @media screen and (width >=768px) {
-      max-width: var(--max-width-lrg-screen);
-    }
+  &__intro {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.4;
+    color: var(--text-primary);
   }
 
   &__preferences {
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
+    align-items: center;
     width: 100%;
-    column-gap: 2rem;
-    position: relative;
   }
 
   &__wheel-count {
-    margin-right: auto;
     display: flex;
     align-items: center;
-    justify-content: center;
-    transition: all 0.2s;
-    z-index: 10;
-    column-gap: 0.25rem;
+    column-gap: 0.5rem;
 
     div:first-child {
       font-size: 2rem;
-      font-weight: 800;
+      font-weight: 700;
       font-variation-settings: "wght" 700;
-      text-align: right;
-      color: var(--accent);
+      color: var(--wheel-orange);
     }
 
     div:last-child {
       max-width: 50px;
-      font-size: variables.$sml_size;
+      font-size: 0.75rem;
+      line-height: 1.2;
       text-align: left;
-      color: var(--primary);
-      font-weight: 700;
-      font-variation-settings: "wght" 700;
+      color: var(--wheel-lavender);
     }
   }
 
-  &__btn-icon {
-    position: absolute;
-    right: 1rem;
-    top: 0;
-    transform: translate(0, -10%);
-
-    cursor: pointer;
+  &__btn-instructions {
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.2s;
-    z-index: 10;
-    padding: 20px;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--wheel-orange);
+    }
 
     svg {
-      width: 42px;
-      height: 42px;
-      fill: var(--keyline);
-    }
-  }
-
-  &__header-top {
-    position: relative;
-    width: 100%;
-
-    h1 {
-      transition: color 0.3s var(--transition);
-      margin: 0;
-      color: var(--primary);
-      text-align: left;
-      width: 100%;
-      // outline: 1px solid yellow;
-    }
-
-    .btn-icon {
-      position: absolute;
-      right: 0;
-      top: 0;
-      background: transparent;
-      border: 2px solid var(--primary);
-      color: var(--primary);
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      font-weight: bold;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.2s;
-
-      &:hover {
-        background: var(--primary);
-        color: var(--primary);
-      }
+      width: 34px;
+      height: 34px;
+      fill: var(--wheel-orange);
     }
   }
 
@@ -181,25 +151,10 @@ body #root .wol {
     }
 
     &.neon-mode {
-      --wheel-outer-border-color: var(--secondary);
-      --wheel-outer-border-width: 12px;
-
-      // 2. Segment Divider Lines (The spokes)
-      --wheel-divider-color: var(--secondary);
+      --wheel-divider-color: rgba(188, 182, 234, 0.2);
       --wheel-divider-width: 8px;
-
-      // 3. Sub-section Lines (The inner circles 1-9)
-      --wheel-subsection-color: var(--secondary);
-      --wheel-subsection-width: 1px;
-
-      // 4. Outer Numbers (The "10"s)
-      --wheel-number-color: var(--accent);
-      --wheel-number-size: 2.5rem;
-      --wheel-number-weight: 600;
-
-      // 5. Labels (The category names)
-      --wheel-label-color: var(--primary);
-      --wheel-label-size: 1.5rem;
+      --wheel-subsection-color: rgba(204, 204, 204, 0.1);
+      --wheel-number-color: rgba(255, 165, 0, 0.6);
     }
 
     // 1. Sub-section circles (Inner rings)
@@ -221,7 +176,7 @@ body #root .wol {
     .grid-line {
       fill: none;
       stroke: var(--wheel-divider-color);
-      stroke-width: 2px;
+      stroke-width: var(--wheel-divider-width);
       pointer-events: none;
       transition: stroke var(--transition);
     }
@@ -229,33 +184,25 @@ body #root .wol {
     // --- LABELS & NUMBERS ---
 
     .category-label {
-      font-size: variables.$med_size;
-      font-weight: 700;
-      font-variation-settings: "wght" 700;
+      font-size: 1.6rem;
+      font-weight: 800;
+      font-variation-settings: "wght" 800;
       fill: var(--text-primary);
       pointer-events: none;
       transition: fill var(--transition);
     }
 
     .score-number-outer {
-      font-size: variables.$lrg_size; //2.5rem; //var(--wheel-number-size);
+      font-size: 2.5rem;
       font-weight: 800;
       font-variation-settings: "wght" 800;
-      fill: var(--accent);
+      fill: var(--wheel-number-color);
       transition: fill var(--transition);
-      padding: 1rem;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-flow: column nowrap;
 
-      .max-score-group,
-      .score-separator,
-      .max-score {
-        font-size: variables.$med_size;
-        font-weight: 400;
-        font-variation-settings: "wght" 400;
-        fill: var(--text-primary);
+      .max-score-group {
+        font-size: 1.5rem;
+        font-weight: 200;
+        font-variation-settings: "wght" 200;
       }
     }
 
@@ -264,14 +211,14 @@ body #root .wol {
       line-height: 1;
       font-weight: 600;
       font-variation-settings: "wght" 600;
-      fill: var(--text-primary);
-      opacity: 0.6;
+      fill: var(--wheel-orange);
+      opacity: 0.5;
       transition: fill var(--transition);
     }
 
     .score-dot-animated {
-      fill: var(--accent-alt);
-      stroke: var(--primary);
+      fill: $color-primary;
+      stroke: #fff;
       stroke-width: 4px;
       transform-origin: center;
       transform-box: fill-box;
@@ -283,61 +230,16 @@ body #root .wol {
     }
   }
 
-  &__wheel-segment {}
-
-  &__segments-layer {}
-
-  &__grid-layer {}
-
   &__wheel-segment {
     fill: transparent;
     cursor: pointer;
     transition: fill var(--transition);
-
-    &.active {
-      fill: var(--secondary);
-    }
-
-    /* Removes the blue focus outline on desktop */
     outline: none;
-
-    /* Removes the blue flash/overlay on tap (mobile/touch devices) */
     -webkit-tap-highlight-color: transparent;
 
-    &:focus {
-      outline: none;
-    }
-
-    fill: transparent;
-    cursor: pointer;
-    transition: fill var(--transition);
-
     &.active {
-      fill: var(--secondary);
+      fill: $color-highlight;
     }
-
-    /* Removes the blue focus outline on desktop */
-    outline: none;
-
-    /* Removes the blue flash/overlay on tap (mobile/touch devices) */
-    -webkit-tap-highlight-color: transparent;
-
-    &:focus {
-      outline: none;
-    }
-  }
-
-  &__actions {
-    display: flex;
-    flex-flow: column wrap;
-    align-items: center;
-    gap: 1rem;
-    flex: 0 0 auto;
-    justify-content: center;
-  }
-
-  &__btn-instructions {
-    width: fit-content;
   }
 
   &__instruction {
@@ -435,7 +337,7 @@ body #root .wol {
     align-items: center;
     gap: 0.5rem;
     width: 100%;
-    max-width: var(--max-width);
+    max-width: 480px;
 
     svg {
       width: 34px;
@@ -444,74 +346,16 @@ body #root .wol {
   }
 
   &__control-btn {
-    outline: 1px solid var(--secondary);
-    padding: 1rem 0.75rem;
-    border-radius: var(--border-radius-sml);
-    background: var(--btn-surface);
-    color: var(--text-primary);
-    flex: 1;
     display: flex;
     justify-content: center;
-
-    svg {
-      width: 34px;
-      height: 34px;
-    }
-
-    &.active {
-      color: var(--accent);
-    }
+    padding: 0.625rem 1.15rem;
+    outline: 1px solid var(--wheel-keyline);
+    background: transparent;
+    color: var(--text-primary);
 
     &.inactive {
       opacity: 0.45;
     }
-  }
-
-  &__btn-instructions {
-    text-transform: uppercase;
-    font-size: variables.$sml_size;
-    background: var(--surface-primary);
-    padding: 0.75rem 1rem;
-  }
-
-  &__btn {
-    outline: 1px solid var(--secondary);
-    padding: 1rem 0.75rem;
-    border-radius: var(--border-radius-sml);
-    background: var(--surface-secondary);
-
-    &.active {
-      background: var(--surface-secondary);
-
-      svg {
-        fill: var(--secondary);
-        stroke: var(--secondary);
-
-        path {
-          fill: var(--secondary);
-          stroke: var(--secondary);
-        }
-      }
-    }
-
-    &.inactive {
-      opacity: 0.45;
-    }
-  }
-
-  &__history-controls {
-    padding-top: 10px;
-    display: flex;
-    justify-content: flex-end;
-    align-items: flex-start;
-    gap: 6px;
-  }
-
-  &__history-actions {
-    display: flex;
-    justify-content: flex-end;
-    flex-flow: column nowrap;
-    gap: 0.5rem;
   }
 }
 
@@ -528,7 +372,7 @@ body #root .wol {
 
   .circled-help {
     display: inline-block;
-    outline: 2px solid var(--keyline);
+    border: 1px solid currentColor;
     border-radius: 50%;
     width: 1rem;
     aspect-ratio: 1;
@@ -538,8 +382,8 @@ body #root .wol {
     line-height: 0.9rem;
     font-weight: bold;
     font-family: sans-serif;
-    font-size: 1rem;
-    color: var(--keyline);
+    font-size: 0.8rem;
+    color: var(--wheel-orange);
     padding: 0;
   }
 }

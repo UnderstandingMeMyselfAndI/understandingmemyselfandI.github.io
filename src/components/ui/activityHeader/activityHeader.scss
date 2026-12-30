@@ -10,6 +10,20 @@ body #root .activity.activity--titled {
   padding-top: var(--activity-header-height);
 }
 
+// Features that scroll as a whole start below the title bar, which has no background,
+// so nothing slides behind the title. Their own background still covers the full screen.
+body #root .activity.activity--titled.activity--scrolls {
+  top: var(--activity-header-height);
+  height: calc(100dvh - var(--activity-header-height));
+  padding-top: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+
+  &::after {
+    position: fixed;
+  }
+}
+
 body #root .activity .activity-header {
   position: fixed;
   top: 0;
@@ -22,19 +36,18 @@ body #root .activity .activity-header {
   height: var(--activity-header-height);
   margin: 0;
   padding: env(safe-area-inset-top) 0.5rem 0 var(--gutters);
-  background: var(--btn-surface, #3c426d);
 
   &__title {
     flex: 1;
     min-width: 0; // lets a long title wrap instead of pushing the buttons out
     margin: 0;
     padding: 0;
-    font-size: 1.5rem;
+    font-size: calc(1.5rem + 2px);
     line-height: 1.1;
     font-weight: 800;
     font-variation-settings: "wght" 800;
     text-align: left;
-    color: var(--accent);
+    color: #fff;
   }
 
   .close-btn {
@@ -50,4 +63,8 @@ body #root .activity .activity-header {
   .close-btn-wrap {
     transform: translate(-50%, -50%);
   }
+}
+
+body.light #root .activity .activity-header__title {
+  color: var(--text-primary);
 }

@@ -18,7 +18,7 @@ const PrivacyPolicy = () => {
   }
 
   return (
-    <div id='privacy' className={`activity activity-${name} activity--titled fixed show`}>
+    <div id='privacy' className={`activity activity-${name} activity--titled activity--scrolls fixed show`}>
       <ActivityHeader id={10} onClose={handleClose} />
       <div className='inner'>
         <h2>Your data and privacy</h2>

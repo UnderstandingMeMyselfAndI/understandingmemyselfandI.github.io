@@ -21,27 +21,18 @@ body .main section.activity.activity-peng-game {
     max-width: 100vw;
     height: 100vh;
     padding-bottom: 1rem;
-    background: transparent;
-
-    color: var(--parimary);
+    // Always very dark grey with light text, whatever the theme.
+    --primary: #e0e0e0;
+    --text-primary: #e6e6e6;
+    --text-secondary: #a3a3a3;
+    background: #151515;
+    color: var(--text-primary);
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
     bottom: 0;
     z-index: 9999999;
-
-    &::after {
-        content: '';
-        width: 100%;
-        height: 100%;
-        background-color: var(--surface-primary);
-        position: absolute;
-        top: 0px;
-        left: 0;
-        z-index: -1;
-        opacity: 0.6;
-    }
 
     .peng-game-inner {
         padding: 2rem 0;
@@ -149,7 +140,7 @@ body .main section.activity.activity-peng-game {
     height: 50vh;
     max-height: 500px;
     aspect-ratio: 1.5;
-    border: 1px solid var(--surface);
+    border: 1px solid #444;
     overflow: hidden;
 }
 
@@ -157,7 +148,7 @@ body .main section.activity.activity-peng-game {
     display: block;
     width: 100%;
     height: 100%;
-    background-color: var(--secondary);
+    background-color: #333;
 }
 
 .slider-control-container {
@@ -317,7 +308,7 @@ body .main section.activity.activity-peng-game {
     left: 0;
     right: 0;
     bottom: 0;
-    background: var(--surface-secondary);
+    background: #151515;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -364,7 +355,7 @@ body .main section.activity.activity-peng-game {
             content: '';
             width: 100%;
             height: 100%;
-            background-color: var(--surface-secondary);
+            background-color: #222;
             position: absolute;
             top: 0px;
             left: 0;

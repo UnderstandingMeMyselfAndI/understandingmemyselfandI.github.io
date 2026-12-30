@@ -1,5 +1,4 @@
 @import '@scss/globals.css';
-@import '../buttonStyles.scss';
 
 .update-icon.btn {
   display: flex;

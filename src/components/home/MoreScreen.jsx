@@ -66,7 +66,7 @@ const MoreScreen = () => {
   const Section = SECTIONS[activity]
   if (Section) {
     return (
-      <section className='activity activity--titled more__section' key={activity}>
+      <section className='activity activity--titled activity--scrolls more__section' key={activity}>
         <ActivityHeader id={activity} onClose={() => setActivity(MORE_ID)} />
         <Section />
       </section>

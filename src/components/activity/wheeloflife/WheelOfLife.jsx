@@ -5,14 +5,13 @@ import ActivityHeader from '@ui/activityHeader/ActivityHeader'
 import { strings } from "@data/config"
 import Confirm from "@ui/confirm/Confirm"
 import Modal from "@ui/modal/Modal"
-import ButtonSimple from "@buttons/ButtonSimple"
 // import IconInformation from "@icons/IconInformation"
 import DoneIcon from "@mui/icons-material/Done"
 import DeleteForeverIcon from "@mui/icons-material/DeleteForever"
 import LayersIcon from "@mui/icons-material/Layers"
 import RestartAltOutlinedIcon from "@mui/icons-material/RestartAltOutlined"
 import RestoreOutlinedIcon from "@mui/icons-material/RestoreOutlined"
-// import HelpOutlineOutlinedIcon from "@mui/icons-material/HelpOutlineOutlined"
+import HelpOutlineOutlinedIcon from "@mui/icons-material/HelpOutlineOutlined"
 import parse from "html-react-parser"
 import DOMPurify from "dompurify"
 import "./wheeloflife.scss"
@@ -302,18 +301,30 @@ const WheelOfLife = () => {
         <ActivityHeader id={22} onClose={handleClose} />
         <div className={`inner wheel-layout ${isCompareMode ? "mode-compare" : ""}`}>
           <header className='wol__header wheel-header'>
+            <p className='wol__intro'>
+              {component_strings.content.intro.before}
+              <span className='circled-help'>?</span>
+              {component_strings.content.intro.after}
+            </p>
+
+            <label className='wol__control-label checkbox-label'>
+              <input type='checkbox' checked={rememberWheels} onChange={(e) => setRememberWheels(e.target.checked)} />
+              {component_strings.actions.wheels.checkbox.label}
+            </label>
+
             <div className='wol__preferences wheel-preferences'>
               <div className='wol__wheel-count wheel-count'>
                 <div>{wheelHistory.length}</div>
                 <div>Saved {wheelHistory.length == 1 ? "Wheel" : "Wheels"}</div>
               </div>
 
-              {/* <div
-                className='wol__btn-icon btn-icon'
+              <button
+                type='button'
+                className='wol__btn-instructions'
                 onClick={() => setShowInstructions(true)}
-                aria-label='Instructions'>
+                aria-label={component_strings.actions.instructions.btns.open}>
                 <HelpOutlineOutlinedIcon />
-              </div> */}
+              </button>
             </div>
           </header>
 
@@ -327,16 +338,6 @@ const WheelOfLife = () => {
               history={wheelHistory}
               isCompareMode={isCompareMode}
             />
-          </div>
-          <div className='wol__actions'>
-            <ButtonSimple classes={["wol__btn-instructions"]} handleClick={() => setShowInstructions(true)}>
-              {component_strings.actions.instructions.btns.open}
-            </ButtonSimple>
-
-            <label className='wol__control-label checkbox-label'>
-              <input type='checkbox' checked={rememberWheels} onChange={(e) => setRememberWheels(e.target.checked)} />
-              {component_strings.actions.wheels.checkbox.label}
-            </label>
           </div>
           <footer className='wol__controls wheel-controls'>
             <div className='wol__control-row control-row'>

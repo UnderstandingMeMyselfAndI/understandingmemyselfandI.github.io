@@ -451,6 +451,10 @@ const strings = {
       url: "wheel-of-life",
       anchorID: "",
       content: {
+        intro: {
+          before: "Score the areas of your life on a scale of 0-10 to see your life balance. Click ",
+          after: " to view more instructions.",
+        },
         instructions: {
           title: "How to use the Wheel of Life",
           content: [

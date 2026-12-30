@@ -90,7 +90,7 @@ const Settings = () => {
   }
 
   return (
-    <section id='settings' className={`activity activity-${name} activity--titled bg `}>
+    <section id='settings' className={`activity activity-${name} activity--titled activity--scrolls bg `}>
       {showDeleteIDBDialog && (
         <Modal
           title={strings_component.actions.data.delete.title}

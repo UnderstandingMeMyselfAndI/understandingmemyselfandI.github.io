@@ -24,7 +24,15 @@ body section.activity-privacy-policy {
   width: 100%;
   min-height: 100vh;
 
-  background: var(--surface-primary);
+  background: transparent;
+
+  &::after {
+    content: '';
+    inset: 0;
+    z-index: -1;
+    background: var(--surface-primary);
+  }
+
   color: var(--primary);
   text-shadow: none;
   text-align: left;
