@@ -27,6 +27,14 @@ it('lists the newest date first', async () => {
   expect((await app.wins.listEntries()).map((entry) => entry.date)).toEqual(['2026-03-04', '2026-02-03', '2026-01-02'])
 })
 
+it('keeps the newest settings when several saves overlap', async () => {
+  const { settings } = await openApp()
+  // The first is large, so on its own it would finish last.
+  const saves = ['x'.repeat(200_000), 'b', 'c', 'newest'].map((value) => settings.saveApp({ value }))
+  await Promise.all(saves)
+  expect(await settings.loadApp()).toEqual({ value: 'newest' })
+})
+
 it('deletes only the chosen entry', async () => {
   const app = await openApp()
   const first = await addPersonalData(app)
