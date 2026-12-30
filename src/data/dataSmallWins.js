@@ -80,7 +80,7 @@ export const EXAMPLE_WINS = [
 export const WHY_SMALL_WINS = [
   {
     heading: 'Expert level self-critics',
-    body: "<p>If there were qualifications in self-criticism, many people in addiction would be professors.</p><p>However, accepting praise can be really uncomfortable.</p> <p>The Book of Small Wins shows is a place to show that things are not as bad as they may seem, and that it is possible, and important,  to be proud of doing small things that really are wins.</p>",
+    body: "<p>If there were qualifications in self-criticism, many people in addiction would be professors.</p><p>However, accepting praise can be really uncomfortable.</p> <p>The Book of Small Wins is a place to show that things are not as bad as they may seem, and that it is possible, and important,  to be proud of doing small things, that really are wins.</p>",
   },
   {
     heading: 'Small wins are still wins',
