@@ -81,6 +81,7 @@ for (const theme of ['light', 'dark']) {
       '/tools/h-a-l-t-',
       '/lingo-and-phrases',
       '/share',
+      '/install',
       '/newsletter',
       '/footer',
       '/privacy-policy',
