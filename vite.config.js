@@ -15,7 +15,7 @@ import Sitemap from "vite-plugin-sitemap"
 
 export const ENVIRONMENTS = ["production", "staging", "development"]
 
-const transformJsxInJs = () => ({
+export const transformJsxInJs = () => ({
   name: "transform-jsx-in-js",
   enforce: "pre",
   async transform(code, id) {

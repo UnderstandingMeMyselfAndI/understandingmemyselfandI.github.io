@@ -9,13 +9,16 @@ React 19, Vite 8, Zustand, MUI 9, SCSS, GSAP. JavaScript, not TypeScript.
 - Install: `npm install`
 - Dev server: `npm run dev` (port 5174, also visible on the local network)
 - Build: `npm run build` (writes `dist/`)
-- Test: `npm test` (encryption, passcode and saved entries, a few seconds)
+- Test: `npm test` (encryption, passcode, saved entries and content, a few seconds)
+- Browser tests: `npm run test:browser` (builds the app and uses it at phone and desktop size, a minute or two).
+  Once per computer, first run `npx playwright install chromium`.
 - Lint what you changed: `npx eslint src/path/to/File.jsx`
 
 `npm run lint` already reports hundreds of errors and also reads old copies in `.kilo/worktrees/`.
-Do not fix unrelated ones. The tests are in `src/utils/__tests__/` and cover storage and security only.
+Do not fix unrelated ones. Tests of code and content are in `__tests__/` folders under `src/`.
+Browser tests are in `tests/`; import `test` from `tests/app.js`, which blocks the internet and fails on app errors.
+GitHub runs both on every push (`.github/workflows/test.yml`).
 Never skip or loosen a test to make it pass.
-`playwright.config.ts` is unused: Playwright is not a dependency.
 
 ## Conventions
 
@@ -54,7 +57,9 @@ Never skip or loosen a test to make it pass.
 ## Definition of done
 
 - ESLint reports nothing new in the files you changed, and you say what you could not test.
-- For interface changes, look at the page at phone and desktop width and check the console.
+- For interface changes, look at the page at phone and desktop width, check the console and run
+  `npm run test:browser`. If you change how a screen works on purpose, update its test in the same commit.
+- For content changes, run `npm test`.
 - For storage or security changes, run `npm test`: nothing may fail. A new
   store of personal data must also be filled in `addPersonalData()` and read in `readPersonalData()` in the test helpers.
 - Check biometric unlock by hand on a real device, because the tests cannot.
