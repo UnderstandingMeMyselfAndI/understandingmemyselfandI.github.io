@@ -45,8 +45,8 @@ const DRINK_PRESETS = [
     drinks: [
       { label: 'Single', volume: 25, unit: 'ml', abv: 40 },
       { label: 'Double', volume: 50, unit: 'ml', abv: 40 },
-      { label: 'Bottle', volume: 70, unit: 'cl', abv: 40 },
-      { label: 'Half Bottle', volume: 35, unit: 'cl', abv: 40 },
+      { label: 'Bottle', volume: 700, unit: 'ml', abv: 40 },
+      { label: 'Half Bottle', volume: 350, unit: 'ml', abv: 40 },
     ],
   },
   {
