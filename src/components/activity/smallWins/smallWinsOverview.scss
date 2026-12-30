@@ -38,11 +38,25 @@
 
     &__tabs {
         display: flex;
-        gap: 6px;
+        flex-wrap: wrap; // on the narrowest phones the search moves to its own line
+        gap: 5px;
+        width: 100%;
         margin-bottom: 0.5rem;
 
         >button {
-            width: fit-content;
+            flex: 0 0 auto;
+            justify-content: center;
+            width: auto;
+            min-height: 44px;
+            margin: 0;
+            padding: 0.5rem;
+            border-radius: var(--border-radius-sml);
+            font-size: variables.$default_size;
+            white-space: nowrap;
+
+            @media (width < 380px) {
+                padding-inline: 0.375rem;
+            }
         }
     }
 
@@ -105,7 +119,8 @@
     }
 
     &__search {
-        flex: 2;
+        flex: 1 1 66px;
+        min-width: 66px; // room for the word "Search"
     }
 
     &__search-label {
@@ -122,11 +137,22 @@
         min-width: 0;
         width: 100%;
 
-        padding: 0.5rem 0.75rem;
+        box-sizing: border-box;
+        height: 44px;
+        padding: 0.5rem;
         border: 1px solid transparent;
         border-radius: var(--border-radius-sml);
         font-size: variables.$default_size;
-        background: var(--input);
+        background: var(--input-background);
+
+        @media (width < 380px) {
+            padding-inline: 0.375rem;
+        }
+
+        // The browser's own clear symbol takes up room even when hidden, and there is a Clear button.
+        &::-webkit-search-cancel-button {
+            display: none;
+        }
 
         &:focus-visible {
             outline: 1px solid var(--outline);

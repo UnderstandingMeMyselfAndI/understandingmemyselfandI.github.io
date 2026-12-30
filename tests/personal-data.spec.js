@@ -155,3 +155,38 @@ test('the days counter counts seconds live, on one line that does not move', asy
   expect(label.x + label.width).toBeLessThanOrEqual(360)
   await expect(page.getByRole('timer')).not.toHaveAttribute('aria-live', /polite|assertive/)
 })
+
+for (const width of [320, 360, 390, 1280]) {
+  test(`the controls above the wins fit a screen ${width} wide`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 720 })
+    await openApp(page, '/book-of-small-wins')
+    await recordWin(page, 'Made my bed')
+    const row = page.locator('.small-wins-overview__tabs')
+    const controls = [
+      row.getByRole('tab', { name: 'Wins', exact: true }),
+      row.getByRole('tab', { name: 'Why Small Wins' }),
+      row.getByRole('button', { name: 'Secure' }),
+      row.getByLabel('Search wins'),
+    ]
+    // The longer name it has once a passcode is set.
+    await controls[2].evaluate((button) => (button.querySelector('span').textContent = 'Security'))
+    controls[2] = row.getByRole('button', { name: 'Security' })
+    const boxes = []
+    for (const control of controls) boxes.push(await control.boundingBox())
+    const list = await page.locator('.small-wins-overview__list').boundingBox()
+    for (const box of boxes) {
+      expect(box.height).toBeGreaterThanOrEqual(44)
+      expect(box.x).toBeGreaterThanOrEqual(0)
+      expect(box.x + box.width).toBeLessThanOrEqual(list.x + list.width + 1)
+    }
+    if (width >= 360) expect(new Set(boxes.map((box) => Math.round(box.y))).size).toBe(1)
+    const cut = await controls[3].evaluate((input) => {
+      const probe = Object.assign(document.createElement('span'), { textContent: input.placeholder })
+      probe.style.cssText = `position:absolute;font:${getComputedStyle(input).font}`
+      document.body.append(probe)
+      const { paddingLeft, paddingRight } = getComputedStyle(input)
+      return probe.offsetWidth > input.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight)
+    })
+    expect(cut).toBe(false)
+  })
+}

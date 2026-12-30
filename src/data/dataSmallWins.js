@@ -47,7 +47,7 @@ export const STRINGS = {
   loadError: "Couldn't load your wins.",
   retry: 'Try again',
 
-  searchPlaceholder: 'Search wins…',
+  searchPlaceholder: 'Search',
   searchLabel: 'Search wins',
   tabWins: 'Wins',
   tabWhy: 'Why Small Wins',
