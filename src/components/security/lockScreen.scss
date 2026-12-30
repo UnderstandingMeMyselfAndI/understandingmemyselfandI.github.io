@@ -14,15 +14,16 @@
 }
 
 .lock__body {
-  // Keys are always round: as wide as the screen allows, and small enough for all of them to fit in its height.
-  --gap: 0.75rem;
-  --key: max(44px, min(84px, (100vw - 2rem - 3 * var(--gap)) / 4, (100dvh - 15.5rem) / 4));
+  // As wide as the screen allows, a little less tall than wide, and low enough for every key to fit.
+  --gap: 0.6rem;
+  --key-width: min(96px, (100vw - 2rem - 3 * var(--gap)) / 4);
+  --key: max(44px, min(var(--key-width) * 0.78, (100dvh - 15.5rem) / 4));
 
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   gap: 1rem;
-  width: calc(4 * var(--key) + 3 * var(--gap));
+  width: calc(4 * var(--key-width) + 3 * var(--gap));
   min-height: min-content;
   margin: 0 auto;
 
@@ -98,7 +99,7 @@
 
 .lock__keys {
   display: grid;
-  grid-template-columns: repeat(4, var(--key));
+  grid-template-columns: repeat(4, var(--key-width));
   grid-auto-rows: var(--key);
   gap: var(--gap);
 }
@@ -113,12 +114,12 @@ body #root .lock button.lock__key {
   min-height: 0;
   padding: 0;
   border: 0;
-  border-radius: 999px;
+  border-radius: 14px;
   outline: none;
   box-shadow: none;
   background: #333;
   color: #fff;
-  font: 500 calc(var(--key) * 0.4) / 1 "Plus Jakarta Sans", system-ui, sans-serif;
+  font: 500 calc(var(--key) * 0.45) / 1 "Plus Jakarta Sans", system-ui, sans-serif;
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
@@ -141,8 +142,8 @@ body #root .lock button.lock__key {
     color: #000;
 
     svg {
-      width: calc(var(--key) * 0.38);
-      height: calc(var(--key) * 0.38);
+      width: calc(var(--key) * 0.42);
+      height: calc(var(--key) * 0.42);
       fill: #000;
     }
   }

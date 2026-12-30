@@ -149,15 +149,15 @@ test('the browser is never given a passcode to save or fill in', async ({ page }
 })
 
 for (const [width, height] of [[320, 480], [360, 640], [414, 896], [1280, 800]]) {
-  test(`the keys are round and all on screen at ${width} by ${height}`, async ({ page }) => {
+  test(`the keys are wider than tall and all on screen at ${width} by ${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height })
     await openApp(page, '/more')
     await setPasscode(page)
     await page.reload()
     for (const name of ['7', 'Delete last digit', '3', 'Help']) {
       const key = await page.getByRole('button', { name, exact: true }).boundingBox()
-      expect(key.width).toBeCloseTo(key.height, 0)
-      expect(key.width).toBeGreaterThanOrEqual(44)
+      expect(key.width).toBeGreaterThan(key.height)
+      expect(key.height).toBeGreaterThanOrEqual(44)
       expect(key.x + key.width).toBeLessThanOrEqual(width)
       expect(key.y + key.height).toBeLessThanOrEqual(height)
     }
