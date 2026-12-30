@@ -11,6 +11,7 @@ div.snackbars {
   font-variation-settings: "wght" 600;
 
   div.snackbar-alert {
+    color: var(--text-primary);
     display: flex;
     align-content: center;
     flex-flow: row wrap;
@@ -41,7 +42,7 @@ div.snackbars {
       left: 0;
       z-index: -2;
       opacity: 1;
-      background: var(--blue-dark);
+      background: var(--surface-primary);
       border-radius: var(--border-radius);
     }
 

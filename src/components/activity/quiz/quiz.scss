@@ -60,7 +60,7 @@ body div.main section.activity-quiz {
 
     .quiz-stats {
       padding: var(--gutters);
-      color: white;
+      color: var(--text-strong, white);
       animation: fadeIn 0.3s ease;
 
       .stats-header {
@@ -76,11 +76,11 @@ body div.main section.activity-quiz {
         }
 
         .back-btn {
-          background: var(--accent-alt);
+          background: var(--highlight-alt, var(--accent-alt));
           border: none;
           outline: none;
           box-shadow: none;
-          color: white;
+          color: var(--text-strong, white);
           padding: 0.35rem 0.75rem;
           font-size: 0.8rem;
           border-radius: var(--border-radius);
@@ -88,7 +88,7 @@ body div.main section.activity-quiz {
           transition: all 0.2s;
 
           &:hover {
-            background: var(--accent-alt);
+            background: var(--highlight-alt, var(--accent-alt));
           }
         }
       }
@@ -115,7 +115,7 @@ body div.main section.activity-quiz {
             font-size: 1.5rem;
             font-weight: 800;
             font-variation-settings: 'wght' 800;
-            color: var(--keyline);
+            color: var(--text-secondary);
 
             &:first-child {
               align-items: flex-start;
@@ -184,7 +184,7 @@ body div.main section.activity-quiz {
 
             .avg-label {
               font-size: 0.8rem;
-              opacity: 0.6;
+              opacity: var(--quiet-opacity, 0.6);
               font-weight: 600;
               font-variation-settings: 'wght' 600;
               text-transform: uppercase;
@@ -194,9 +194,9 @@ body div.main section.activity-quiz {
             .avg-switch {
               width: 32px;
               height: 16px;
-              background: rgba(255, 255, 255, 0.1);
+              background: rgb(var(--overlay, 255 255 255) / 0.1);
               border-radius: 8px;
-              border: 1px solid rgba(255, 255, 255, 0.1);
+              border: 1px solid rgb(var(--overlay, 255 255 255) / 0.1);
               position: relative;
               cursor: pointer;
               transition: all 0.3s ease;
@@ -211,7 +211,7 @@ body div.main section.activity-quiz {
                 transform: translateY(-50%);
                 width: 10px;
                 height: 10px;
-                background: white;
+                background: var(--text-strong, white);
                 border-radius: 50%;
                 transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
                 opacity: 0.4;
@@ -229,7 +229,7 @@ body div.main section.activity-quiz {
               }
 
               &:hover {
-                background: rgba(255, 255, 255, 0.15);
+                background: rgb(var(--overlay, 255 255 255) / 0.15);
 
                 &.active {
                   background: var(--blue);
@@ -241,7 +241,7 @@ body div.main section.activity-quiz {
 
           .help-text {
             display: block;
-            opacity: 0.5;
+            opacity: var(--quiet-opacity, 0.5);
             font-size: 0.75rem;
             margin-bottom: 0.75rem;
             padding: 0 1rem;
@@ -258,7 +258,7 @@ body div.main section.activity-quiz {
               justify-content: space-between;
               align-items: center;
               padding: 0.75rem 1rem;
-              background: rgba(255, 255, 255, 0.03);
+              background: rgb(var(--overlay, 255 255 255) / 0.03);
               border-radius: var(--border-radius);
               margin-bottom: 0;
               transition: all 0.2s ease;
@@ -272,15 +272,15 @@ body div.main section.activity-quiz {
                 user-select: none;
 
                 &:hover {
-                  background: rgba(255, 255, 255, 0.08);
+                  background: rgb(var(--overlay, 255 255 255) / 0.08);
                   opacity: 0.9;
                 }
 
                 &.active {
                   opacity: 1;
-                  background: rgba(0, 0, 0, 0.2);
+                  background: var(--chart-surface, rgba(0, 0, 0, 0.2));
                   filter: grayscale(0);
-                  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+                  box-shadow: inset 0 0 0 1px rgb(var(--overlay, 255 255 255) / 0.1);
 
                   .level-name {
                     font-weight: 800;
@@ -298,14 +298,14 @@ body div.main section.activity-quiz {
               }
 
               .level-detail {
-                opacity: 0.8;
+                opacity: var(--quiet-opacity, 0.8);
                 text-align: right;
                 overflow: hidden;
                 text-overflow: ellipsis;
 
                 small {
                   font-size: 0.8em;
-                  opacity: 0.7;
+                  opacity: var(--quiet-opacity, 0.7);
                   margin-left: 0.25rem;
                 }
               }
@@ -359,18 +359,18 @@ body div.main section.activity-quiz {
         overflow-y: hidden;
         padding-bottom: 5px;
         border-radius: var(--border-radius);
-        background: rgba(0, 0, 0, 0.2);
+        background: var(--chart-surface, rgba(0, 0, 0, 0.2));
 
         &::-webkit-scrollbar {
           height: 4px;
         }
 
         &::-webkit-scrollbar-track {
-          background: rgba(255, 255, 255, 0.05);
+          background: rgb(var(--overlay, 255 255 255) / 0.05);
         }
 
         &::-webkit-scrollbar-thumb {
-          background: rgba(255, 255, 255, 0.2);
+          background: rgb(var(--overlay, 255 255 255) / 0.2);
           border-radius: 4px;
         }
       }
@@ -381,7 +381,7 @@ body div.main section.activity-quiz {
 
         text {
           font-size: 10px;
-          fill: rgba(255, 255, 255, 0.5);
+          fill: rgb(var(--overlay, 255 255 255) / var(--quiet-opacity, 0.5));
         }
       }
 
@@ -389,7 +389,7 @@ body div.main section.activity-quiz {
         display: flex;
         align-items: center;
         gap: 0.5rem;
-        background: rgba(255, 255, 255, 0.05);
+        background: rgb(var(--overlay, 255 255 255) / 0.05);
         padding: 0 0.5rem;
         border-radius: 20px;
         height: 28px;
@@ -397,7 +397,7 @@ body div.main section.activity-quiz {
         .zoom-btn {
           background: transparent;
           border: none;
-          color: white;
+          color: var(--text-strong, white);
           font-size: 1.2rem;
           cursor: pointer;
           padding: 0 0.5rem;
@@ -422,7 +422,7 @@ body div.main section.activity-quiz {
 
         .zoom-level {
           font-size: 0.75rem;
-          opacity: 0.5;
+          opacity: var(--quiet-opacity, 0.5);
           min-width: 2.5rem;
           text-align: center;
           font-weight: 600;
@@ -450,7 +450,7 @@ body div.main section.activity-quiz {
       h2 {
         font-size: 2rem;
         color: var(--primary);
-        text-decoration: underline 6px var(--accent);
+        text-decoration: underline 6px var(--highlight, var(--accent));
         text-decoration-thickness: 0.55em; //45%; ems used for iOS devices
         text-underline-offset: -0.355em; // must use em for iOS
         text-decoration-skip-ink: none;
@@ -520,7 +520,7 @@ body div.main section.activity-quiz {
                 font-weight: 800;
                 font-variation-settings: 'wght' 800;
                 font-variation-settings: 'wght' 800;
-                color: var(--keyline);
+                color: var(--text-secondary);
               }
             }
           }

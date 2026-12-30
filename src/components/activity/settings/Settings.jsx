@@ -7,6 +7,7 @@ import parse from 'html-react-parser'
 import DOMPurify from 'dompurify'
 import ActivityHeader from '@ui/activityHeader/ActivityHeader'
 import Modal from '@ui/modal/Modal'
+import ThemePicker from '@ui/themePicker/ThemePicker'
 import settingsData from '@data/dataSettings.js'
 import './settings.scss'
 
@@ -126,6 +127,9 @@ const Settings = () => {
 
       <ActivityHeader id={12} onClose={handleClose} />
       <div className='settings'>
+        <div className='settings__group'>
+          <ThemePicker />
+        </div>
         <div className='settings__head'>
           <div className='settings__section-title'>{parse(strings_component.content.section.title)}</div>
           <div className='settings__section-content'>{parse(strings_component.content.section.content)}</div>

@@ -1,13 +1,18 @@
 import { create } from 'zustand'
+import applyTheme, { THEME_KEY, readTheme } from '@components/theme/applyTheme'
+
+// Kept in localStorage rather than useAppStore, because it is needed before the first paint.
 const useThemeStore = create((set) => ({
-  // bears: 0,
-  theme: '',
-  storageKeyTheme: 'themeOption',
-  setStoreTheme: (theme) => () => {
+  theme: readTheme(),
+  setTheme: (theme) => {
+    applyTheme(theme)
     set({ theme })
-    localStorage.setItem('themeOption', theme)
+    try {
+      localStorage.setItem(THEME_KEY, theme)
+    } catch {
+      /* storage is blocked, so the choice lasts until the app closes */
+    }
   },
-  // increasePopulation: () => set((state) => ({ bears: state.bears + 1 })),
-  // removeAllBears: () => set({ bears: 0 }),
 }))
+
 export { useThemeStore }

@@ -18,7 +18,13 @@
     <meta
       name="description"
       content="Ummi - your Addiction Recovery Companion. A customisable app with recovery tools, days counters, recovery timeline, distraction games, and information to help on your addiction recovery journey." />
+    <meta name="theme-color" content="#151515" />
     <title>Ummi - Addiction Recovery Companion App</title>
+    <style>
+      html { background: #151515; }
+      html[data-theme="dark"] { background: #121316; }
+      html[data-theme="light"] { background: #f5f4f9; }
+    </style>
     <script>
       // With a passcode set, the tab must not say what this is, even before the app has loaded.
       // LockScreen does the rest. These are the keys that keystore-kit checks in isSetUp().
@@ -31,6 +37,19 @@
     </script>
   </head>
   <body class="dark" style="background: #151515">
+    <script>
+      // Sets the saved theme before anything is drawn. applyTheme.js does the same once the app runs.
+      ;(function () {
+        var theme = null
+        try {
+          theme = localStorage.getItem("ummi-theme")
+        } catch (e) {}
+        if (theme !== "light" && theme !== "dark") theme = "full-colour"
+        document.documentElement.dataset.theme = theme
+        document.body.style.background = ""
+        if (theme === "light") document.body.className = "light"
+      })()
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

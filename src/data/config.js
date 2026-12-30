@@ -916,6 +916,10 @@ const strings = {
       },
     },
   ],
+  themes: {
+    title: "Theme",
+    names: { light: "Light", dark: "Dark", "full-colour": "Full colour" },
+  },
   home: {
     seeTools: "See the tools",
     passcode: "Passcode",

@@ -62,8 +62,8 @@
         font-variation-settings: "wght" 600;
 
         &.is-active {
-            color: var(--secondary);
-            border-bottom-color: var(--keyline);
+            color: var(--accent);
+            border-bottom-color: var(--accent);
             transition: border-bottom-color var(--transition), color var(--transition);
         }
 

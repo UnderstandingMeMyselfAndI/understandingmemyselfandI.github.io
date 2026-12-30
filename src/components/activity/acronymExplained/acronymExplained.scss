@@ -137,7 +137,7 @@ body .main section.activity-acronym-explained {
       align-items: center;
       gap: 0.5rem;
       transform: translate(-15%, -50%);
-      color: var(--text-disabled);
+      color: var(--text-secondary);
       font-weight: 600;
       font-size: variables.$sml_size;
       font-variation-settings: "wght" 600;
@@ -146,7 +146,7 @@ body .main section.activity-acronym-explained {
 
       div {
         transition: color var(--transition);
-        color: var(--text-disabled);
+        color: var(--text-secondary);
       }
 
       span {
@@ -159,7 +159,7 @@ body .main section.activity-acronym-explained {
 
         svg {
           transition: fill var(--transition);
-          fill: var(--text-disabled);
+          fill: var(--text-secondary);
         }
       }
 
