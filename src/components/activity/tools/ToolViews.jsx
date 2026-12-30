@@ -1,4 +1,6 @@
 import PropTypes from "prop-types"
+import parse from "html-react-parser"
+import DOMPurify from "dompurify"
 import usePrivateStore from "@store/usePrivateStore"
 import { strings } from "@data/config.js"
 import "./toolViews.scss"
@@ -27,7 +29,7 @@ const ToolViews = ({ showingMine }) => {
       {showingMine && (
         <label className='tools__open-on-mine'>
           <input type='checkbox' checked={myToolsHome} onChange={(e) => setMyToolsHome(e.target.checked)} />
-          {text.openOnMine}
+          <span>{parse(DOMPurify.sanitize(text.openOnMine))}</span>
         </label>
       )}
     </div>

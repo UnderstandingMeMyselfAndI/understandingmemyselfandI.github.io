@@ -32,7 +32,7 @@ test.describe('units calculator', () => {
 })
 
 test('lingo can be searched', async ({ page }) => {
-  await openApp(page, '/more')
+  await openApp(page, '/lingo-and-phrases')
   await page.getByPlaceholder(/Search Lingo/).fill('urge surf')
   await expect(page.locator('#lingo').getByText('Urge Surfing')).toBeVisible()
   await expect(page.locator('#lingo').getByText('Rock Bottom')).toHaveCount(0)

@@ -48,3 +48,14 @@
     }
   }
 }
+
+// One of the tiles opened on its own, above the tab bar.
+body #root .activity.more__section {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: var(--screen-height);
+  overflow: hidden auto;
+  scroll-padding-top: var(--activity-header-height);
+  overscroll-behavior: contain;
+}

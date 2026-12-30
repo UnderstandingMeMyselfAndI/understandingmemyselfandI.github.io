@@ -1,4 +1,3 @@
-import QRCode from '@ui/QRCode/QRCode.jsx'
 import FooterMetadata from '@components/activity/footer/FooterMetadata.jsx'
 import UpdateCTA from '@ui/updateCTA/UpdateCTA'
 import './footer.scss'
@@ -8,21 +7,6 @@ function Footer() {
 
   return (
     <div id='footer' className={`activity activity-${name} show`}>
-      <section className='qr' id='share'>
-        <h3>
-          <u className='yellow-ul'>Spread the love</u>
-        </h3>
-        <p>
-          <b>
-            {' '}
-            <u>Share the app,</u> <br />
-            <u>scan the QR Code</u>
-          </b>
-        </p>
-        <QRCode label='' />
-        <p>app.ummi.now</p>
-      </section>
-
       <section id='gratitude'>
         <h3>
           <u>Gratitude &amp; Inspiration</u>

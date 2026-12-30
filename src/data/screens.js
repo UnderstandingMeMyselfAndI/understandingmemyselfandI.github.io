@@ -8,7 +8,7 @@ export const MORE_ID = 26
 // Home, introduction, tools and header.
 export const HOME_IDS = [-1, 0, TOOLS_ID, 19]
 
-// More, and the sections inside it that have their own address.
+// More, and what opens from it above the tab bar.
 export const MORE_IDS = [MORE_ID, 13, 14, 15, 16, 18, 20]
 
 export const TAB_BAR_IDS = [...HOME_IDS, ...MORE_IDS, DAYS_ID, WINS_ID]

@@ -38,7 +38,7 @@ test('saved tools can be shown alone, and opened first next time', async ({ page
 
   await page.getByRole('button', { name: 'My tools (1)' }).click()
   await expect(items(page)).toHaveCount(1)
-  await andSave(page, () => page.getByRole('checkbox', { name: 'Open Ummi on my tools' }).check())
+  await andSave(page, () => page.getByRole('checkbox', { name: 'Show My Tools when opening Ummi' }).check())
 
   await page.goto('/')
   await expect(items(page)).toHaveCount(1)

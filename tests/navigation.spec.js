@@ -25,6 +25,27 @@ test('the tabs switch screens and mark where you are', async ({ page }) => {
   }
 })
 
+test('More shows only its buttons, and each section opens on its own', async ({ page }) => {
+  await openApp(page, '/more')
+  await expect(page.locator('.more .activity')).toHaveCount(0)
+  for (const [name, path, content] of [
+    ['Lingo & Phrases', '/lingo-and-phrases', page.getByPlaceholder(/Search Lingo/)],
+    ['Share', '/share', page.getByText('scan the QR Code')],
+    ['Newsletter', '/newsletter', page.getByRole('textbox').first()],
+    ['About Ummi', '/footer', page.getByText('Big up yourself,')],
+    ['Privacy Policy', '/privacy-policy', page.getByText('Your data and privacy')],
+  ]) {
+    // Tap the right side: the quick exit button floats over the left column on phones.
+    await moreTile(page, name).click({ position: { x: 100, y: 20 } })
+    await expect(page).toHaveURL(path)
+    await expect(page.getByRole('heading', { name, exact: true })).toBeVisible()
+    await expect(content).toBeVisible()
+    await expect(page.locator('.more__grid')).toHaveCount(0)
+    await closeActivity(page)
+    await expect(page).toHaveURL('/more')
+  }
+})
+
 test('the back button returns to the screen before', async ({ page }) => {
   await openApp(page)
   await tab(page, 'More').click()
@@ -49,7 +70,7 @@ for (const [url, title, name = url] of FEATURES) {
   })
 }
 
-for (const path of ['/', '/more', '/days-counter', '/book-of-small-wins', '/tools/h-a-l-t-', '/settings']) {
+for (const path of ['/', '/more', '/lingo-and-phrases', '/days-counter', '/book-of-small-wins', '/tools/h-a-l-t-', '/settings']) {
   test(`${path} fits the width of the screen`, async ({ page }) => {
     await openApp(page, path)
     await page.waitForLoadState('networkidle')

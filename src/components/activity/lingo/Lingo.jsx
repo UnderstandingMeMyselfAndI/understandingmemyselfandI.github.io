@@ -22,19 +22,13 @@ const Lingo = () => {
   const name = 'search-lingo'
   const id = 13
   const [showDialog, setShowDialog] = useState(false)
-  const [showAll, setShowAll] = useState(false)
   const [content, setContent] = useState([])
   const contentRef = useRef(setContent)
   const showDialogRef = useRef(setShowDialog)
-  const initialHeight = 310
-  const elHeight = initialHeight
-  const [elHeightExpanded, setElExpandedHeight] = useState(initialHeight)
   const setActivity = useAppStore((s) => s.setActivity)
   const setPhrase = useAppStore((state) => state.setPhrase)
   const phrase = useAppStore((state) => state.phrase)
   const setIsModal = useAppStore((state) => state.setIsModal)
-  const listRef = useRef(null)
-
   const activityObj = activitiesById[id]
 
   function getContent(id) {
@@ -44,10 +38,6 @@ const Lingo = () => {
       if (item.id === id) return item.lingoFieldGroup
     })
   }
-  function getElementHeight(node) {
-    return node ? node.getBoundingClientRect().height : 0
-  }
-
   useEffect(() => {
     contentRef.current = setContent
   }, [contentRef, setContent])
@@ -55,20 +45,6 @@ const Lingo = () => {
   useEffect(() => {
     showDialogRef.current = setShowDialog
   }, [showDialogRef, setShowDialog])
-
-  useEffect(() => {
-    if (!showAll && listRef.current) {
-      if (getElementHeight(listRef.current) !== 0) {
-        const interval = setInterval(() => {
-          const height = getElementHeight(listRef.current)
-          if (height !== 0) {
-            clearInterval(interval)
-            setElExpandedHeight(height + 140)
-          }
-        }, 300)
-      }
-    }
-  }, [listRef, showAll, elHeightExpanded, initialHeight])
 
   useLayoutEffect(() => {
     if (isEmpty(phrase)) return
@@ -88,11 +64,6 @@ const Lingo = () => {
     }
   }
 
-  const handleExpandClick = () => {
-    const node = document.getElementById('lingo')
-    node.scrollIntoView({ behavior: 'smooth' })
-    setShowAll((prevState) => !prevState)
-  }
   const handleDialogClick = () => {
     setActivity(id)
     setShowDialog(false)
@@ -112,8 +83,6 @@ const Lingo = () => {
     },
   )
 
-  const listHeight = showAll ? elHeightExpanded : elHeight
-
   return (
     <>
       {showDialog && (
@@ -129,19 +98,9 @@ const Lingo = () => {
       )}
       <section id='lingo' className={`activity activity-${name} show`} ref={inViewRef}>
         <div className='search-lingo-wrap'>
-          <h3>Lingo &amp; Phrases</h3>
-          <div
-            className={
-              'lingo-list-wrapper' +
-              (showAll ? ' expand' : '  collapse') +
-              (showAll ? ' elHeightExpanded' : ' elHeight')
-            }
-            style={{ height: listHeight + 'px' }}>
-            <SearchField handleClick={handleClick} ref={listRef} />
+          <div className='lingo-list-wrapper expand'>
+            <SearchField handleClick={handleClick} />
           </div>
-          <button className={'lingo-list-btn' + (showAll ? ' expand' : ' collapse')} onClick={handleExpandClick}>
-            {showAll ? 'HIDE LINGO' : 'SHOW ALL LINGO'}
-          </button>
         </div>
       </section>
     </>

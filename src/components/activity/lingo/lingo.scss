@@ -2,16 +2,13 @@
 @import '@scss/globals.css';
 
 #lingo {
-  scroll-margin-top: 25vh;
   margin: 0 auto;
-  margin: 3rem auto;
+  padding-block: 1.5rem 3rem;
   position: relative;
 }
 
 
 div.lingo-list-wrapper {
-  transition: height 1.05s var(--transition-ease);
-  overflow: hidden;
   width: 100%;
 
   .search-field {

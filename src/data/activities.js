@@ -175,7 +175,7 @@ const activities = [
     shortcuts: true,
     modal: false,
     classes: "",
-    anchorID: "lingo",
+    anchorID: "",
     conditions: [],
   },
   {
@@ -187,7 +187,7 @@ const activities = [
     shortcuts: false,
     modal: false,
     classes: "",
-    anchorID: "share",
+    anchorID: "",
     conditions: [],
   },
   {
@@ -199,7 +199,7 @@ const activities = [
     shortcuts: false,
     modal: false,
     classes: "",
-    anchorID: "newsletter",
+    anchorID: "",
     conditions: [],
   },
   {
@@ -211,10 +211,9 @@ const activities = [
     shortcuts: false,
     modal: false,
     classes: "",
-    anchorID: "install",
+    anchorID: "",
     conditions: [
       { state: "isInstalled", value: false },
-      { state: "isInstallable", value: true },
     ],
   },
   {
@@ -232,13 +231,13 @@ const activities = [
   {
     id: 18,
     url: "footer",
-    title: "Footer",
+    title: "About Ummi",
     menuPosition: 20,
     menu: false,
     shortcuts: false,
     modal: false,
     classes: "",
-    anchorID: "footer",
+    anchorID: "",
     conditions: [],
   },
   {

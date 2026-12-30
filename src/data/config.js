@@ -931,7 +931,7 @@ const strings = {
       label: "Which tools to show",
       mine: "My tools",
       all: "All tools",
-      openOnMine: "Open Ummi on my tools",
+      openOnMine: "Show <b>My Tools</b> when opening Ummi",
       empty: "Open a tool and tap Add to save it to your own tools.",
     },
     more: { title: "More" },

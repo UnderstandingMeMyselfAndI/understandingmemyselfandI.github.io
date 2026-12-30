@@ -112,7 +112,7 @@ const InstallCTA = () => {
               return <p key={i}>{parse(DOMPurify.sanitize(html))}</p>
             })}
 
-            <InstallPWA handleClick={handleClick} label={content?.cta?.btn?.label.unused} />
+            {deferredPrompt && <InstallPWA handleClick={handleClick} label={content?.cta?.btn?.label.unused} />}
             <div className='title'>Apple users:</div>
             <p>
               <span>{parse(DOMPurify.sanitize(appleUsersContent))}</span>
