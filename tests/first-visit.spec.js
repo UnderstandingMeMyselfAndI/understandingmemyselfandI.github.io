@@ -1,4 +1,4 @@
-import { test, expect, andSave, openApp } from './app.js'
+import { test, expect, andSave, openApp, moreTile } from './app.js'
 
 test('asks for age before showing anything, and remembers the answer', async ({ page }) => {
   await page.goto('/')
@@ -43,13 +43,42 @@ test('loads analytics only after cookies are accepted', async ({ page, external 
 test('the optional tour can be followed to the end', async ({ page }) => {
   await openApp(page)
   await page.getByRole('button', { name: 'Take a quick tour' }).click()
-  for (const title of ['The tools', 'Your own tools', 'Getting around']) {
-    await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible()
+  const tour = page.getByRole('dialog')
+  const titles = [
+    'The tools', 'Why the odd names?', 'Your own tools', 'Book of Small Wins', 'SOS', 'Days Counter', 'More',
+    'Recovery Timeline', 'Wheel of Life', 'Units Calculator', 'Lingo & Phrases', 'Take your mind off it',
+    'Passcode', 'Quick exit',
+  ]
+  for (const title of titles) {
+    await expect(tour.getByRole('heading', { name: title, exact: true })).toBeVisible()
+    // The card must not cover what it is talking about, except the list of tools, which fills the screen.
+    if (!['The tools', 'Why the odd names?'].includes(title)) {
+      await expect(async () => {
+        const card = await page.locator('.tour__card').boundingBox()
+        const lit = await page.locator('.tour__spotlight').boundingBox()
+        expect(lit.height).toBeGreaterThan(20)
+        expect(card.y >= lit.y + lit.height || card.y + card.height <= lit.y || card.x >= lit.x + lit.width).toBe(true)
+      }).toPass()
+    }
     await page.getByRole('button', { name: 'Next' }).click()
   }
-  await expect(page.getByRole('heading', { name: 'Quick exit' })).toBeVisible()
+  await expect(tour.getByRole('heading', { name: "That's it" })).toBeVisible()
   await page.getByRole('button', { name: 'Done' }).click()
-  await expect(page.getByRole('heading', { name: 'Quick exit' })).toBeHidden()
+  await expect(tour).toBeHidden()
+  await expect(page).toHaveURL('/tools')
+})
+
+test('the tour leaves out features that are off, and can be skipped at any step', async ({ page }) => {
+  await openApp(page, '/settings')
+  await andSave(page, () => page.locator('#DaysCounter').uncheck())
+  await page.goto('/more')
+  await moreTile(page, 'Take a quick tour').click()
+  await expect(page.getByText('1 / 14')).toBeVisible()
+  for (let i = 0; i < 5; i++) await page.getByRole('button', { name: 'Next' }).click()
+  await expect(page.getByRole('dialog').getByRole('heading', { name: 'More', exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Skip' }).click()
+  await expect(page.getByRole('dialog')).toBeHidden()
+  await expect(page).toHaveURL('/more')
 })
 
 test('scrolling down turns "Understanding" and "Myself", and going back up plays the opening again', async ({ page }) => {
