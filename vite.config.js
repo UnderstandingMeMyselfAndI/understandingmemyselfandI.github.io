@@ -19,7 +19,8 @@ const transformJsxInJs = () => ({
   name: "transform-jsx-in-js",
   enforce: "pre",
   async transform(code, id) {
-    if (!id.match(/.*\.js$/)) {
+    // The dev server adds a query, such as ?t=123, when a file changes.
+    if (!/\.js(\?|$)/.test(id) || id.includes("/node_modules/")) {
       return null
     }
 
@@ -48,6 +49,13 @@ export default defineConfig(() => {
       host: true, // Listen on all addresses, including LAN
       csp: false, // Disable Vite‑generated CSP
       port: 5174,
+    },
+
+    // Only the app itself. Otherwise every .html file, such as the prototypes, is scanned too.
+    optimizeDeps: {
+      entries: ["index.html"],
+      // The dependency scan does not run the plugins below, so it needs its own setting for JSX in .js files.
+      rolldownOptions: { moduleTypes: { ".js": "jsx" } },
     },
 
     build: {
