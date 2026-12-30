@@ -1,4 +1,4 @@
-import { test, expect, openApp, tab } from './app.js'
+import { test, expect, andSave, openApp, tab } from './app.js'
 
 const PASSCODE = '482915'
 const heading = (page) => page.getByRole('heading', { name: 'Enter Passcode' })
@@ -65,7 +65,7 @@ test('a days counter counts the days and the money, and is kept', async ({ page 
     return new Date(date - date.getTimezoneOffset() * 60_000).toISOString().slice(0, 16)
   })
   await page.locator('.days-counter__date-input').fill(start)
-  await page.locator('.days-counter__cost-input').fill('5')
+  await andSave(page, () => page.locator('.days-counter__cost-input').fill('5'))
 
   const check = async () => {
     await expect(page.locator('.days-counter__title-input')).toHaveValue('Alcohol')
@@ -81,7 +81,7 @@ test('deleting my data removes wins and counters', async ({ page }) => {
   await openApp(page, '/book-of-small-wins')
   await recordWin(page, 'Drank some water')
   await tab(page, 'Days').click()
-  await page.getByRole('button', { name: '(0/10)' }).click()
+  await andSave(page, () => page.getByRole('button', { name: '(0/10)' }).click())
   await expect(page.getByRole('button', { name: '(1/10)' })).toBeVisible()
 
   await page.goto('/settings')
@@ -101,7 +101,7 @@ test('deleting my data removes wins and counters', async ({ page }) => {
 
 test('turning a feature off hides it, and it stays off', async ({ page }) => {
   await openApp(page, '/settings')
-  await page.locator('#DaysCounter').uncheck()
+  await andSave(page, () => page.locator('#DaysCounter').uncheck())
   await page.goto('/more')
   await expect(tab(page, 'More')).toBeVisible()
   await expect(tab(page, 'Days')).toHaveCount(0)

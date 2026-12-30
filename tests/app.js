@@ -46,3 +46,47 @@ export const tab = (page, name) =>
 export const moreTile = (page, name) => page.locator('.more__grid').getByRole('button', { name })
 
 export const closeActivity = (page) => page.locator('.activity .close-btn').first().click()
+
+/** What is on disk in the settings store, including encrypted records, as text to compare. */
+const readSettings = (page) =>
+  page.evaluate(
+    () =>
+      new Promise((resolve, reject) => {
+        const open = indexedDB.open('ummi-db')
+        open.onerror = () => reject(open.error)
+        open.onsuccess = () => {
+          const all = open.result.transaction('settings').objectStore('settings').getAll()
+          all.onerror = () => reject(all.error)
+          all.onsuccess = () => {
+            open.result.close()
+            const bytes = (value) => (ArrayBuffer.isView(value) ? [...value] : [...new Uint8Array(value)])
+            resolve(
+              JSON.stringify(all.result, (_key, value) =>
+                value instanceof ArrayBuffer || ArrayBuffer.isView(value) ? bytes(value) : value,
+              ),
+            )
+          }
+        }
+      }),
+  )
+
+async function settledSettings(page) {
+  let last
+  await expect(async () => {
+    const previous = last
+    last = await readSettings(page)
+    expect(last).toBe(previous)
+  }).toPass({ intervals: [250] })
+  return last
+}
+
+/**
+ * Does something that changes a setting or counter, and waits until it is on disk. The app saves in the
+ * background with nothing on screen to say so, and a test can leave the page faster than a person can.
+ */
+export async function andSave(page, action) {
+  const before = await settledSettings(page)
+  await action()
+  await expect.poll(() => readSettings(page)).not.toBe(before)
+  await settledSettings(page)
+}

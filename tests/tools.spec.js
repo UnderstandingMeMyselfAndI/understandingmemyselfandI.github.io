@@ -1,4 +1,4 @@
-import { test, expect, openApp } from './app.js'
+import { test, expect, andSave, openApp } from './app.js'
 import tools from '../src/data/tools.js'
 
 const { nodes } = tools.tools
@@ -38,7 +38,7 @@ test('saved tools can be shown alone, and opened first next time', async ({ page
 
   await page.getByRole('button', { name: 'My tools (1)' }).click()
   await expect(items(page)).toHaveCount(1)
-  await page.getByRole('checkbox', { name: 'Open Ummi on my tools' }).check()
+  await andSave(page, () => page.getByRole('checkbox', { name: 'Open Ummi on my tools' }).check())
 
   await page.goto('/')
   await expect(items(page)).toHaveCount(1)

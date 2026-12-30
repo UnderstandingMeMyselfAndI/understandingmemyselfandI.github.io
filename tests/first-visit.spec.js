@@ -1,11 +1,11 @@
-import { test, expect, openApp } from './app.js'
+import { test, expect, andSave, openApp } from './app.js'
 
 test('asks for age before showing anything, and remembers the answer', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByRole('dialog', { name: 'Age Verification' })).toBeVisible()
   await expect(page.getByRole('navigation', { name: 'Main' })).toHaveCount(0)
 
-  await page.getByRole('button', { name: 'Yes', exact: true }).click()
+  await andSave(page, () => page.getByRole('button', { name: 'Yes', exact: true }).click())
   await expect(page.getByRole('heading', { name: 'Welcome to Ummi' })).toBeVisible()
 
   await page.reload()
