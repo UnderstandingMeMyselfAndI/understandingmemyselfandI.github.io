@@ -28,7 +28,7 @@
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
 
     &--top {
-      top: calc(1rem + env(safe-area-inset-top));
+      top: calc(4.5rem + env(safe-area-inset-top)); // below the quick exit button
       bottom: auto;
     }
 
@@ -46,9 +46,27 @@
     }
   }
 
-  &__count {
-    font-size: 0.8rem;
-    opacity: 0.8;
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    margin-top: -0.5rem;
+    font-size: 0.9rem;
+  }
+
+  &__letters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+
+    strong {
+      font-size: 1.5rem;
+      color: #f5a623;
+    }
   }
 
   &__buttons {
@@ -56,10 +74,15 @@
     justify-content: space-between;
 
     button {
+      margin-left: auto; // Next stays on the right when there is no Back
       padding: 0.75rem 1.5rem;
     }
+  }
 
+  &__top,
+  &__buttons {
     button.tour__quiet {
+      margin: 0;
       padding-inline: 0.5rem;
       background: none;
       outline: none;

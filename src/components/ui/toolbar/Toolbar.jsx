@@ -51,6 +51,7 @@ const Toolbar = () => {
         {TABS.filter(({ id }) => id !== DAYS_ID || daysCounterEnabled).map(({ id, ids, label, Icon, url }) => (
           <ToolbarBtn
             key={id}
+            id={id}
             icon={<Icon />}
             label={label}
             active={ids.includes(activity)}

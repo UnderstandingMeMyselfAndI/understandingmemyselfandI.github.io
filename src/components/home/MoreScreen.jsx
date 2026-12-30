@@ -52,17 +52,18 @@ const MoreScreen = () => {
               type='button'
               className='more__tile'
               key={id}
+              data-activity={id}
               onPointerDown={() => prefetchActivity(url)}
               onClick={() => setActivity(id)}>
               <Icon />
               <span>{title}</span>
             </button>
           ))}
-          <button type='button' className='more__tile' onClick={requestPasscodeDialog}>
+          <button type='button' className='more__tile' data-activity='passcode' onClick={requestPasscodeDialog}>
             <IconLock />
             <span>{strings.home.passcode}</span>
           </button>
-          <button type='button' className='more__tile' onClick={() => setTourOpen(true)}>
+          <button type='button' className='more__tile' data-activity='tour' onClick={() => setTourOpen(true)}>
             <IconView />
             <span>{strings.home.takeTour}</span>
           </button>

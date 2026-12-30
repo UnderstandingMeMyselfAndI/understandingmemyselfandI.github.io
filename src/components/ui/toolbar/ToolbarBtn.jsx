@@ -1,9 +1,10 @@
 import PropTypes from "prop-types"
 import "./toolbarBtn.scss"
 
-const ToolbarBtn = ({ icon, label, active = false, onClick, onPointerDown }) => (
+const ToolbarBtn = ({ id, icon, label, active = false, onClick, onPointerDown }) => (
   <button
     type='button'
+    data-activity={id}
     className={"toolbarBtn" + (active ? " active" : "")}
     aria-current={active ? "page" : undefined}
     onPointerDown={onPointerDown}
@@ -14,6 +15,7 @@ const ToolbarBtn = ({ icon, label, active = false, onClick, onPointerDown }) => 
 )
 
 ToolbarBtn.propTypes = {
+  id: PropTypes.number.isRequired,
   icon: PropTypes.node.isRequired,
   label: PropTypes.string.isRequired,
   active: PropTypes.bool,
