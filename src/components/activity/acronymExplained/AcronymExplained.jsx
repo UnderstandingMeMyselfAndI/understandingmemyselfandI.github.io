@@ -116,6 +116,10 @@ const AcronymExplained = () => {
                   </div>
                 </div>
               ))}
+
+            {acronymData?.toolFieldGroup?.more && (
+              <div className={`${name}__more`}>{parse(DOMPurify.sanitize(acronymData.toolFieldGroup.more))}</div>
+            )}
           </div>
 
           {acronymData?.toolFieldGroup?.scenariosField?.nodes?.length > 0 &&
