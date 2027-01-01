@@ -108,6 +108,24 @@ for (const theme of ['light', 'dark']) {
       await expect(page.locator('.activity').first()).toBeVisible()
       await check(path)
     }
+
+    await page.goto('/units-calculator')
+    for (const name of ['tracker', 'plan']) {
+      await page.locator(`#units-tab-${name}`).click()
+      await check(`Units ${name}`)
+    }
+    await page.getByRole('checkbox').check()
+    await page.getByRole('button', { name: 'Continue' }).click()
+    await page.getByRole('button', { name: 'Make a plan' }).click()
+    await check('A new plan')
+    await page.getByRole('button', { name: 'Cancel' }).click()
+    await page.getByRole('button', { name: 'Fill with test data' }).click()
+    await page.getByRole('button', { name: '30 days' }).click()
+    await check('A plan with every kind of day')
+    await page.getByRole('button', { name: 'Change plan' }).click()
+    await page.getByLabel('Starting on').fill('2099-01-01')
+    await page.getByRole('button', { name: 'See the targets' }).click()
+    await check('Checking a plan')
     expect(Object.fromEntries(Object.entries(faint).filter(([, found]) => found.length))).toEqual({})
   })
 }

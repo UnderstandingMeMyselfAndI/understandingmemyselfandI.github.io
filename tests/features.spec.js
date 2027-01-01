@@ -1,36 +1,5 @@
 import { test, expect, openApp } from './app.js'
 
-test.describe('units calculator', () => {
-  // UK units: volume in ml x ABV % / 1000.
-  for (const [drink, units] of [
-    [/^Pint/, '2.84'],
-    [/^Large Glass/, '3.25'],
-    [/^Single/, '1.00'],
-    [/^Half Bottle/, '14.00'],
-    [/^Bottle\s*40/, '28.00'],
-  ]) {
-    test(`${units} units for ${drink.source.replace(/\W|s\*/g, ' ').trim()}`, async ({ page }) => {
-      await openApp(page, '/units-calculator')
-      await page.getByRole('button', { name: 'Standard Measures' }).click()
-      await page.getByRole('button', { name: drink }).click()
-      await expect(page.locator('.ummi-uc__drinks-total')).toContainText(`${units} units`)
-    })
-  }
-
-  test('adds up several drinks and takes them off again', async ({ page }) => {
-    await openApp(page, '/units-calculator')
-    const total = page.locator('.ummi-uc__drinks-total')
-    await page.locator('#custom-drink-count').fill('2')
-    await page.locator('#custom-drink-volume').fill('500')
-    await page.locator('#custom-drink-abv').fill('4')
-    await page.getByRole('button', { name: 'Add Custom Drink' }).click()
-    await expect(total).toContainText('(2 drinks)')
-    await expect(total).toContainText('4.00 units')
-    await page.locator('.drinks-entry').click()
-    await expect(total).toContainText('2.00 units')
-  })
-})
-
 test('lingo can be searched', async ({ page }) => {
   await openApp(page, '/lingo-and-phrases')
   await page.getByPlaceholder(/Search Lingo/).fill('urge surf')

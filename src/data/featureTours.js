@@ -158,24 +158,24 @@ export const FEATURE_TOURS = {
   ],
   5: [
     {
-      target: ".ummi-uc__button-measures",
-      title: "Pick a drink",
-      text: "Choose from common drinks, such as a pint or a large glass of wine.",
+      target: "#units-add-drink",
+      title: "Add a drink",
+      text: "Choose from common drinks, such as a pint or a large glass of wine, or enter the size and strength from the label.",
     },
     {
-      target: ".ummi-uc__custom-drink-form",
-      title: "Or add your own",
-      text: "Enter how many, the size in ml and the strength in %. You'll find both on the label.",
-    },
-    {
-      target: ".ummi-uc__selected-measures",
-      title: "Your list",
-      text: "Every drink you add shows here with its units. Tap one to take it off.",
-    },
-    {
-      target: ".ummi-uc__drinks-total-wrap",
+      target: ".units__total",
       title: "Your total",
-      text: "This adds up the units in all your drinks.",
+      text: "This adds up the units in your drinks. The calculator saves nothing.",
+    },
+    {
+      target: "#units-tab-tracker",
+      title: "Keep a log, if you want to",
+      text: "The tracker is optional. It keeps what you drink each day on this device, and shows your history.",
+    },
+    {
+      target: "#units-tab-plan",
+      title: "Targets you set yourself",
+      text: "The taper plan is optional too. You enter the amounts and how often to reduce, and it works out your targets and shows them beside what you log. Cutting down fast is extremely dangerous, and Ummi does not give medical advice. Talk to a doctor if you need advice.",
     },
   ],
   13: [
