@@ -17,18 +17,19 @@ const questionShape = PropTypes.shape({
   answers: PropTypes.arrayOf(answerShape).isRequired,
 })
 
-const QuizQuestion = memo(({ data, onNext, currentIndex, totalQuestions, score, totalAnswered }) => {
-  if (!data) return null
+const shuffle = (list) => {
+  const shuffled = [...list]
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
+  }
+  return shuffled
+}
+
+const QuestionForm = ({ data, onNext, currentIndex, totalQuestions, score, totalAnswered }) => {
   const { question, correctMessage, incorrectMessage, answers } = data
 
-  const shuffledAnswers = useMemo(() => {
-    const shuffled = [...answers]
-    for (let i = shuffled.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1))
-      ;[shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
-    }
-    return shuffled
-  }, [answers])
+  const shuffledAnswers = useMemo(() => shuffle(answers), [answers])
 
   // Reset state whenever the question (data) changes
   const [selected, setSelected] = useState(null)
@@ -125,17 +126,24 @@ const QuizQuestion = memo(({ data, onNext, currentIndex, totalQuestions, score, 
       </div>
     </div>
   )
-})
+}
+
+// The check for a missing question is out here so that QuestionForm always runs the same hooks.
+const QuizQuestion = memo((props) => (props.data ? <QuestionForm {...props} /> : null))
 
 QuizQuestion.displayName = "QuizQuestion"
 
-QuizQuestion.propTypes = {
+QuestionForm.propTypes = {
   data: questionShape.isRequired,
   onNext: PropTypes.func.isRequired,
   currentIndex: PropTypes.number.isRequired,
   totalQuestions: PropTypes.number.isRequired,
   score: PropTypes.number.isRequired,
   totalAnswered: PropTypes.number.isRequired,
+}
+
+QuizQuestion.propTypes = {
+  data: questionShape,
 }
 
 export default QuizQuestion

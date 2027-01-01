@@ -30,6 +30,21 @@ test('closing a quiz goes back to its start, and closing that leaves it', async 
   await expect(page).toHaveURL('/')
 })
 
+test('a quiz can be played to the end, and then again', async ({ page }) => {
+  await openApp(page, '/recovery-quiz')
+  for (let game = 0; game < 2; game++) {
+    await page.getByRole('button', { name: 'Start Quiz' }).click()
+    for (let question = 1; question <= 15; question++) {
+      await expect(page.getByText(`${question} of 15`)).toBeVisible()
+      await page.locator('.answers-form .option').first().click()
+      await page.getByRole('button', { name: 'Submit' }).click()
+      await page.getByRole('button', { name: 'Next', exact: true }).click()
+    }
+    await expect(page.getByRole('heading', { name: 'Final Results' })).toBeVisible()
+    await page.getByRole('button', { name: 'Play Again' }).click()
+  }
+})
+
 test('a title on two lines keeps its space above, clear of the content', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 740 })
   await openApp(page, '/days-counter')
