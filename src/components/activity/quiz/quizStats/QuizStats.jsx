@@ -4,18 +4,10 @@ import useQuizStore from '../useQuizStore'
 
 import '../quiz.scss'
 
-const SimpleLineGraph = ({ data, visibleLevels, zoom }) => {
+const LineGraph = ({ data, visibleLevels, zoom }) => {
   const scrollRef = React.useRef(null)
   const [intersectY, setIntersectY] = React.useState(null)
   const [viewportWidth, setViewportWidth] = React.useState(0)
-
-  if (!data || data.length < 2) {
-    return (
-      <div className='empty-graph'>
-        <p>Play more quizzes to see your progress graph!</p>
-      </div>
-    )
-  }
 
   const chartHeight = 160
   const paddingTop = 5
@@ -277,6 +269,18 @@ const SimpleLineGraph = ({ data, visibleLevels, zoom }) => {
       )}
     </div>
   )
+}
+
+// The check for too little data is out here so that LineGraph always runs the same hooks.
+const SimpleLineGraph = (props) => {
+  if (!props.data || props.data.length < 2) {
+    return (
+      <div className='empty-graph'>
+        <p>Play more quizzes to see your progress graph!</p>
+      </div>
+    )
+  }
+  return <LineGraph {...props} />
 }
 
 const QuizStats = ({ onBack }) => {
