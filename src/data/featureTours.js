@@ -1,8 +1,9 @@
 import { DAYS_ID, SOS_ID, TOOLS_ID, WINS_ID } from "./screens"
 
 // The tour behind the tour icon of each feature, by activity id. A feature without one shows no icon.
-// `target` is what a step points at. A step whose target is not on screen, such as the savings before
-// there is a counter, is still shown, in the middle and pointing at nothing. Leave `target` out for the same.
+// `target` is what a step points at. Leave it out to show the step in the middle, pointing at nothing. That
+// also happens when the target is not on screen. `example: true` shows an example for as long as the step is
+// open, for people who have not saved anything there yet. The example is never saved.
 export const FEATURE_TOURS = {
   [TOOLS_ID]: [
     {
@@ -34,21 +35,25 @@ export const FEATURE_TOURS = {
       text: "Write down something that went well. It can be tiny. You can add more detail, the date and who was with you.",
     },
     {
-      target: ".small-wins-overview__list",
+      target: ".small-wins-overview__date-group:first-child .small-win-card:first-child",
+      example: true,
       title: "Look back",
-      text: "Your wins are listed by date. Tap one to read or change it.",
+      text: "Each win you record is listed here by date. Tap one to read or change it.",
     },
     {
       target: ".small-wins-overview__search",
+      example: true,
       title: "Find a win",
-      text: "Once you have a few wins, search for a word to find one again.",
+      text: "Search for a word to find a win again.",
     },
     {
       target: ".small-wins-overview__tab:nth-of-type(2)",
+      example: true,
       title: "Why Small Wins",
       text: "Read why writing down the little things helps.",
     },
     {
+      example: true,
       title: "Only for you",
       text: "Your wins are kept encrypted on this device and never sent to Ummi.",
     },
@@ -83,20 +88,24 @@ export const FEATURE_TOURS = {
     },
     {
       target: "[data-current] .days-counter__card-date",
+      example: true,
       title: "Name it and set the date",
       text: "Say what you're counting and when you started. Tap the date to change it later.",
     },
     {
       target: "[data-current] .days-counter__cost",
+      example: true,
       title: "What it cost you",
       text: "Enter what you used to spend each day and choose your currency.",
     },
     {
       target: "[data-current] .days-counter__savings-rates",
+      example: true,
       title: "What you've saved",
       text: "See your total so far, and how much you save each week, month and year.",
     },
     {
+      example: true,
       title: "Only for you",
       text: "Your counters are kept encrypted on this device and never sent to Ummi.",
     },

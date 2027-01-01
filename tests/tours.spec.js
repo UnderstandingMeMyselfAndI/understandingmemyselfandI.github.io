@@ -14,10 +14,6 @@ const FEATURES = {
   25: '/book-of-small-wins',
   27: '/sos',
 }
-// What a new person has not got yet, so the tour explains it without pointing at anything.
-const NOT_THERE_YET = [
-  'Look back', 'Find a win', 'Name it and set the date', 'What it cost you', "What you've saved",
-]
 
 const openTour = (page) => page.getByRole('button', { name: 'Show me around' }).click()
 
@@ -41,7 +37,7 @@ for (const [id, path] of Object.entries(FEATURES)) {
       await expect(tour.getByRole('heading', { name: title, exact: true })).toBeVisible()
       await expect(tour.locator('.tour__card')).toBeInViewport({ ratio: 1 })
       const pointing = tour.locator('.tour__spotlight:not(.tour__spotlight--none)')
-      await expect(pointing, title).toHaveCount(target && !NOT_THERE_YET.includes(title) ? 1 : 0)
+      await expect(pointing, title).toHaveCount(target ? 1 : 0)
       await tour.getByRole('button', { name: i === steps.length - 1 ? 'Done' : 'Next' }).click()
     }
     await expect(tour).toHaveCount(0)
@@ -60,6 +56,43 @@ test('the days counter tour points at the counter once there is one', async ({ p
     await page.getByRole('button', { name: 'Next', exact: true }).click()
   }
   await expect(lit).toHaveCount(0)
+})
+
+test('the tours show an example to people with nothing saved, and never save it', async ({ page }) => {
+  await openApp(page, '/book-of-small-wins')
+  const next = page.locator('.tour').getByRole('button', { name: 'Next' })
+  const example = page.getByText('Example: got out for a walk')
+  await expect(page.getByRole('searchbox')).toBeVisible()
+  await openTour(page)
+  await expect(page.getByRole('heading', { name: 'Record a win' })).toBeVisible()
+  await expect(example).toHaveCount(0)
+  await next.click()
+  await expect(example).toBeVisible()
+  await expect(page.getByRole('searchbox')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(page.getByText('No wins recorded yet')).toBeVisible()
+  await page.reload()
+  await expect(page.getByText('No wins recorded yet')).toBeVisible()
+
+  await page.goto('/days-counter')
+  await openTour(page)
+  await next.click()
+  await expect(page.locator('.days-counter__title-input')).toHaveValue('Example')
+  await page.reload()
+  await expect(page.getByRole('button', { name: '(0/10)' })).toBeVisible()
+})
+
+test('the tour of Small Wins uses your own wins, and keeps the one you were writing', async ({ page }) => {
+  await openApp(page, '/book-of-small-wins')
+  await page.getByRole('button', { name: 'Record a win' }).click()
+  const title = page.getByLabel('What was the win?')
+  await title.fill('Made my bed')
+  await openTour(page)
+  await page.locator('.tour').getByRole('button', { name: 'Next' }).click()
+  await expect(page.locator('.small-win-card')).toHaveCount(1)
+  await expect(page.locator('.small-win-card')).toContainText('Made my bed')
+  await page.keyboard.press('Escape')
+  await expect(title).toHaveValue('Made my bed')
 })
 
 test('going back ends the tour of a feature', async ({ page }) => {

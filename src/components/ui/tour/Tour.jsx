@@ -73,6 +73,7 @@ const Tour = ({ id }) => {
   const isQuick = id === QUICK_TOUR
   const setActivity = useAppStore((s) => s.setActivity)
   const setTour = useAppStore((s) => s.setTour)
+  const setTourExample = useAppStore((s) => s.setTourExample)
   const activity = useAppStore((s) => s.activity)
   const [startedOn] = useState(activity)
   const [available] = useState(() => stepsToShow(id))
@@ -89,6 +90,7 @@ const Tour = ({ id }) => {
 
   useLayoutEffect(() => {
     if (isQuick) setActivity(screen)
+    setTourExample(Boolean(step.example))
     const measure = () => setBox(findBox(step.target))
     const show = () => {
       // In a feature, move as little as possible, so people keep their place.
@@ -105,7 +107,7 @@ const Tour = ({ id }) => {
       clearTimeout(timer)
       window.removeEventListener("resize", measure)
     }
-  }, [step, screen, isQuick, setActivity])
+  }, [step, screen, isQuick, setActivity, setTourExample])
 
   // The button is only there once the first step has been measured.
   const isMeasured = box !== undefined

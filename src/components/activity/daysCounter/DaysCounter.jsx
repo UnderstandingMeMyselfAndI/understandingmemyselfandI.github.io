@@ -39,6 +39,12 @@ const COMMON_CURRENCIES = [
 
 onBeforeLock(flushCounters)
 
+const makeExample = () => {
+  const start = new Date()
+  start.setDate(start.getDate() - 30)
+  return [{ id: 'tour-example', selectedDate: start.toISOString().slice(0, 16), label: 'Example', dailyCost: 10 }]
+}
+
 const DaysCounter = () => {
   const name = 'days-counter'
   const url = 'days-counter'
@@ -60,7 +66,12 @@ const DaysCounter = () => {
   const [savingsPeriods, setSavingsPeriods] = useState({week:true,month:true,year:true})
   const [showDates, setShowDates] = useState({date:true,hours:true,mins:true})
   const [status, setStatus] = useState('loading') // 'loading' | 'ready' | 'error'
-  const [dates, setDatesState] = useState([])
+  const [savedDates, setDatesState] = useState([])
+
+  // The tour shows an example to people who have no counter yet. It is never saved.
+  const showsExample = useAppStore((s) => s.tourExample) && savedDates.length === 0
+  const [exampleDates] = useState(makeExample)
+  const dates = showsExample ? exampleDates : savedDates
 
   useEffect(() => {
     let cancelled = false

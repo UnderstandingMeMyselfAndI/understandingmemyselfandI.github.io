@@ -34,6 +34,36 @@ section#book-of-small-wins {
     }
 }
 
+// A slim scroll bar without arrows, in the theme's own colours. The standard properties would turn this
+// styling off in Chrome, Edge and Safari, and can bring the arrows back, so only Firefox gets those.
+.small-wins * {
+    &::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+
+    &::-webkit-scrollbar-button {
+        display: none;
+    }
+
+    &::-webkit-scrollbar-track {
+        border-radius: 3px;
+        background: color-mix(in srgb, var(--text-primary) 14%, transparent);
+    }
+
+    &::-webkit-scrollbar-thumb {
+        border-radius: 3px;
+        background: var(--accent);
+    }
+}
+
+@supports not selector(::-webkit-scrollbar) {
+    .small-wins * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--accent) color-mix(in srgb, var(--text-primary) 14%, transparent);
+    }
+}
+
 .small-wins {
     display: block;
     min-height: 100%;
