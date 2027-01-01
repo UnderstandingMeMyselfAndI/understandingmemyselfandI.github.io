@@ -360,19 +360,6 @@ body div.main section.activity-quiz {
         padding-bottom: 5px;
         border-radius: var(--border-radius);
         background: var(--chart-surface, rgba(0, 0, 0, 0.2));
-
-        &::-webkit-scrollbar {
-          height: 4px;
-        }
-
-        &::-webkit-scrollbar-track {
-          background: rgb(var(--overlay, 255 255 255) / 0.05);
-        }
-
-        &::-webkit-scrollbar-thumb {
-          background: rgb(var(--overlay, 255 255 255) / 0.2);
-          border-radius: 4px;
-        }
       }
 
       .stats-graph-inner {

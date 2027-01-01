@@ -38,6 +38,7 @@ Never skip or loosen a test to make it pass.
   `src/components/activity/activityLoaders.js`. The loader key must equal the activity's `url`.
   Never change existing activity ids, because other code refers to them.
 - `src/data/screens.js` lists which activity ids share the Home and More screens and show the tab bar.
+- All scroll bars share `src/scss/scrollbars.scss`. Never style one anywhere else, except to hide it.
 - Each main feature has its own tour, in `src/data/featureTours.js`, opened from the icon in its title bar.
   When you change a feature's screen or class names, update its tour. `tests/tours.spec.js` checks each step.
 - React Compiler is not switched on in `vite.config.js`, although the README says it is.

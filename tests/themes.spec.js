@@ -154,3 +154,21 @@ test('the light theme uses grey, not blue, for its buttons and blocks', async ({
     expect([green, blue]).toEqual([red, red])
   }
 })
+
+test('scroll bars are slim, without arrows, and in the colours of the theme', async ({ page }) => {
+  const bar = () =>
+    page.locator('.main').evaluate((main) => {
+      const style = (part) => getComputedStyle(main, `::-webkit-scrollbar${part}`)
+      return { width: style('').width, arrows: style('-button').display, thumb: style('-thumb').backgroundColor }
+    })
+  await openApp(page, '/theme')
+  const thumbs = new Set()
+  for (const theme of ['full-colour', 'light', 'dark']) {
+    await page.locator(`input[name=theme][value=${theme}]`).click()
+    await expect(page.locator(`input[name=theme][value=${theme}]`)).toBeChecked()
+    const { width, arrows, thumb } = await bar()
+    expect({ width, arrows }).toEqual({ width: '6px', arrows: 'none' })
+    thumbs.add(thumb)
+  }
+  expect(thumbs.size).toBe(3)
+})
