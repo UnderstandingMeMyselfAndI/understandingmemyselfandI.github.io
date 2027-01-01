@@ -19,6 +19,7 @@ test('every tool opens and shows its content', async ({ page }) => {
       await expect(page.locator('.acronym-explained__word-wrap')).toHaveCount(
         tool.toolFieldGroup.isAcronym ? tool.toolFieldGroup.letters.length : 0,
       )
+      await expect(page.locator('.acronym-explained__more')).toHaveCount(tool.toolFieldGroup.more ? 1 : 0)
       await page.locator('.acronym-explained .close-btn').click()
       await expect(title).toBeHidden()
     })
@@ -28,6 +29,17 @@ test('every tool opens and shows its content', async ({ page }) => {
 test('a link straight to a tool opens it', async ({ page }) => {
   await openApp(page, '/tools/h-a-l-t-')
   await expect(page.locator('.acronym-explained__word').first()).toHaveText('Hungry')
+})
+
+test('a tool has steps to try now under its letters', async ({ page }) => {
+  await openApp(page, '/tools/l-f-t-')
+  const more = page.locator('.acronym-explained__more')
+  for (const heading of ['Try it now', 'When to use it', 'Why it helps', 'Good to know']) {
+    await expect(more.getByText(heading, { exact: true })).toBeVisible()
+  }
+  await expect(more.locator('ol li')).toHaveCount(5)
+  const bottomOfLetters = await page.locator('.acronym-explained__word-wrap').last().evaluate((el) => el.getBoundingClientRect().bottom)
+  expect((await more.boundingBox()).y).toBeGreaterThanOrEqual(bottomOfLetters)
 })
 
 test('saved tools can be shown alone, and opened first next time', async ({ page }) => {

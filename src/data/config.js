@@ -62,7 +62,7 @@ const strings = {
         {
           title: "",
           content: [
-            'If you\'re <strong>looking</strong> for <u class="yellow-ul blue">information</u> about <strong><u class="orange-ul">Alcohol Recovery </u></strong>',
+            'If you\'re <strong>looking</strong> for <u class="yellow-ul blue">information</u> about <strong><u class="orange-ul">Addiction Recovery</u></strong>',
             '<strong class="taify">this app is for <span>you</span</strong>',
             'If you\'re <strong>learning</strong> <strong><u class="orange-ul">recovery tools</u></strong> <br />at groups using <br /><u class="blue-ul"><strong>ACT, CBT, DBT, REBT,</strong> or <strong>SMART</strong> therapies?</u>',
             '<strong class="taify">this app is for <span>you </span></strong>',
