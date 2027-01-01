@@ -250,7 +250,7 @@ const strings = {
       content: [],
       cta: {
         title: "Units Calculator",
-        content: ["Calculate the Alcoholic Units for standard measures and custom drink sizes and ABV."],
+        content: ["Work out the units in your drinks. If you want to, log them each day and keep targets you set yourself."],
         btn: {
           label: {
             unused: "Calculate Units",
@@ -1021,7 +1021,7 @@ const strings = {
           target: '.more [data-activity="5"]',
           feature: 5,
           title: "Units Calculator",
-          text: "Add up how much alcohol is in your drinks.",
+          text: "Add up the units in your drinks. A daily tracker and a taper planner are there if you want them.",
         },
         {
           on: "more",

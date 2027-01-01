@@ -62,7 +62,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
       usePrivateStore.getState().reset()
       const { useSmallWinsStore } = await import("@store/useSmallWinsStore")
       useSmallWinsStore.getState().reset()
-      // Days Counter keeps its data in component state, which the lock screen unmounts.
+      // Days Counter and the Units Tracker keep their data in component state, which the lock screen unmounts.
       // Add more PII stores here as features migrate.
     })
 

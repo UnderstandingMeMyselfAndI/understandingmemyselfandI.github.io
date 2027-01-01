@@ -17,18 +17,26 @@ export const COUNTERS = [
   { id: 1764547200002, selectedDate: null, label: '', dailyCost: 0 },
 ]
 
+export const UNITS = {
+  days: { '2026-11-25': { drinks: [{ id: 'a', label: 'Zoë wine', type: 'custom', volume: 175, abv: 12.5, count: 2 }] } },
+  custom: [{ id: 'b', label: 'Zoë wine', type: 'custom', volume: 175, abv: 12.5 }],
+  targets: [{ id: 'c', from: '2026-11-26', units: 41.5, per: 'week' }],
+  warningAgreedAt: '2026-11-25T10:00:00.000Z',
+}
+
 /** Loads the app's modules fresh, as a page load does. Stored data is kept. */
 export async function openApp() {
   vi.resetModules()
-  const [gate, wins, settings, counters, db, crypto] = await Promise.all([
+  const [gate, wins, settings, counters, units, db, crypto] = await Promise.all([
     import('../securityGate'),
     import('../smallWinsStorage'),
     import('../settingsStorage'),
     import('../daysCounterStorage'),
+    import('../unitsStorage'),
     import('../db'),
     import('../crypto'),
   ])
-  return { gate, wins, settings, counters, db, crypto }
+  return { gate, wins, settings, counters, units, db, crypto }
 }
 
 /** Puts one record in every place that holds personal data. */
@@ -38,6 +46,7 @@ export async function addPersonalData(app, win = WIN) {
   await app.wins.upsertPerson('Zoë')
   await app.settings.saveApp(SETTINGS)
   await app.counters.saveCounters(COUNTERS)
+  await app.units.saveUnits(UNITS)
   return entry
 }
 
@@ -50,6 +59,7 @@ export async function readPersonalData(app) {
     people: people.map((person) => person.name).sort(),
     settings: await app.settings.loadApp(),
     counters: await app.counters.loadCounters(),
+    units: await app.units.loadUnits(),
   }
 }
 

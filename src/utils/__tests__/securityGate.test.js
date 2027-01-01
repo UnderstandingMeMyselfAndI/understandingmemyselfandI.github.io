@@ -126,7 +126,14 @@ it('resetting a forgotten passcode wipes the data and allows a fresh start', asy
   await app.gate.createPasscode(PIN)
   await app.gate.resetPasscode()
   expect(app.gate.hasPasscode()).toBe(false)
-  expect(await readPersonalData(app)).toEqual({ titles: [], descriptions: [], people: [], settings: null, counters: [] })
+  expect(await readPersonalData(app)).toEqual({
+    titles: [],
+    descriptions: [],
+    people: [],
+    settings: null,
+    counters: [],
+    units: app.units.EMPTY_UNITS,
+  })
   await addPersonalData(app)
   expect((await readPersonalData(app)).titles).toEqual([WIN.title])
 })

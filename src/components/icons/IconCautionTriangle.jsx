@@ -1,7 +1,5 @@
-import React from 'react'
-import './IconBox.css'
-import './iconDec.css'
-const IconCautionOctagon = ({ className = '' }) => {
+import './icon.scss'
+const IconCautionTriangle = ({ className = '' }) => {
   return (
     <div className={'icon-sml ' + className}>
       <div>
@@ -12,4 +10,4 @@ const IconCautionOctagon = ({ className = '' }) => {
     </div>
   )
 }
-export default IconCautionOctagon
+export default IconCautionTriangle

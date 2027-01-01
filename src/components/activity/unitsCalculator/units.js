@@ -1,0 +1,104 @@
+// The sums behind the Units Calculator, tracker and taper planner. It only adds up and compares with the person's own targets.
+// It must never work out or suggest a target.
+
+import { fromIsoDate, toIsoDate } from '@utils/formatSmallWinDate'
+
+/** UK units: volume in ml x ABV % / 1000. */
+export const unitsIn = ({ volume, abv, count = 1 }) => (volume * abv * count) / 1000
+
+export const formatUnits = (units) => String(Number(units.toFixed(1)))
+export const inWords = (units) => `${formatUnits(units)} ${formatUnits(units) === '1' ? 'unit' : 'units'}`
+
+export function addDays(iso, days) {
+  const date = fromIsoDate(iso)
+  date.setDate(date.getDate() + days)
+  return toIsoDate(date)
+}
+
+// Through UTC, because a day on which the clocks change is not 24 hours.
+const dayNumber = (iso) => Date.parse(`${iso}T00:00:00Z`) / 86_400_000
+export const daysBetween = (from, to) => dayNumber(to) - dayNumber(from)
+
+/** A date that cannot be mistaken, without "Today" or "Mon". */
+export const plainDate = (iso) =>
+  fromIsoDate(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })
+
+/** Reads what someone typed, also with a decimal comma. Returns null if it is not a number. */
+export function readNumber(text) {
+  const clean = String(text).trim().replace(',', '.')
+  return /^(\d+\.?\d*|\.\d+)$/.test(clean) ? Number(clean) : null
+}
+
+export const isLogged = (day) => Boolean(day && (day.none || day.drinks.length > 0))
+
+export const dayUnits = (day) => (day?.drinks ?? []).reduce((sum, drink) => sum + unitsIn(drink), 0)
+
+const sameDrink = (a, b) => a.label === b.label && a.volume === b.volume && a.abv === b.abv
+
+export function withDrink(day, drink, count, id = crypto.randomUUID()) {
+  const drinks = day?.drinks ?? []
+  const existing = drinks.find((other) => sameDrink(other, drink))
+  if (existing) return withCount(day, existing.id, existing.count + count)
+  return { drinks: [...drinks, { ...drink, id, count }] }
+}
+
+/** A count of 0 takes the drink off. */
+export function withCount(day, id, count) {
+  const drinks = day.drinks.map((drink) => (drink.id === id ? { ...drink, count } : drink))
+  return { drinks: drinks.filter((drink) => drink.count > 0) }
+}
+
+/** Adds several drinks at once, such as everything in the calculator. */
+export const withDrinks = (day, drinks) =>
+  drinks.reduce((current, { label, type, volume, abv, count }) => withDrink(current, { label, type, volume, abv }, count), day)
+
+/** The day in the log, or no entry at all when nothing is logged any more. */
+export function withDay(days, iso, day) {
+  const next = { ...days }
+  if (isLogged(day)) next[iso] = day
+  else delete next[iso]
+  return next
+}
+
+export const sortTargets = (targets) => [...targets].sort((a, b) => a.from.localeCompare(b.from))
+
+/** The latest target that has started by this day. */
+export const targetOn = (targets, iso) =>
+  sortTargets(targets)
+    .filter((target) => target.from <= iso)
+    .at(-1) ?? null
+
+/** What to compare this day with: the day itself, or the seven days that count from the target's start. */
+export function progressOn({ days, targets }, iso) {
+  const target = targetOn(targets, iso)
+  if (!target) return null
+  const isWeek = target.per === 'week'
+  const from = isWeek ? addDays(iso, -(daysBetween(target.from, iso) % 7)) : iso
+  const to = isWeek ? addDays(from, 6) : iso
+  let units = 0
+  for (let day = from; day <= to; day = addDays(day, 1)) units += dayUnits(days[day])
+  return { target, from, to, units, isAbove: units > target.units + 1e-9 }
+}
+
+/** The last `length` days up to `today`, oldest first. */
+export function recentDays({ days, targets }, today, length) {
+  return Array.from({ length }, (_, i) => {
+    const iso = addDays(today, i - length + 1)
+    const target = targetOn(targets, iso)
+    return {
+      iso,
+      logged: isLogged(days[iso]),
+      units: dayUnits(days[iso]),
+      target: target?.per === 'day' ? target.units : null,
+    }
+  })
+}
+
+export function summary(recent) {
+  const logged = recent.filter((day) => day.logged)
+  return {
+    logged: logged.length,
+    alcoholFree: logged.filter((day) => day.units === 0).length,
+    average: logged.length ? logged.reduce((sum, day) => sum + day.units, 0) / logged.length : null,
+  }
+}

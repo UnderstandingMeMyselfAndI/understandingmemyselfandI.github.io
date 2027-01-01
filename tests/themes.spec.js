@@ -96,6 +96,16 @@ for (const theme of ['light', 'dark']) {
       await expect(page.locator('.activity').first()).toBeVisible()
       await check(path)
     }
+
+    await page.goto('/units-calculator')
+    for (const name of ['tracker', 'plan']) {
+      await page.locator(`#units-tab-${name}`).click()
+      await check(`Units ${name}`)
+    }
+    await page.getByRole('checkbox').check()
+    await page.getByRole('button', { name: 'Continue' }).click()
+    await page.getByRole('button', { name: 'Add a target' }).click()
+    await check('A new target')
     expect(Object.fromEntries(Object.entries(faint).filter(([, found]) => found.length))).toEqual({})
   })
 }
