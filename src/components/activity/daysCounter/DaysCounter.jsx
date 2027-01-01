@@ -207,14 +207,7 @@ const DaysCounter = () => {
   }
 
   const deleteDate = (index) => {
-    const dateId = dates[index].id
     setDates(dates.filter((_, i) => i !== index))
-    // clean up visibility state for the deleted date
-    setVisibleSavings((prev) => {
-      const next = { ...prev }
-      delete next[dateId]
-      return next
-    })
     setShowDialog(false)
   }
 
