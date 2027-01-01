@@ -1,0 +1,35 @@
+// The one scroll bar of the whole app: slim, without arrows, in the colours of the chosen theme.
+// Do not style scroll bars anywhere else, except to hide one.
+//
+// The standard properties would turn the ::-webkit styling off in Chrome, Edge and Safari, and can bring
+// the arrows back, so only browsers without it, such as Firefox, get those.
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+  background: transparent;
+}
+
+*::-webkit-scrollbar-button {
+  display: none;
+}
+
+*::-webkit-scrollbar-track {
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--text-primary) 14%, transparent);
+}
+
+*::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: var(--accent);
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent) color-mix(in srgb, var(--text-primary) 14%, transparent);
+  }
+}
