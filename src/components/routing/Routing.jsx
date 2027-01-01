@@ -1,11 +1,10 @@
 import { useEffect, useCallback, useRef } from 'react'
 import useAppStore from '@store/useAppStore'
 import { activities } from '@data/config'
-import { removeGoogleCookies, setUsageAllowed, trackPromo, trackScreen } from '@js/analytics/analytics'
+import { removeGoogleCookies, setUsageAllowed, trackSource, trackScreen } from '@js/analytics/analytics'
 import data from '@data/tools'
 import { getUrlPathSegments, isEmpty, sanitizeStringForUrl, setBrowserHistory } from '@js/utils.js'
 import { strings } from '@data/config'
-import { PROMO_PATHS } from '@data/promoPaths'
 import { TOOLS_ID, TOOL_DETAIL_ID } from '@data/screens'
 
 // --- Performance Optimization & Maintainability ---
@@ -28,6 +27,11 @@ const acronyms = data.tools.nodes.reduce((acc, acronym) => {
 const toolsBySlug = Object.fromEntries(
   data.tools.nodes.map((tool) => [sanitizeStringForUrl(tool.title.toLowerCase()), tool]),
 )
+
+// Links for leaflets, posters and QR codes, such as app.ummi.now/s/clinic. Any source works without a code
+// change: lower-case letters, numbers and hyphens, up to 40.
+const getSource = ([first, source, ...rest]) =>
+  first === 's' && rest.length === 0 && /^[a-z0-9-]{1,40}$/.test(source) ? source : null
 
 // --- Best Practices ---
 // Using window.origin is often cleaner if the port is standard.
@@ -143,14 +147,13 @@ const Routing = () => {
     // console.log('handleUrlChange')
     const segments = getUrlPathSegments()
 
-    // A short link from a leaflet or poster. The address goes back to the plain one.
-    const isPromo = PROMO_PATHS.includes(segments[0])
-    if (isPromo) {
-      trackPromo(segments[0])
+    const source = getSource(segments)
+    if (source) {
+      trackSource(source)
       window.history.replaceState(null, '', '/')
     }
 
-    if (segments.length === 0 || isPromo) {
+    if (segments.length === 0 || source) {
       trackScreen('/')
       useAppStore.getState().goHome()
       return

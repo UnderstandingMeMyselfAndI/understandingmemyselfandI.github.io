@@ -51,16 +51,16 @@ async function openLive(page, baseURL, path) {
 const urls = (sent) => sent.map((payload) => payload.url)
 
 test('counts screens only after agreeing, and stops when it is turned off', async ({ page, baseURL }) => {
-  const sent = await openLive(page, baseURL, '/hello')
+  const sent = await openLive(page, baseURL, '/s/clinic')
   await expect(page.getByRole('dialog', { name: 'Can we count' })).toBeVisible()
   await expect(page).toHaveURL('https://app.ummi.now/')
   expect(sent).toEqual([])
 
   await page.getByRole('button', { name: 'Yes, I agree' }).click()
-  await expect.poll(() => urls(sent)).toEqual(['/hello', '/'])
+  await expect.poll(() => urls(sent)).toEqual(['/s/clinic', '/'])
   await tab(page, 'More').click()
   await moreTile(page, 'Settings').click()
-  await expect.poll(() => urls(sent)).toEqual(['/hello', '/', '/more', '/settings'])
+  await expect.poll(() => urls(sent)).toEqual(['/s/clinic', '/', '/more', '/settings'])
   // Anything new here must also be in the question people are asked, and in the privacy policy.
   expect(Object.keys(sent[0]).sort()).toEqual(['hostname', 'language', 'referrer', 'screen', 'url', 'website'])
 

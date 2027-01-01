@@ -180,9 +180,13 @@ const PrivacyPolicy = () => {
             </li>
 
             <li>
-              <strong>Remote Storage:</strong> Account information, consented analytics data, and encrypted onboarding
+              <strong>Remote Storage:</strong> Account information and encrypted onboarding
               responses are stored on secure cloud servers operated by third-party providers (e.g., Firebase/Google
               Cloud Platform) located in the United States.
+            </li>
+            <li>
+              <strong>Usage Data:</strong> Umami stores usage data in the European Union. Some of its supporting
+              services, such as delivery, security logs and support, may handle data elsewhere.
             </li>
             <li>
               <strong>Encryption:</strong> Onboarding response data is encrypted both in transit (using TLS/SSL) and at
@@ -213,7 +217,7 @@ const PrivacyPolicy = () => {
             </li>
             <li>
               <strong>International Transfers:</strong> Data may be processed outside your residence (e.g. in the USA
-              for all remote storage). We use safeguards like Standard Contractual Clauses or equivalent mechanisms to
+              for account and onboarding data). We use safeguards like Standard Contractual Clauses or equivalent mechanisms to
               protect transfers, particularly for EEA/UK users.
             </li>
           </ul>

@@ -12,7 +12,7 @@ const WEBSITE_ID = import.meta.env.VITE_UMAMI_WEBSITE_ID || '46bf5e02-dae6-4a2c-
 const HOSTNAME = 'app.ummi.now'
 
 let allowed = false
-let promo = null
+let source = null
 let screenPath = null
 let lastSent = null
 let referrer = null
@@ -50,9 +50,9 @@ function send(details) {
 
 function sendScreen() {
   if (!allowed) return
-  if (promo) {
-    send({ url: `/${promo}` })
-    promo = null
+  if (source) {
+    send({ url: `/s/${source}` })
+    source = null
   }
   if (screenPath && screenPath !== lastSent) {
     lastSent = screenPath
@@ -71,8 +71,8 @@ export function trackScreen(path) {
   sendScreen()
 }
 
-export function trackPromo(path) {
-  promo = path
+export function trackSource(value) {
+  source = value
 }
 
 /** Something done on a screen, such as 'quiz_start'. */
