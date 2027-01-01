@@ -43,3 +43,11 @@ export function patternsIn(entries) {
     eased: rated.filter(({ strength, after }) => after < strength).length,
   }
 }
+
+// --- Good things to do -------------------------------------------------------
+
+/** What the person said helped, most often first. */
+export const helpedIn = (items) =>
+  tally(items.filter(({ felt }) => felt === 'better').map(({ text }) => text))
+    .slice(0, 5)
+    .map(({ id }) => id)

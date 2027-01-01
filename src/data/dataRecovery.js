@@ -1,4 +1,4 @@
-// Words for Ride the Wave, the Urge Log, the Slip Plan and Future Me. All of it is written for Ummi: do not
+// Words for the recovery tools in `activity/recovery`. All of it is written for Ummi: do not
 // paste in worksheets or handouts from SMART Recovery, DBT, AA or anyone else, which are copyrighted.
 //
 // Never add a score, a verdict or advice worked out from what someone entered.
@@ -18,6 +18,40 @@ export const TRIGGERS = [
   { id: 'celebrating', label: 'Celebrating' },
   { id: 'nowhere', label: 'Out of nowhere' },
 ]
+
+// Free or nearly free, safe alone, and possible in most places. Never one that leads to drinking, using or betting.
+export const IDEAS = {
+  short: [
+    'Step outside and look at the sky',
+    'Drink a cold glass of water',
+    'Play one song and do nothing else',
+    'Send someone a kind message',
+    'Stretch my arms, neck and back',
+    'Open a window and take ten slow breaths',
+    'Wash my face and brush my teeth',
+    'Clear one small surface',
+  ],
+  medium: [
+    'Go for a walk with no destination',
+    'Have a long shower or a bath',
+    'Cook something simple',
+    'Call someone I like talking to',
+    'Draw, doodle or colour something in',
+    'Read a few pages',
+    'Put music on and tidy one room',
+    'Sit somewhere green',
+  ],
+  long: [
+    'Go to a meeting or group',
+    'Visit a library or a free museum',
+    'Meet a friend for a walk',
+    'Cook for someone',
+    'Fix or mend something',
+    'Go somewhere near me I’ve never been',
+    'Help a neighbour or volunteer',
+    'Start something I used to enjoy',
+  ],
+}
 
 export const RECOVERY_STRINGS = {
   saveError: "That didn't save. Your device may be out of space. Keep this open and try again.",
@@ -161,5 +195,76 @@ export const RECOVERY_STRINGS = {
     reached: 'Reached',
     reachedText: 'You got there. Remember this one.',
     deleteTitle: 'Delete this target?',
+  },
+
+  good: {
+    intro: 'When you stop, there’s time to fill. Plan something good to put in it. Small counts.',
+    add: 'Plan something good',
+    idea: 'Give me ideas',
+    empty: 'Nothing planned yet.',
+    todo: 'To do',
+    done: 'Done',
+    lifts: 'What helped you feel better',
+    ideasTitle: 'How long have you got?',
+    lengths: { short: '5 minutes', medium: '30 minutes', long: 'Longer' },
+    ideasHint: 'Tap one to plan it. You can change the words.',
+    newTitle: 'Plan something good',
+    editTitle: 'Change this plan',
+    text: 'What will you do?',
+    textHint: 'Something you enjoy, used to enjoy or want to try.',
+    on: 'Which day? (optional)',
+    invalid: 'Say what you’ll do.',
+    did: 'I did it',
+    feltTitle: 'How did you feel afterwards?',
+    felt: { better: 'Better', same: 'The same', worse: 'Worse' },
+    feltIs: { better: 'Felt better', same: 'Felt the same', worse: 'Felt worse' },
+    feltNote: 'Not everything will lift you, and doing it still counts.',
+    again: 'Plan it again',
+    deleteTitle: 'Delete this?',
+  },
+
+  three: {
+    intro: 'Name up to three good things from today. Tiny ones count: a hot drink, a dog, a quiet hour.',
+    today: 'Write today’s',
+    changeToday: 'Change today’s',
+    formTitle: (date) => `Good things: ${date}`,
+    thing: (n) => `Good thing ${n}`,
+    why: 'Why did it happen? (optional)',
+    whyHint: 'Your part in it, someone else’s, or luck.',
+    fewer: 'One is enough. If nothing comes to mind, leave it for another day.',
+    invalid: 'Write at least one good thing, or cancel.',
+    past: 'Your good things',
+    empty: 'Nothing written yet. There’s no streak to keep, so write when you want to.',
+    deleteTitle: 'Delete this day?',
+  },
+
+  puzzle: {
+    intro: 'A puzzle gives your mind something else to look at. Fit the shapes into the space. There’s no score and no clock.',
+    before: 'How strong is the urge now? (optional)',
+    level: 'How hard?',
+    levels: { easy: 'Easy', medium: 'Medium', hard: 'Hard' },
+    start: 'Start',
+    how: 'Drag a shape onto the board, or tap it and then tap a space.',
+    howTurn: 'Drag a shape on, or tap it and then tap a space. Tap it again to turn it.',
+    board: 'Board',
+    shapes: 'Shapes to fit',
+    shape: (n, size) => `Shape ${n}, ${size} spaces`,
+    space: (row, place) => `Row ${row}, space ${place}, empty`,
+    lift: (n) => `Take shape ${n} off the board`,
+    noFit: 'That shape doesn’t fit there.',
+    turn: 'Turn',
+    hint: 'Place one',
+    clear: 'Clear',
+    solved: 'It all fits.',
+    another: 'Another one',
+    finish: 'I’m finished',
+    time: 'That’s three minutes. Keep going, or finish and see how you feel.',
+    after: 'How strong is it now?',
+    lower: (before, after) => `It went from ${before} to ${after}.`,
+    same: 'It’s still strong, and that happens. Try another puzzle, move somewhere else or reach someone.',
+    log: 'Add to my urge log',
+    again: 'Play again',
+    support: 'Get support',
+    did: (minutes) => `Did a puzzle for ${minutes} ${minutes === 1 ? 'minute' : 'minutes'}`,
   },
 }

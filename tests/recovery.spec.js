@@ -107,6 +107,102 @@ test('a target is set, worked through and reached', async ({ page }) => {
   await expect(page.getByRole('button', { name: /Swim every week/ })).toContainText('Reached')
 })
 
+test('an idea is planned, done, and remembered as one that helped', async ({ page }) => {
+  await openApp(page, '/good-things-to-do')
+  await press(page, 'Give me ideas')
+  await page.getByRole('radio', { name: '30 minutes' }).check()
+  await press(page, 'Read a few pages')
+  await expect(page.getByLabel('What will you do?')).toHaveValue('Read a few pages')
+  await save(page)
+  await page.reload()
+  await page.getByRole('button', { name: /Read a few pages/ }).click()
+  await andSave(page, () => press(page, 'I did it'))
+  await andSave(page, () => page.getByRole('radio', { name: 'Better' }).check())
+  await page.reload()
+  await expect(page.locator('.recovery__card')).toContainText('Read a few pages')
+  await page.getByRole('button', { name: /Felt better/ }).click()
+  await press(page, 'Plan it again')
+  await save(page)
+  await expect(page.locator('.recovery__item')).toHaveCount(2)
+})
+
+test('one good thing is enough, and today can be changed', async ({ page }) => {
+  await openApp(page, '/three-good-things')
+  await press(page, 'Write today’s')
+  await press(page, 'Save')
+  await expect(page.getByRole('alert')).toContainText('at least one')
+  await page.getByRole('textbox', { name: 'Good thing 2' }).fill('Saw a heron')
+  await save(page)
+  await page.reload()
+  await press(page, 'Change today’s')
+  await expect(page.getByRole('textbox', { name: 'Good thing 1' })).toHaveValue('Saw a heron')
+  await page.getByRole('textbox', { name: 'Good thing 2' }).fill('Soup')
+  await save(page)
+  await expect(page.locator('.recovery__item')).toHaveCount(1)
+  await expect(page.locator('.recovery__item')).toContainText('TodaySaw a heronSoup')
+})
+
+test('a puzzle is played by dragging, tapping and asking for help, then logged', async ({ page }) => {
+  await page.clock.install()
+  await openApp(page, '/puzzle-break')
+  await rate(page, 'How strong is the urge now? (optional)', 7)
+  await press(page, 'Start')
+  const board = page.getByRole('group', { name: 'Board' })
+  const tray = page.getByRole('group', { name: 'Shapes to fit' }).getByRole('button')
+  const placed = board.getByRole('button', { name: /^Take/ })
+  await expect(tray).toHaveCount(5)
+
+  // Dragged on, then off again.
+  const middle = async (locator) => {
+    const { x, y, width, height } = await locator.boundingBox()
+    return [x + width / 2, y + height / 2]
+  }
+  const drag = async (from, to) => {
+    await page.mouse.move(...from)
+    await page.mouse.down()
+    await page.mouse.move(...to, { steps: 5 })
+    await page.mouse.up()
+  }
+  await drag(await middle(tray.first()), await middle(board))
+  await expect(placed).toHaveCount(1)
+  await expect(tray).toHaveCount(4)
+  await drag(await middle(placed), await middle(page.locator('.puzzle__tray')))
+  await expect(placed).toHaveCount(0)
+
+  // Tapped on.
+  await tray.first().click()
+  if ((await page.locator('[aria-pressed=true]').count()) === 0) await tray.first().click()
+  await board.getByRole('button', { name: 'Row 3, space 3, empty' }).click()
+  await expect(placed).toHaveCount(1)
+  await press(page, 'Clear')
+  await expect(placed).toHaveCount(0)
+
+  for (let i = 0; i < 5; i++) await press(page, 'Place one')
+  await expect(page.getByText('It all fits.')).toBeVisible()
+  await press(page, 'Another one')
+  await expect(tray).toHaveCount(5)
+  await page.clock.fastForward(180_000)
+  await expect(page.getByText('That’s three minutes.')).toBeVisible()
+  await press(page, 'I’m finished')
+  await rate(page, 'How strong is it now?', 3)
+  await press(page, 'Add to my urge log')
+  await expect(page.getByLabel('What did you do?')).toHaveValue('Did a puzzle for 3 minutes')
+})
+
+test('a puzzle can be played with a keyboard', async ({ page }) => {
+  await openApp(page, '/puzzle-break')
+  await page.getByRole('radio', { name: 'Medium' }).check()
+  await press(page, 'Start')
+  const shape = page.getByRole('button', { name: /^Shape 1/ })
+  await shape.press('Enter')
+  const before = await shape.innerHTML()
+  await shape.press('Enter')
+  expect(await shape.innerHTML()).not.toBe(before)
+  await page.getByRole('button', { name: 'Row 3, space 3, empty' }).press('Enter')
+  await page.getByRole('button', { name: 'Take shape 1 off the board' }).press('Enter')
+  await expect(shape).toBeVisible()
+})
+
 test('nothing written in these tools is sent to Umami', async ({ page, baseURL }) => {
   const sent = await openLive(page, baseURL, '/urge-log')
   await page.getByRole('button', { name: 'Yes, I agree' }).click()

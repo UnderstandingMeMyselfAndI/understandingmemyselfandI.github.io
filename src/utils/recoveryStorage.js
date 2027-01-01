@@ -1,4 +1,4 @@
-// Encrypted storage for the urge log, slip plan and Future me: one record each in ummi-db/settings.
+// Encrypted storage for the recovery tools: one record each in ummi-db/settings.
 // Never log or send what is in them.
 
 import { loadPrivate, savePrivate } from './settingsStorage'
@@ -29,4 +29,11 @@ export const slipPlan = privateRecord('slipPlan', { people: '', safe: '', firstH
 // targets: { id, title, picture, by: 'YYYY-MM-DD' or '', steps: [{ id, text, done }], obstacle, response, reached }
 export const futureMe = privateRecord('futureMe', { targets: [] })
 
-export const flushRecovery = () => Promise.all([urgeLog, slipPlan, futureMe].map((record) => record.flush()))
+// items: { id, text, on: 'YYYY-MM-DD' or '', done: 'YYYY-MM-DDTHH:mm' or '', felt: 'better' | 'same' | 'worse' | '' }
+export const goodThings = privateRecord('goodThings', { items: [] })
+
+// days: { id, on: 'YYYY-MM-DD', things: [{ what, why }] }, one for each day
+export const threeThings = privateRecord('threeThings', { days: [] })
+
+export const flushRecovery = () =>
+  Promise.all([urgeLog, slipPlan, futureMe, goodThings, threeThings].map((record) => record.flush()))

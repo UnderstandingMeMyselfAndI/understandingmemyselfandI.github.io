@@ -4,7 +4,7 @@ import ActivityHeader from '@ui/activityHeader/ActivityHeader'
 import { RECOVERY_STRINGS } from '@data/dataRecovery'
 import './recovery.scss'
 
-/** The frame that the four recovery tools share. A new `view` starts at the top. */
+/** The frame that the recovery tools share. A new `view` starts at the top. */
 const RecoveryScreen = ({ id, name, view, status = 'ready', saveFailed = false, onClose, children }) => {
   const scroller = useRef(null)
 

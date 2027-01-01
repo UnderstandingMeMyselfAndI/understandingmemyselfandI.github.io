@@ -5,18 +5,20 @@ const SAVED = {
   urgeLog: { entries: [{ id: 'a', at: '2026-11-25T21:30', strength: 8, triggers: ['lonely'], note: 'Rang Zoë' }] },
   slipPlan: { people: 'Zoë', safe: 'Her flat', firstHour: 'Tea', words: 'Start again', slips: [] },
   futureMe: { targets: [{ id: 'b', title: 'Swimming', by: '2027-06-01', steps: [{ id: 'c', text: 'Buy goggles', done: false }] }] },
+  goodThings: { items: [{ id: 'd', text: 'Feed the ducks', on: '', done: '2026-11-26T10:00', felt: 'better' }] },
+  threeThings: { days: [{ id: 'e', on: '2026-11-27', things: [{ what: 'Hot toast', why: 'Zoë' }] }] },
 }
 const names = Object.keys(SAVED)
 const save = (app) => Promise.all(names.map((name) => app.recovery[name].save(SAVED[name])))
 
-it('keeps the urge log, slip plan and Future me encrypted', async () => {
+it('keeps what people write encrypted', async () => {
   const app = await openApp()
   expect(await app.recovery.urgeLog.load()).toEqual({ entries: [] })
   await save(app)
   const reloaded = await openApp()
   for (const name of names) expect(await reloaded.recovery[name].load()).toEqual(SAVED[name])
   const device = JSON.stringify([readLocalStorage(), await rawStores(reloaded)])
-  for (const secret of ['Zoë', '2026-11-25', 'lonely', 'Her flat', 'Swimming', 'Buy goggles']) {
+  for (const secret of ['Zoë', '2026-11-25', 'lonely', 'Her flat', 'Swimming', 'Buy goggles', 'Feed the ducks', 'Hot toast']) {
     expect(device).not.toContain(secret)
   }
 })

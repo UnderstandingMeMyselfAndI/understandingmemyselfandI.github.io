@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react'
 import useAppStore from '@store/useAppStore'
-import useUrgeDraftStore from '@store/useUrgeDraftStore'
 import { RECOVERY_STRINGS } from '@data/dataRecovery'
-import { SOS_ID, URGE_LOG_ID, WAVE_ID } from '@data/screens'
+import { WAVE_ID } from '@data/screens'
 import RecoveryScreen from '../RecoveryScreen'
 import Scale from '../Scale'
-import { localDateTime } from '../recovery'
+import UrgeAfter from '../UrgeAfter'
 import Wave from './Wave'
 import './rideTheWave.scss'
 
@@ -44,9 +43,7 @@ function useAwake(active) {
 /** A timer to sit through an urge with. It keeps nothing unless the person adds the ride to their urge log. */
 const RideTheWave = () => {
   const setActivity = useAppStore((s) => s.setActivity)
-  const setDraft = useUrgeDraftStore((s) => s.setDraft)
   const [before, setBefore] = useState(null)
-  const [after, setAfter] = useState(null)
   const [minutes, setMinutes] = useState(5)
   const [startedAt, setStartedAt] = useState(null)
   const [now, setNow] = useState(0)
@@ -70,18 +67,11 @@ const RideTheWave = () => {
     setStartedAt(time)
     setNow(time)
     setStopped(false)
-    setAfter(null)
   }
 
-  const again = () => {
+  const again = (after) => {
     setBefore(after)
     setStartedAt(null)
-  }
-
-  const log = () => {
-    const rode = Math.max(1, Math.round(Math.min(passed, length) / MINUTE))
-    setDraft({ at: localDateTime(new Date(startedAt)), strength: before, after, did: TEXT.did(rode) })
-    setActivity(URGE_LOG_ID)
   }
 
   const progress = Math.min(passed / length, 1)
@@ -122,23 +112,7 @@ const RideTheWave = () => {
         </div>
       )}
       {step === 'after' && (
-        <>
-          <Scale label={TEXT.after} value={after} onChange={setAfter} />
-          <p className='recovery__intro' aria-live='polite'>
-            {after !== null && before !== null && (after < before ? TEXT.lower(before, after) : TEXT.same)}
-          </p>
-          <button type='button' className='recovery__button recovery__button--main' onClick={log}>
-            {TEXT.log}
-          </button>
-          <div className='recovery__row'>
-            <button type='button' className='recovery__button' onClick={again}>
-              {TEXT.again}
-            </button>
-            <button type='button' className='recovery__button' onClick={() => setActivity(SOS_ID)}>
-              {TEXT.support}
-            </button>
-          </div>
-        </>
+        <UrgeAfter text={TEXT} before={before} startedAt={startedAt} playedFor={Math.min(passed, length)} onAgain={again} />
       )}
     </RecoveryScreen>
   )

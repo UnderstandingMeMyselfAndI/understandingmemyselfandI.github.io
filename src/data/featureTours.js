@@ -1,4 +1,16 @@
-import { DAYS_ID, FUTURE_ME_ID, SLIP_PLAN_ID, SOS_ID, TOOLS_ID, URGE_LOG_ID, WAVE_ID, WINS_ID } from "./screens"
+import {
+  DAYS_ID,
+  FUTURE_ME_ID,
+  GOOD_THINGS_ID,
+  PUZZLE_ID,
+  SLIP_PLAN_ID,
+  SOS_ID,
+  THREE_THINGS_ID,
+  TOOLS_ID,
+  URGE_LOG_ID,
+  WAVE_ID,
+  WINS_ID,
+} from "./screens"
 
 // The tour behind the tour icon of each feature, by activity id. A feature without one shows no icon.
 // `target` is what a step points at. Leave it out to show the step in the middle, pointing at nothing. That
@@ -310,6 +322,61 @@ export const FEATURE_TOURS = {
     {
       title: "Only for you",
       text: "Your targets are kept encrypted on this device and never sent to Ummi.",
+    },
+  ],
+  [GOOD_THINGS_ID]: [
+    {
+      target: "#good-add",
+      title: "Plan something good",
+      text: "Write something you'd like to do, and pick a day if that helps.",
+    },
+    {
+      target: "#good-ideas",
+      title: "Stuck for ideas?",
+      text: "Say how long you've got and choose from a list. Most of them cost nothing.",
+    },
+    {
+      title: "Notice what helps",
+      text: "When you've done it, note how you felt. Ummi lists the ones that helped, so you can do them again.",
+    },
+    {
+      title: "Only for you",
+      text: "Your plans are kept encrypted on this device and never sent to Ummi.",
+    },
+  ],
+  [THREE_THINGS_ID]: [
+    {
+      target: "#three-today",
+      title: "Name up to three",
+      text: "Write down good things from today and, if you like, why they happened. One is enough.",
+    },
+    {
+      title: "No streaks",
+      text: "Write when you want to. Missing a day doesn't matter, and nothing will nag you.",
+    },
+    {
+      title: "Look back on a hard day",
+      text: "Everything you write is listed here, newest first. Tap a day to change it.",
+    },
+    {
+      title: "Only for you",
+      text: "What you write is kept encrypted on this device and never sent to Ummi.",
+    },
+  ],
+  [PUZZLE_ID]: [
+    {
+      target: ".puzzle__levels",
+      title: "Choose how hard",
+      text: "Easy has the shapes turned the right way already. In Medium and Hard you turn them yourself.",
+    },
+    {
+      target: "#puzzle-start",
+      title: "Fit the shapes",
+      text: "Drag a shape onto the board, or tap it and then tap a space. Tap a shape on the board to take it off.",
+    },
+    {
+      title: "No losing",
+      text: "There's no score and no clock. If you're stuck, Ummi can place a shape for you.",
     },
   ],
 }

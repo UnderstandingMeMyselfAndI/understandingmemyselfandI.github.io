@@ -107,6 +107,9 @@ for (const theme of ['light', 'dark']) {
       '/urge-log',
       '/slip-plan',
       '/future-me',
+      '/good-things-to-do',
+      '/three-good-things',
+      '/puzzle-break',
     ]) {
       await page.goto(path)
       await expect(page.locator('.activity').first()).toBeVisible()
@@ -121,7 +124,13 @@ for (const theme of ['light', 'dark']) {
     await page.goto('/slip-plan')
     await page.getByRole('button', { name: /slipped/ }).click()
     await check('After a slip')
-    for (const [path, name] of [['/urge-log', 'Log an urge'], ['/future-me', 'Set a target']]) {
+    for (const [path, name] of [
+      ['/urge-log', 'Log an urge'],
+      ['/future-me', 'Set a target'],
+      ['/good-things-to-do', 'Give me ideas'],
+      ['/three-good-things', 'Write today’s'],
+      ['/puzzle-break', 'Start'],
+    ]) {
       await page.goto(path)
       await page.getByRole('button', { name }).click()
       await check(name)

@@ -12,6 +12,9 @@ export const WAVE_ID = 29
 export const URGE_LOG_ID = 30
 export const SLIP_PLAN_ID = 31
 export const FUTURE_ME_ID = 32
+export const GOOD_THINGS_ID = 33
+export const THREE_THINGS_ID = 34
+export const PUZZLE_ID = 35
 
 // Home, introduction, tools and header.
 export const HOME_IDS = [-1, 0, TOOLS_ID, 19]

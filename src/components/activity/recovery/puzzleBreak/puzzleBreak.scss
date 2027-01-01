@@ -1,0 +1,119 @@
+// Dark enough to show on the light theme, and light enough to show on the dark ones.
+$shapes: #c98a1b, #3f9aa8, #b8588f, #6f9a3e, #7b74d6, #c9603f, #4b86cf, #938372;
+
+.puzzle {
+  display: flex;
+  flex-flow: column nowrap;
+  gap: 1rem;
+  user-select: none;
+  -webkit-user-select: none;
+
+  &__message {
+    min-height: 2.9em;
+  }
+
+  &__board {
+    display: block;
+    width: 100%;
+    max-width: min(420px, 48vh);
+    margin: 0 auto;
+    overflow: visible;
+  }
+
+  &__space {
+    fill: var(--btn-surface);
+    stroke: var(--btn-outline);
+    stroke-width: 0.05;
+    cursor: pointer;
+
+    &[aria-disabled='true'] {
+      cursor: default;
+    }
+  }
+
+  &__shape {
+    stroke-linejoin: round;
+
+    line {
+      stroke-width: 1;
+    }
+
+    polygon {
+      stroke-width: 0.06;
+    }
+  }
+
+  @each $colour in $shapes {
+    &__shape--#{index($shapes, $colour)} {
+      fill: $colour;
+      stroke: $colour;
+    }
+  }
+
+  &__placed,
+  &__tray button.puzzle__piece {
+    touch-action: none;
+    cursor: grab;
+  }
+
+  &__placed--away {
+    opacity: 0.25;
+  }
+
+  &__landing {
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  &__placed,
+  &__space {
+    outline: none;
+
+    &:focus-visible {
+      filter: drop-shadow(0 0 0.15px var(--text-strong, #fff)) drop-shadow(0 0 0.15px var(--text-strong, #fff));
+    }
+  }
+
+  &__space:focus-visible {
+    stroke: var(--text-strong, #fff);
+    stroke-width: 0.15;
+  }
+
+  &__tray {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 84px;
+
+    button.puzzle__piece {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: auto;
+      min-width: 72px;
+      min-height: 72px;
+      padding: 0.375rem;
+      border: 2px solid transparent;
+      border-radius: var(--border-radius);
+      background: none;
+
+      &[aria-pressed='true'] {
+        border-color: var(--accent);
+        background: var(--btn-surface);
+      }
+    }
+  }
+
+  // Drawn from the point where the shape's first hexagon is.
+  &__drag {
+    position: fixed;
+    z-index: 10;
+    width: 1px;
+    height: 1px;
+    overflow: visible;
+    pointer-events: none;
+    filter: drop-shadow(0 4px 8px rgb(0 0 0 / 40%));
+  }
+}

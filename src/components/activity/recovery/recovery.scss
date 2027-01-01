@@ -161,6 +161,10 @@ body section.activity-recovery {
     background: var(--surface-primary);
   }
 
+  fieldset.recovery__card {
+    padding: 1rem;
+  }
+
   &__list {
     display: grid;
     gap: 0.5rem;
@@ -235,8 +239,10 @@ body section.activity-recovery {
     margin-top: 0.5rem;
   }
 
-  .wave__lengths {
+  .wave__lengths,
+  .recovery__thirds {
     display: grid;
+    gap: 0.5rem;
     grid-template-columns: repeat(3, 1fr);
 
     legend {
@@ -250,7 +256,8 @@ body section.activity-recovery {
 
   &__scale,
   .urges__triggers,
-  .wave__lengths {
+  .wave__lengths,
+  .recovery__thirds {
     label {
       position: relative;
       display: flex;

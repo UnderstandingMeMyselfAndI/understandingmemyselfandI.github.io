@@ -55,6 +55,18 @@ const GIVING = {
     await page.getByLabel('What’s your target?').fill('Swim every week')
     await page.getByRole('button', { name: 'Save' }).click()
   },
+  'a plan for something good': async (page) => {
+    await page.goto('/good-things-to-do')
+    await page.getByRole('button', { name: 'Plan something good' }).click()
+    await page.getByLabel('What will you do?').fill('Feed the ducks')
+    await page.getByRole('button', { name: 'Save' }).click()
+  },
+  'a good thing': async (page) => {
+    await page.goto('/three-good-things')
+    await page.getByRole('button', { name: 'Write today’s' }).click()
+    await page.getByRole('textbox', { name: 'Good thing 1' }).fill('Hot toast')
+    await page.getByRole('button', { name: 'Save' }).click()
+  },
 }
 
 /** Plays a whole quiz with "Record my scores" on or off. */
