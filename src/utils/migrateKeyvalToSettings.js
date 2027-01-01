@@ -46,7 +46,6 @@ const PLAINTEXT_KEYS = [
   'textScale',
   'quickExitEnabled',
   'quickExitMessageEnabled',
-  'allowCookies',
   'allowThirdPartyCookies',
   'showQuickExitOnboarding',
   'quickExitURL',
@@ -61,7 +60,6 @@ const PLAINTEXT_KEYS = [
   'lvd',
   'fvd',
   'spv',
-  'gae',
   'currency',
   'ageVerified',
 ]
@@ -79,7 +77,6 @@ const LEGACY_MAP = {
   yt: 'yourToolsEnabled',
   qe: 'quickExitEnabled',
   qem: 'quickExitMessageEnabled',
-  c: 'allowCookies',
   tpc: 'allowThirdPartyCookies',
   sqeo: 'showQuickExitOnboarding',
   qeu: 'quickExitURL',

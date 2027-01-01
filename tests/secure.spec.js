@@ -1,4 +1,4 @@
-import { test, expect, choosePasscode, moreTile, openApp, tab } from './app.js'
+import { test, expect, andSave, choosePasscode, moreTile, openApp, openLive, tab } from './app.js'
 
 const offer = (page) => page.getByText("You've added something personal")
 const options = (page) => page.locator('.pc-dialog__menu').getByRole('button')
@@ -40,7 +40,7 @@ const GIVING = {
 
 /** Plays a whole quiz with "Record my scores" on or off. */
 async function playQuiz(page, { record }) {
-  await page.goto('/recovery-quiz')
+  await page.goto(new URL('/recovery-quiz', page.url()).href) // also when the app is at its real address
   await page.getByLabel('Record my scores').setChecked(record)
   await page.getByRole('button', { name: 'Start Quiz' }).click()
   for (let i = 0; i < 15; i++) {
@@ -68,20 +68,19 @@ for (const [what, give] of Object.entries(GIVING)) {
   })
 }
 
-test('a quiz score that is not recorded brings up no offer, and none is ever sent to analytics', async ({ page }) => {
-  await page.addInitScript(() => {
-    window.sent = []
-    Object.defineProperty(window, 'gtag', { get: () => (...args) => window.sent.push(args), set: () => {} })
-  })
-  await openApp(page, '/recovery-quiz', { offered: false })
+test('a quiz score that is not recorded brings up no offer, and none is ever sent to Umami', async ({ page, baseURL }) => {
+  const sent = await openLive(page, baseURL, '/recovery-quiz')
+  await andSave(page, () => page.getByRole('button', { name: 'Yes, I agree' }).click())
   await playQuiz(page, { record: false })
   await page.waitForTimeout(QUIET_MS)
   await expect(offer(page)).toBeHidden()
 
   await playQuiz(page, { record: true })
-  const completed = () => page.evaluate(() => window.sent.filter(([, name]) => name === 'quiz_complete'))
-  await expect.poll(completed).toHaveLength(1)
-  expect(Object.keys((await completed())[0][2]).sort()).toEqual(['level', 'total_questions'])
+  const completed = () => sent.filter(({ name }) => name === 'quiz_complete')
+  await expect.poll(completed).toHaveLength(2)
+  for (const payload of completed()) {
+    expect(Object.keys(payload).sort()).toEqual(['hostname', 'language', 'name', 'referrer', 'screen', 'url', 'website'])
+  }
 })
 
 test('recorded quiz scores are encrypted, and still there after closing the app', async ({ page }) => {

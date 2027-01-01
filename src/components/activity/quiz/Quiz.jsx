@@ -74,7 +74,7 @@ const Quiz = () => {
     setScore(0)
     setTotalAnswered(0)
 
-    trackEvent("quiz_start", { level, question_count: subset.length }, optIn)
+    trackEvent("quiz_start")
   }
 
   const handleNext = (wasCorrect) => {
@@ -100,7 +100,7 @@ const Quiz = () => {
     // Increment play count (both in store and analytics)
     incrementPlayCount()
 
-    trackEvent("quiz_restart", { level: currentLevel }, optIn)
+    trackEvent("quiz_restart")
 
     // Reset quiz
     resetQuiz()
@@ -121,14 +121,7 @@ const Quiz = () => {
   useEffect(() => {
     if (isComplete && currentLevel) {
       // Scores are personal, so they never go to analytics.
-      trackEvent(
-        "quiz_complete",
-        {
-          level: currentLevel,
-          total_questions: totalQuestions,
-        },
-        optIn,
-      )
+      trackEvent("quiz_complete")
 
       // Save to history/scores if opted in
       if (optIn) {
