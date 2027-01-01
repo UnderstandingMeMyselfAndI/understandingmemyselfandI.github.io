@@ -99,7 +99,8 @@ body section#settings.activity-settings {
 
       &.feature-off {
         border-color: var(--accent);
-        background: color-mix(in srgb, var(--accent) 16%, transparent);
+        background: #333;
+        text-shadow: none;
 
         label,
         .settings__group-info {
@@ -160,7 +161,13 @@ body section#settings.activity-settings {
   }
 }
 
-// Light has a darker orange, which needs white text.
-body.light section#settings .settings__off {
-  color: #fff;
+body.light section#settings.activity-settings .settings {
+  &__group-row.feature-off {
+    background: #e5e5e5;
+  }
+
+  // Light has a darker orange, which needs white text.
+  &__off {
+    color: #fff;
+  }
 }
