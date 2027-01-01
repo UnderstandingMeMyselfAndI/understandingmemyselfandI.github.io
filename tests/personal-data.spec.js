@@ -107,6 +107,8 @@ test('deleting my data removes wins and counters', async ({ page }) => {
   // Deleting everything also forgets the age check.
   await page.goto('/book-of-small-wins')
   await page.getByRole('button', { name: 'Yes', exact: true }).click()
+  // The choice on being counted is deleted too, so it is asked again.
+  await page.getByRole('button', { name: 'No thanks' }).click()
   await expect(page.getByText('No wins recorded yet')).toBeVisible()
   await expect(page.getByText('Drank some water')).toHaveCount(0)
   await tab(page, 'Days').click()

@@ -32,12 +32,12 @@ export const test = base.extend({
 
 export { expect }
 
-/** Opens the app as someone who has confirmed their age and refused cookies. */
+/** Opens the app as someone who has confirmed their age and refused to be counted. */
 export async function openApp(page, path = '/') {
   await page.goto(path)
   await page.getByRole('button', { name: 'Yes', exact: true }).click()
-  await page.getByRole('button', { name: 'Reject All' }).click()
-  await expect(page.getByText('Our Cookies')).toBeHidden()
+  await page.getByRole('button', { name: 'No thanks' }).click()
+  await expect(page.getByRole('dialog', { name: 'Can we count' })).toBeHidden()
 }
 
 export const tab = (page, name) =>

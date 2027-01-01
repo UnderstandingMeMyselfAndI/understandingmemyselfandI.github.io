@@ -265,8 +265,6 @@ describe.each(WAYS)('%s', (_, erase) => {
 describe('every place that writes to localStorage', () => {
   const PERSONAL_WRITERS = ['components/activity/quiz/useQuizStore.js: ummi-quiz']
   const OTHER_WRITERS = [
-    "components/activity/cookieConsent/CookieConsent.jsx: 'cookieConsent'",
-    "components/activity/cookieConsent/CookieConsent.jsx: 'cookieConsentDate'",
     'store/useThemeStore.js: THEME_KEY',
     'store/useGameStore.js: ummi-game-store', // game settings, in idb-keyval
     'utils/securityGate.js: key', // passcode bookkeeping, removed by resetPasscode()

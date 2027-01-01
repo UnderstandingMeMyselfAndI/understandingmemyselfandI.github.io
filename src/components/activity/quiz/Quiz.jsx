@@ -30,7 +30,7 @@ const Quiz = () => {
   const [started, setStarted] = useState(false)
   const [view, setView] = useState("start") // 'start', 'question', 'stats'
   const [currentLevel, setCurrentLevel] = useState(null)
-  const { incrementPlayCount, getPlayCount, saveScore, addToHistory, optIn } = useQuizStore()
+  const { incrementPlayCount, saveScore, addToHistory, optIn } = useQuizStore()
   const [currentIndex, setCurrentIndex] = useState(0)
   const [score, setScore] = useState(0)
   const [totalAnswered, setTotalAnswered] = useState(0)
@@ -72,7 +72,7 @@ const Quiz = () => {
     setScore(0)
     setTotalAnswered(0)
 
-    trackEvent("quiz_start", { level, question_count: subset.length }, optIn)
+    trackEvent("quiz_start")
   }
 
   const handleNext = (wasCorrect) => {
@@ -98,7 +98,7 @@ const Quiz = () => {
     // Increment play count (both in store and analytics)
     incrementPlayCount()
 
-    trackEvent("quiz_restart", { level: currentLevel }, optIn)
+    trackEvent("quiz_restart")
 
     // Reset quiz
     resetQuiz()
@@ -119,17 +119,7 @@ const Quiz = () => {
   useEffect(() => {
     if (isComplete && currentLevel) {
       // Record completion event
-      trackEvent(
-        "quiz_complete",
-        {
-          level: currentLevel,
-          score,
-          total_questions: totalQuestions,
-          accuracy: totalQuestions > 0 ? Math.round((score / totalQuestions) * 100) : 0,
-          play_number: getPlayCount() + 1,
-        },
-        optIn,
-      )
+      trackEvent("quiz_complete")
 
       // Save to history/scores if opted in
       if (optIn) {
@@ -142,7 +132,7 @@ const Quiz = () => {
         })
       }
     }
-  }, [isComplete, addToHistory, currentLevel, getPlayCount, optIn, saveScore, score, totalQuestions])
+  }, [isComplete, addToHistory, currentLevel, optIn, saveScore, score, totalQuestions])
 
   const handleClose = () => {
     resetQuiz()

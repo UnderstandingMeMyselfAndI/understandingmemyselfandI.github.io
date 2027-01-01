@@ -4,6 +4,7 @@ import { ACTIVITY_LOADERS } from '@activity/activityLoaders'
 import { activities, strings } from '@data/config'
 import settings from '@data/dataSettings'
 import lingo from '@data/lingo'
+import { PROMO_PATHS } from '@data/promoPaths'
 import quiz from '@data/quiz'
 import { HOME_IDS, TAB_BAR_IDS } from '@data/screens'
 import toolsData from '@data/tools'
@@ -97,4 +98,8 @@ it('no text uses emojis', () => {
   expect(all.length).toBeGreaterThan(500)
   // Includes symbols drawn as emojis, but not \u00a9, \u00ae, \u2122, digits or plain arrows.
   expect(all.filter((text) => /\p{Emoji_Presentation}|\p{Emoji_Modifier}|\uFE0F|[\u2600-\u27BF]/u.test(text))).toEqual([])
+})
+
+it('short links for leaflets do not hide a screen', () => {
+  expect(PROMO_PATHS.filter((path) => activities.some((activity) => activity.url === path))).toEqual([])
 })

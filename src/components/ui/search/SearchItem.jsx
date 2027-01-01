@@ -8,7 +8,6 @@ const SearchItem = ({ label, id, handleClick }) => {
   const [clicked, setClicked] = useState(false)
 
   const spv = true //useAppStore((state) => state.spv)
-  // const gae = useAppStore((s) => s.gae) // Google analytics enabled
 
   const clickHandler = () => {
     setClicked(true)

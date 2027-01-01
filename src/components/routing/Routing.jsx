@@ -1,14 +1,12 @@
 import { useEffect, useCallback, useRef } from 'react'
 import useAppStore from '@store/useAppStore'
 import { activities } from '@data/config'
-import { trackEvent } from '@js/analytics/analytics'
+import { removeGoogleCookies, setUsageAllowed, trackPromo, trackScreen } from '@js/analytics/analytics'
 import data from '@data/tools'
 import { getUrlPathSegments, isEmpty, sanitizeStringForUrl, setBrowserHistory } from '@js/utils.js'
 import { strings } from '@data/config'
+import { PROMO_PATHS } from '@data/promoPaths'
 import { TOOLS_ID, TOOL_DETAIL_ID } from '@data/screens'
-
-// TODO: #14 Ga event names need to be changed phrase_viewed - > [name of phrase]_viewed
-// TODO: #15 Ga event names need to be changed acronym_viewed - > [name of acronym]_tool_viewed
 
 // --- Performance Optimization & Maintainability ---
 // Create lookup maps for activities to allow for O(1) access time instead of O(n) with .find()
@@ -40,7 +38,7 @@ const Routing = () => {
   const setActivity = useAppStore((s) => s.setActivity)
   const setAcronymID = useAppStore((s) => s.setAcronymID)
   const acronymID = useAppStore((s) => s.acronymID)
-  const gae = useAppStore((s) => s.gae) // Google analytics enabled
+  const usageConsent = useAppStore((s) => s.usageConsent)
   const isFirstPageLoad = useRef(true)
   const activity = useAppStore((s) => s.activity)
   const phrase = useAppStore((s) => s.phrase)
@@ -51,41 +49,6 @@ const Routing = () => {
   //   console.trace('isModal', isModal)
   // }, [isModal])
 
-  // --- Readability & Maintainability ---
-  // Centralized function for logging Google Analytics events.
-  // const logGAEvent = useCallback(
-  //   (name, params = null) => {
-  //     if (!gae) {
-  //       console.log('Google analytics not enabled')
-  //       return
-  //     }
-
-  //     if (typeof window.gtag !== 'function' || isEmpty(name)) {
-  //       console.log(
-  //         '>>>>> invalid typeof window.gtag  ',
-  //         typeof window.gtag,
-  //         ' or empty name ',
-  //         name,
-  //       )
-
-  //       return
-  //     }
-  //     // console.log('logGAEvent setTimeout ', name, params)
-  //     setTimeout(
-  //       () => {
-  //         //console.groupCollapsed('logGAEvent called')
-  //         // console.log('logGAEvent')
-  //         // window.gtag('event', name, params)
-  //          trackEvent(name, {}, gae)
-  //         // console.log('>>>>>>>>>>>>>> log ga event ', name, params)
-
-  //         //console.groupEnd()
-  //       },
-  //       !isFirstPageLoad.current ? 1000 : 0,
-  //     )
-  //   },
-  //   [gae],
-  // )
   const doSetBrowserHistory = (activityObj, title, segments = []) => {
     const urlExtra = segments.length > 0 ? '/' + segments.join('/') : ''
     setBrowserHistory(`${appURL}/${activityObj.url.toLowerCase()}${urlExtra}`, `${strings.app.appName} - ${title}`)
@@ -114,12 +77,9 @@ const Routing = () => {
 
     doSetBrowserHistory(activityObj, `Lingo and Phrases: ${phrase}`, [urlSafePhrase.toLowerCase()])
 
-    // Log the Anayltics event
-    const event_name = sanitizeStringForUrl(phrase.toLowerCase()) + '_phrase_viewed'
-
-    trackEvent(event_name, {}, gae)
+    trackScreen(`/${activityObj.url.toLowerCase()}/${urlSafePhrase}`)
     // console.groupEnd()
-  }, [phrase, gae])
+  }, [phrase])
   //-------------------------------------------------------------
   // Activity view and close
   //-------------------------------------------------------------
@@ -144,18 +104,18 @@ const Routing = () => {
       // console.log('activitiesById', activitiesById)
       doSetBrowserHistory(activityObj, activityObj.title)
 
-      trackEvent(`${activityObj.url}_viewed`, {}, gae)
+      trackScreen(`/${activityObj.url.toLowerCase()}`)
     } else if (activity !== -1 && !isFirstPageLoad.current) {
       // console.log( `activityObj is either missing title: ${activityObj?.title} | or url: ${activityObj?.url} |`)
     }
     if (activity === -1 && !isFirstPageLoad.current) {
       // home view
       setBrowserHistory(`${appURL}/`, `${strings.app.appName} - Home`)
-      trackEvent('Ummi_home_viewed', {}, gae)
+      trackScreen('/')
     }
     // console.groupEnd()
     isFirstPageLoad.current = false
-  }, [activity, gae])
+  }, [activity])
 
   // --- Best Practices: useEffect for Side Effects ---
   // This effect handles setting the URL when a tool/acronym is selected.
@@ -172,28 +132,10 @@ const Routing = () => {
         `${appURL}/${activityObjTools.url.toLowerCase()}/${sanitizeStringForUrl(acronym.title.toLowerCase())}`,
         `${strings.app.appName} Tool - ${acronym.title}`,
       )
-      trackEvent(`${acronym.title}_tool_viewed`, {}, gae)
+      trackScreen(`/${activityObjTools.url.toLowerCase()}/${sanitizeStringForUrl(acronym.title.toLowerCase())}`)
     }
     // console.groupEnd()
-  }, [acronymID, activity, gae])
-
-  const logChildRoute = useCallback(
-    (segments) => {
-      console.groupCollapsed('logChildRoute called')
-      const [mainRoute, childRoute] = segments
-      if (mainRoute === 'lingo-and-phrases' && childRoute) {
-        trackEvent(`${childRoute}_phrase_viewed`, {}, gae)
-        // console.log('logGAEvent ', `${childRoute}_phrase_viewed`)
-      } else if (mainRoute === 'tools' && childRoute) {
-        // Assuming childRoute is the tool title/slug
-
-        trackEvent(`${childRoute}_tool_viewed`, {}, gae)
-        // console.log('logGAEvent ', `${childRoute}_tool_viewed`)
-      }
-      console.groupEnd()
-    },
-    [gae],
-  )
+  }, [acronymID, activity])
 
   // --- Best Practices: useCallback for Memoization ---
   // Memoize handleUrlChange to prevent it from being recreated on every render.
@@ -201,7 +143,15 @@ const Routing = () => {
     // console.log('handleUrlChange')
     const segments = getUrlPathSegments()
 
-    if (segments.length === 0) {
+    // A short link from a leaflet or poster. The address goes back to the plain one.
+    const isPromo = PROMO_PATHS.includes(segments[0])
+    if (isPromo) {
+      trackPromo(segments[0])
+      window.history.replaceState(null, '', '/')
+    }
+
+    if (segments.length === 0 || isPromo) {
+      trackScreen('/')
       useAppStore.getState().goHome()
       return
     }
@@ -218,7 +168,6 @@ const Routing = () => {
     if (tool) {
       setAcronymID(tool.id)
       setActivity(TOOL_DETAIL_ID)
-      logChildRoute(segments)
       return
     }
 
@@ -231,12 +180,12 @@ const Routing = () => {
         el && el.scrollIntoView(true)
       })
     }
-    if (segments.length > 1) {
-      logChildRoute(segments)
-    }
-
     isFirstPageLoad.current = false
-  }, [setActivity, setAcronymID, logChildRoute])
+  }, [setActivity, setAcronymID])
+
+  useEffect(() => setUsageAllowed(usageConsent), [usageConsent])
+
+  useEffect(removeGoogleCookies, [])
 
   // --- Best Practices: Centralized Effect for Event Listeners ---
   // Manages all history/navigation event listeners in one place.

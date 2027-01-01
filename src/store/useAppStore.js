@@ -16,7 +16,8 @@ const DEFAULTS = {
   quickExitMessageEnabled: true,
 
   // Consent / onboarding
-  allowCookies: true,
+  // May we count which screens are opened? null means not asked yet.
+  usageConsent: null,
   allowThirdPartyCookies: true,
   showQuickExitOnboarding: true,
 
@@ -39,7 +40,6 @@ const DEFAULTS = {
 
   // Misc
   spv: false,
-  gae: true,
   currency: "USD",
 
   // Quick exit
@@ -125,7 +125,7 @@ export const useAppStore = create((set, get) => {
     enableQuickExit: (v) => update({ quickExitEnabled: v }),
     enableQuickExitMessage: (v) => update({ quickExitMessageEnabled: v }),
 
-    setAllowCookies: (v) => update({ allowCookies: v }),
+    setUsageConsent: (v) => update({ usageConsent: v }),
     setAllowThirdPartyCookies: (v) => update({ allowThirdPartyCookies: v }),
     setShowQuickExitOnboarding: (v) => update({ showQuickExitOnboarding: v }),
 
@@ -146,7 +146,6 @@ export const useAppStore = create((set, get) => {
     },
 
     setSpv: (v) => update({ spv: v }),
-    setGAE: (v) => update({ gae: v }),
     setCurrency: (v) => update({ currency: v }),
 
     setQuickExitURL: (v) => update({ quickExitURL: v }),
@@ -160,7 +159,6 @@ export const useAppStore = create((set, get) => {
     setQeu: (v) => get().setQuickExitURL(v),
     setQe: (v) => get().enableQuickExit(v),
     setQem: (v) => get().enableQuickExitMessage(v),
-    setC: (v) => get().setAllowCookies(v),
     setTPC: (v) => get().setAllowThirdPartyCookies(v),
     setIns: (v) => get().setIsInstallable(v),
     setIsISN: (v) => get().setIsInstalled(v),

@@ -133,7 +133,7 @@ const CCPAPrivacyPolicy = () => {
         <p>For users in the European Economic Area (EEA) and United Kingdom:</p>
         <ul>
           <li>
-            <strong>Consent:</strong> We rely on your consent for: (a) using Google Analytics cookies; (b) sending push
+            <strong>Consent:</strong> We rely on your consent for: (a) collecting usage data; (b) sending push
             notifications; (c) processing your optional onboarding responses. You can withdraw consent at any time.
           </li>
           <li>
@@ -181,7 +181,7 @@ const CCPAPrivacyPolicy = () => {
         <ul>
           <li>
             <strong>Service Providers:</strong> Trusted third parties who host our App (e.g., Firebase/Google Cloud
-            Platform), provide analytics (Google Analytics, only with consent), and facilitate authentication (Google,
+            Platform), provide analytics (Umami, only with consent), and facilitate authentication (Google,
             Facebook, Twitter via Firebase). These parties are bound by contractual obligations to handle data
             confidentially.
           </li>
