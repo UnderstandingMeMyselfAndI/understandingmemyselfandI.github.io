@@ -105,11 +105,11 @@ const settingsData = [
     groupTitle: 'Privacy and Your Data',
     settings: [
       {
-        name: 'AnalyticsCookies',
-        stateSelector: (state) => state.allowCookies,
-        setStateAction: (state) => state.setAllowCookies,
-        label: 'Allow cookies (non-advertising)',
-        information: 'Accepts the use of analytics cookies to improve your experience.',
+        name: 'UsageConsent',
+        stateSelector: (state) => state.usageConsent === true,
+        setStateAction: (state) => state.setUsageConsent,
+        label: 'Share how you use Ummi',
+        information: 'Counts which screens you open, to help improve Ummi. Never your name, your entries or your dates. Turning this off stops it at once.',
         classnames: [''],
       },
     ],

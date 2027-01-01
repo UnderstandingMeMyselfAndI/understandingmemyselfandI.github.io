@@ -27,5 +27,6 @@ export default defineConfig({
     command: `npm run build && npm run preview -- --host localhost --port ${PORT} --strictPort`,
     url: `http://localhost:${PORT}`,
     timeout: 120_000,
+    env: { VITE_UMAMI_WEBSITE_ID: '00000000-0000-4000-8000-000000000000' }, // never the real one
   },
 })

@@ -1,4 +1,4 @@
-import { test, expect, andSave, openApp, moreTile } from './app.js'
+import { test, expect, andSave, closeActivity, openApp, openLive, moreTile, tab } from './app.js'
 
 test('asks for age before showing anything, and remembers the answer', async ({ page }) => {
   await page.goto('/')
@@ -19,25 +19,42 @@ test('sends someone under 18 away from the app', async ({ page, external }) => {
   await expect.poll(() => external).toContainEqual(expect.stringMatching(/^https:\/\/google\.com/))
 })
 
-test('contacts no outside service before a choice on cookies, or after refusing', async ({ page, external }) => {
+test('contacts no outside service before a choice on being counted, or after refusing', async ({ page, external }) => {
   await page.goto('/')
   await page.getByRole('button', { name: 'Yes', exact: true }).click()
-  await expect(page.getByText('Our Cookies')).toBeVisible()
+  await expect(page.getByRole('dialog', { name: 'Can we count' })).toBeVisible()
   expect(external).toEqual([])
 
-  await page.getByRole('button', { name: 'Reject All' }).click()
+  await page.getByRole('button', { name: 'No thanks' }).click()
   await page.reload()
   await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible()
-  await expect(page.getByText('Our Cookies')).toBeHidden()
+  await expect(page.getByRole('dialog', { name: 'Can we count' })).toBeHidden()
   await page.waitForLoadState('networkidle')
   expect(external).toEqual([])
 })
 
-test('loads analytics only after cookies are accepted', async ({ page, external }) => {
-  await page.goto('/')
-  await page.getByRole('button', { name: 'Yes', exact: true }).click()
-  await page.getByRole('button', { name: 'Accept All' }).click()
-  await expect.poll(() => external).toContainEqual(expect.stringContaining('googletagmanager.com'))
+const urls = (sent) => sent.map((payload) => payload.url)
+
+test('counts screens only after agreeing, and stops when it is turned off', async ({ page, baseURL }) => {
+  const sent = await openLive(page, baseURL, '/s/clinic')
+  await expect(page.getByRole('dialog', { name: 'Can we count' })).toBeVisible()
+  await expect(page).toHaveURL('https://app.ummi.now/')
+  expect(sent).toEqual([])
+
+  await page.getByRole('button', { name: 'Yes, I agree' }).click()
+  await expect.poll(() => urls(sent)).toEqual(['/s/clinic', '/'])
+  await tab(page, 'More').click()
+  await moreTile(page, 'Settings').click()
+  await expect.poll(() => urls(sent)).toEqual(['/s/clinic', '/', '/more', '/settings'])
+  // Anything new here must also be in the question people are asked, and in the privacy policy.
+  expect(Object.keys(sent[0]).sort()).toEqual(['hostname', 'language', 'referrer', 'screen', 'url', 'website'])
+
+  await page.locator('#UsageConsent').uncheck()
+  await closeActivity(page)
+  await expect(page).toHaveURL('https://app.ummi.now/more')
+  await tab(page, 'SOS').click()
+  await expect(page).toHaveURL('https://app.ummi.now/sos')
+  expect(sent).toHaveLength(4)
 })
 
 test('the optional tour can be followed to the end', async ({ page }) => {
