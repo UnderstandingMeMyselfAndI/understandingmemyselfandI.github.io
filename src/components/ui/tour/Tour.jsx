@@ -21,12 +21,42 @@ const stepsToShow = (id) => {
   })
 }
 
+const TITLE_BAR = 72
+
+/** Where the page ends for this element: at the tab bar, unless the element is in it or there is none. */
+const pageBottom = (el) => {
+  const bar = document.querySelector(".toolbar")
+  return bar && !el.closest(".toolbar") ? bar.getBoundingClientRect().top : window.innerHeight
+}
+
+/**
+ * Brings an element into view by moving only what people can scroll themselves. `scrollIntoView` also
+ * moves containers that hide their overflow, which leaves a full-screen feature out of place.
+ */
+const scrollToShow = (el) => {
+  let parent = el
+  do {
+    if (getComputedStyle(parent).position === "fixed") return
+    parent = parent.parentElement
+    if (!parent) return
+  } while (!(/auto|scroll/.test(getComputedStyle(parent).overflowY) && parent.scrollHeight > parent.clientHeight))
+
+  const { top, bottom } = el.getBoundingClientRect()
+  const end = pageBottom(el)
+  if (top >= 0 && bottom <= end) return
+  parent.scrollBy({ top: Math.min(top - TITLE_BAR, bottom - end + 16), behavior: "instant" })
+}
+
 /** The smallest box around everything on screen that the step points at, or null if there is nothing. */
 const findBox = (target) => {
   if (!target) return null
   const rects = [...document.querySelectorAll(target)]
-    .map((el) => el.getBoundingClientRect())
-    .filter((r) => r.width && r.height && r.bottom > 0 && r.top < window.innerHeight)
+    .map((el) => {
+      const { top, left, right, width, bottom } = el.getBoundingClientRect()
+      const end = Math.min(bottom, pageBottom(el))
+      return { top, left, right, width, bottom: end, height: end - top }
+    })
+    .filter((r) => r.width > 0 && r.height > 0 && r.bottom > 0)
   if (!rects.length) return null
   const top = Math.min(...rects.map((r) => r.top))
   const left = Math.min(...rects.map((r) => r.left))
@@ -63,11 +93,11 @@ const Tour = ({ id }) => {
     const show = () => {
       // In a feature, move as little as possible, so people keep their place.
       if (!isQuick) {
-        if (step.target) document.querySelector(step.target)?.scrollIntoView({ behavior: "instant", block: "nearest" })
+        const el = step.target && document.querySelector(step.target)
+        if (el) scrollToShow(el)
       } else if (screen === TOOLS_ID) document.getElementById("the-tools")?.scrollIntoView({ behavior: "instant", block: "start" })
       else document.querySelector(step.target)?.scrollIntoView({ behavior: "instant", block: "center" })
       measure()
-      nextRef.current?.focus({ preventScroll: true })
     }
     const timer = setTimeout(show, 50) // after the other screen has been drawn
     window.addEventListener("resize", measure)
@@ -76,6 +106,12 @@ const Tour = ({ id }) => {
       window.removeEventListener("resize", measure)
     }
   }, [step, screen, isQuick, setActivity])
+
+  // The button is only there once the first step has been measured.
+  const isMeasured = box !== undefined
+  useEffect(() => {
+    if (isMeasured) nextRef.current?.focus({ preventScroll: true })
+  }, [step, isMeasured])
 
   // Leaving the feature, for example with the browser's back button, ends its tour.
   useEffect(() => {
@@ -101,7 +137,7 @@ const Tour = ({ id }) => {
     }
   }
 
-  if (box === undefined) return <div className='tour' />
+  if (!isMeasured) return <div className='tour' />
 
   const position = !box ? " tour__card--middle" : box.top + box.height / 2 > window.innerHeight / 2 ? " tour__card--top" : ""
 

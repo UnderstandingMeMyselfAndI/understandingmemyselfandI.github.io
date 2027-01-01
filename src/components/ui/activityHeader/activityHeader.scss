@@ -90,14 +90,14 @@ body #root .activity .activity-header {
     }
 
     > .activity-header__title {
-      margin-top: 1.25rem;
+      margin-top: calc((4.5rem - 1.05em) / 2); // where the middle of the bar puts a single line
     }
   }
 }
 
 @media (width < 360px) {
   body #root .activity .activity-header--long .activity-header__title {
-    font-size: 1.5rem;
+    font-size: 1.15rem;
   }
 }
 

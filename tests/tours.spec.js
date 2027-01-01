@@ -57,7 +57,7 @@ test('the days counter tour points at the counter once there is one', async ({ p
   const lit = page.locator('.tour__spotlight:not(.tour__spotlight--none)')
   for (let i = 0; i < 4; i++) {
     await expect(lit).toHaveCount(1)
-    await page.getByRole('button', { name: 'Next' }).click()
+    await page.getByRole('button', { name: 'Next', exact: true }).click()
   }
   await expect(lit).toHaveCount(0)
 })
