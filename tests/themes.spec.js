@@ -53,6 +53,18 @@ for (const theme of ['light', 'dark', 'full-colour']) {
   })
 }
 
+test('the Add Counter button turns orange under a mouse, in full colour only', async ({ page }, { project }) => {
+  test.skip(project.name === 'phone', 'a phone has no mouse')
+  const button = '.days-counter__add-another-btn'
+  await openApp(page, '/days-counter')
+  for (const [theme, isOrange] of [['full-colour', true], ['dark', false], ['light', false]]) {
+    await page.evaluate((name) => (document.documentElement.dataset.theme = name), theme)
+    await page.locator(button).hover()
+    await page.waitForTimeout(600) // the colour fades in
+    expect((await background(page, button)) === 'rgb(209, 145, 7)', theme).toBe(isOrange)
+  }
+})
+
 // Full colour is left out: it keeps the app's original colours, some of which are below the standard.
 for (const theme of ['light', 'dark']) {
   test(`text is easy to read in ${theme}`, async ({ page }, { project }) => {
