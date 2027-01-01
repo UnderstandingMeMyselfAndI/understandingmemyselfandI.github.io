@@ -5,6 +5,7 @@ import { activities, strings } from '@data/config'
 import settings from '@data/dataSettings'
 import lingo from '@data/lingo'
 import quiz from '@data/quiz'
+import { DRINK_PRESETS, UNITS_STRINGS } from '@data/dataUnits'
 import { HOME_IDS, TAB_BAR_IDS } from '@data/screens'
 import toolsData from '@data/tools'
 import videosData from '@data/videosNew'
@@ -93,7 +94,7 @@ it('no text uses emojis', () => {
     if (value.$$typeof) return texts(value.props?.children)
     return Object.values(value).flatMap(texts)
   }
-  const all = texts([strings, activities, settings, lingo, quiz, toolsData, videosData])
+  const all = texts([strings, activities, settings, lingo, quiz, toolsData, videosData, DRINK_PRESETS, UNITS_STRINGS])
   expect(all.length).toBeGreaterThan(500)
   // Includes symbols drawn as emojis, but not \u00a9, \u00ae, \u2122, digits or plain arrows.
   expect(all.filter((text) => /\p{Emoji_Presentation}|\p{Emoji_Modifier}|\uFE0F|[\u2600-\u27BF]/u.test(text))).toEqual([])

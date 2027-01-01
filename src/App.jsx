@@ -28,6 +28,7 @@ import SosScreen from '@components/sos/SosScreen'
 import { HOME_IDS, MORE_IDS, SOS_ID } from '@data/screens'
 import './App.scss'
 import './scss/themes.scss'
+import './scss/scrollbars.scss'
 import './scss/_fonts.scss'
 
 window.__APP_LOADED = true

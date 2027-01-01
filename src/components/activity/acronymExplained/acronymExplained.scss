@@ -218,24 +218,10 @@ body .main section.activity-acronym-explained {
       margin: 0;
       padding: 0 0.75rem;
       overflow-x: hidden;
-      overflow-y: scroll;
+      overflow-y: auto;
       overscroll-behavior: contain;
       font-size: variables.$default_size;
       line-height: variables.$p_line_height;
-
-      &::-webkit-scrollbar {
-        width: 6px;
-        height: 4px;
-      }
-
-      &::-webkit-scrollbar-track {
-        background: rgba(30, 24, 75, 0.05);
-      }
-
-      &::-webkit-scrollbar-thumb {
-        border-radius: 2px;
-        background: var(--secondary);
-      }
 
 
     }

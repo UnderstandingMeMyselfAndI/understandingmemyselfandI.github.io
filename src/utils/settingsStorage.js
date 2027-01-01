@@ -3,6 +3,7 @@
 //   'config' — plaintext JSON of non-sensitive fields
 //   'app'    — encrypted JSON of sensitive fields
 //   'daysCounter' — encrypted, see daysCounterStorage.js
+//   'units' — encrypted, see unitsStorage.js
 //   'quiz' — encrypted, see quizStorage.js
 //   'wheelHistory.imported' — encrypted, short-lived, see migrateKeyvalToSettings.js
 //   '_meta'  — migration bookkeeping (plaintext)

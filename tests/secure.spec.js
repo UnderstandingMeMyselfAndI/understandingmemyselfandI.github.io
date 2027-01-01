@@ -34,7 +34,8 @@ const GIVING = {
   'a quiz score': (page) => playQuiz(page, { record: true }),
   'a drink': async (page) => {
     await page.goto('/units-calculator')
-    await page.getByRole('button', { name: 'Add Custom Drink' }).click()
+    await page.locator('#units-add-drink').click()
+    await page.getByRole('button', { name: /^Pint/ }).click()
   },
 }
 
@@ -85,7 +86,7 @@ test('a quiz score that is not recorded brings up no offer, and none is ever sen
 
 test('recorded quiz scores are encrypted, and still there after closing the app', async ({ page }) => {
   await openApp(page, '/recovery-quiz')
-  await playQuiz(page, { record: true })
+  await andSave(page, () => playQuiz(page, { record: true }))
   expect(await page.evaluate(() => localStorage.getItem('ummi-quiz'))).toBeNull()
   await page.reload()
   await page.getByRole('button', { name: 'Stats' }).click()

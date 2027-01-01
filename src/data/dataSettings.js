@@ -54,7 +54,7 @@ const settingsData = [
         stateSelector: (state) => state.unitsCalculatorEnabled,
         setStateAction: (state) => state.enableUnitsCalculator,
         label: 'Enable Units Calculator',
-        information: 'Calculate the total amount of units for different types and measures of alcoholic drinks.',
+        information: 'Work out the units in your drinks, with an optional daily tracker and taper planner.',
         classnames: [''],
       },
     ],

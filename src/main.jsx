@@ -66,7 +66,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
       useSmallWinsStore.getState().reset()
       const { default: useQuizStore } = await import("@activity/quiz/useQuizStore")
       useQuizStore.getState().reset()
-      // Days Counter keeps its data in component state, which the lock screen unmounts.
+      // Days Counter and the Units Calculator keep their data in component state, which the lock screen unmounts.
       // Add more PII stores here as features migrate.
     })
 
