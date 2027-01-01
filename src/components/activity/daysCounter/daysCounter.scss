@@ -214,7 +214,14 @@
     gap: 1rem;
   }
 
-  &__empty-title {
+  h2#{&}__empty-title {
+    margin: 0;
+    font-size: variables.$med_size;
+    line-height: 1.2;
+  }
+
+  &__empty-add {
+    margin-top: 1rem;
     font-size: variables.$med_size;
   }
 
@@ -229,9 +236,11 @@
 
   &__empty-text {
     color: var(--text-primary);
-    margin-bottom: 1.5rem;
-    font-size: 1.125rem;
-    overflow: hidden;
+    max-width: 24rem;
+    margin: 0 auto;
+    font-size: variables.$default_size;
+    line-height: 1.5;
+    text-wrap: balance;
   }
 
   &__add-first-icon {
