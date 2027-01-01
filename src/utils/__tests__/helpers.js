@@ -34,17 +34,18 @@ export const QUIZ = {
 /** Loads the app's modules fresh, as a page load does. Stored data is kept. */
 export async function openApp() {
   vi.resetModules()
-  const [gate, wins, settings, counters, units, quiz, db, crypto] = await Promise.all([
+  const [gate, wins, settings, counters, units, quiz, recovery, db, crypto] = await Promise.all([
     import('../securityGate'),
     import('../smallWinsStorage'),
     import('../settingsStorage'),
     import('../daysCounterStorage'),
     import('../unitsStorage'),
     import('../quizStorage'),
+    import('../recoveryStorage'),
     import('../db'),
     import('../crypto'),
   ])
-  return { gate, wins, settings, counters, units, quiz, db, crypto }
+  return { gate, wins, settings, counters, units, quiz, recovery, db, crypto }
 }
 
 /** Puts one record in every place that holds personal data. */

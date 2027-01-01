@@ -103,10 +103,37 @@ for (const theme of ['light', 'dark']) {
       '/wheel-of-life',
       '/units-calculator',
       '/recovery-quiz',
+      '/ride-the-wave',
+      '/urge-log',
+      '/slip-plan',
+      '/future-me',
+      '/good-things-to-do',
+      '/three-good-things',
+      '/puzzle-break',
     ]) {
       await page.goto(path)
       await expect(page.locator('.activity').first()).toBeVisible()
       await check(path)
+    }
+
+    await page.goto('/ride-the-wave')
+    await page.getByRole('radio', { name: '8', exact: true }).check()
+    await check('A chosen strength')
+    await page.getByRole('button', { name: 'Start', exact: true }).click()
+    await check('Riding')
+    await page.goto('/slip-plan')
+    await page.getByRole('button', { name: /slipped/ }).click()
+    await check('After a slip')
+    for (const [path, name] of [
+      ['/urge-log', 'Log an urge'],
+      ['/future-me', 'Set a target'],
+      ['/good-things-to-do', 'Give me ideas'],
+      ['/three-good-things', 'Write today’s'],
+      ['/puzzle-break', 'Start'],
+    ]) {
+      await page.goto(path)
+      await page.getByRole('button', { name }).click()
+      await check(name)
     }
 
     await page.goto('/units-calculator')

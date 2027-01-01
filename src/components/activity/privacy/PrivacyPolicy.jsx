@@ -123,6 +123,10 @@ const PrivacyPolicy = () => {
               weekly, monthly, annual reminders) are stored locally on your device. We do not have remote access to this
               data unless you create an account and opt into notification services.
             </li>
+            <li>
+              <strong>Urge Log, Slip Plan, Future Me, Good Things to Do and Three Good Things:</strong> What you write in
+              these is stored encrypted on your device. We do not have access to it.
+            </li>
           </ul>
         </section>
 

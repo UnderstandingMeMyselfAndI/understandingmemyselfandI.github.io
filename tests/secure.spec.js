@@ -37,6 +37,36 @@ const GIVING = {
     await page.locator('#units-add-drink').click()
     await page.getByRole('button', { name: /^Pint/ }).click()
   },
+  'an urge': async (page) => {
+    await page.goto('/urge-log')
+    await page.getByRole('button', { name: 'Log an urge' }).click()
+    await page.getByRole('group', { name: 'How strong was it?' }).getByRole('radio', { name: '7', exact: true }).check()
+    await page.getByRole('button', { name: 'Save' }).click()
+  },
+  'a slip plan': async (page) => {
+    await page.goto('/slip-plan')
+    await page.getByRole('button', { name: 'Write my plan' }).click()
+    await page.getByLabel('Who I’ll reach').fill('Sam')
+    await page.getByRole('button', { name: 'Save' }).click()
+  },
+  'a target': async (page) => {
+    await page.goto('/future-me')
+    await page.getByRole('button', { name: 'Set a target' }).click()
+    await page.getByLabel('What’s your target?').fill('Swim every week')
+    await page.getByRole('button', { name: 'Save' }).click()
+  },
+  'a plan for something good': async (page) => {
+    await page.goto('/good-things-to-do')
+    await page.getByRole('button', { name: 'Plan something good' }).click()
+    await page.getByLabel('What will you do?').fill('Feed the ducks')
+    await page.getByRole('button', { name: 'Save' }).click()
+  },
+  'a good thing': async (page) => {
+    await page.goto('/three-good-things')
+    await page.getByRole('button', { name: 'Write today’s' }).click()
+    await page.getByRole('textbox', { name: 'Good thing 1' }).fill('Hot toast')
+    await page.getByRole('button', { name: 'Save' }).click()
+  },
 }
 
 /** Plays a whole quiz with "Record my scores" on or off. */
