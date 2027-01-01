@@ -8,8 +8,10 @@
 const ENDPOINT = 'https://gateway.umami.is/api/send'
 // Not a secret: every visitor's browser sends it. The browser tests replace it with a made-up one.
 const WEBSITE_ID = import.meta.env.VITE_UMAMI_WEBSITE_ID || '46bf5e02-dae6-4a2c-b5c2-bcba163ec219'
-// Previews and local copies are not counted.
-const HOSTNAME = 'app.ummi.now'
+// Cloudflare previews are counted too, so that Umami can be tried before a release. Umami lists them under
+// their own hostname. Local copies are not counted.
+const isCounted = (hostname) =>
+  hostname === 'app.ummi.now' || /^([a-z0-9-]+-)?ummi-app\.[a-z0-9-]+\.workers\.dev$/.test(hostname)
 
 let allowed = false
 let source = null
@@ -21,18 +23,19 @@ let referrer = null
 function readReferrer() {
   try {
     const { origin, hostname } = new URL(document.referrer)
-    return hostname === HOSTNAME ? '' : origin
+    return hostname === window.location.hostname ? '' : origin
   } catch {
     return ''
   }
 }
 
 function send(details) {
-  if (!allowed || window.location.hostname !== HOSTNAME) return
+  const { hostname } = window.location
+  if (!allowed || !isCounted(hostname)) return
   referrer ??= readReferrer()
   const payload = {
     website: WEBSITE_ID,
-    hostname: HOSTNAME,
+    hostname,
     screen: `${window.screen.width}x${window.screen.height}`,
     language: navigator.language,
     referrer,
