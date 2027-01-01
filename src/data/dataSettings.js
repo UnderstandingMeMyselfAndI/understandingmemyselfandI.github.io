@@ -40,7 +40,7 @@ const settingsData = [
         stateSelector: (state) => state.daysCounterEnabled,
         setStateAction: (state) => state.enableDaysCounter,
         label: 'Enable Days Counter',
-        information: 'Set up to two dates and see how many days since the dates.',
+        information: 'Count the days since up to 10 dates that matter to you.',
         classnames: [''],
       },
     ],
