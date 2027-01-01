@@ -354,8 +354,19 @@ const DaysCounter = () => {
               ) : dates.length === 0 ? (
                 <div className='days-counter__empty-state'>
                   <div className='days-counter__empty-wrap'>
-                    <div className='days-counter__empty-title'>{component_strings.counter.add}</div>
-                    <button onClick={addCounter} className='days-counter__add-another-btn'>
+                    <h2 className='days-counter__empty-title'>{component_strings.counter.empty.title}</h2>
+                    {component_strings.counter.empty.text.map((text) => (
+                      <p className='days-counter__empty-text' key={text}>
+                        {text}
+                      </p>
+                    ))}
+                    <div className='days-counter__empty-add' id='days-counter-add'>
+                      {component_strings.counter.add}
+                    </div>
+                    <button
+                      onClick={addCounter}
+                      className='days-counter__add-another-btn'
+                      aria-describedby='days-counter-add'>
                       ({dates.length}/{maxNumDates})
                     </button>
                   </div>

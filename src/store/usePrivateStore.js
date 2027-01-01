@@ -2,6 +2,7 @@
 // Hydrates from ummi-db/settings/app after vault unlock.
 
 import { create } from 'zustand'
+import data from '@data/tools'
 import { loadApp, saveApp } from '@utils/settingsStorage'
 import { offerSecurity } from '@utils/securityOffer'
 
@@ -46,6 +47,10 @@ function pickPersisted(state) {
   return out
 }
 
+// Someone may have saved a tool that has since been taken out of the app.
+const TOOL_IDS = new Set(data.tools.nodes.map(({ id }) => id))
+const existingTools = (ids = []) => ids.filter((id) => TOOL_IDS.has(id))
+
 const toggled = (ids, id) => (ids.includes(id) ? ids.filter((other) => other !== id) : [...ids, id])
 
 export const usePrivateStore = create((set, get) => {
@@ -70,11 +75,14 @@ export const usePrivateStore = create((set, get) => {
       set({ status: 'loading', error: null })
       try {
         const app = (await loadApp()) ?? DEFAULTS
+        const userToolIDs = existingTools(app.userToolIDs)
         set((s) => ({
           ...s,
           ...DEFAULTS,
           ...app,
-          filterTools: Boolean(app.myToolsHome && app.userToolIDs?.length),
+          userToolIDs,
+          sosToolIDs: existingTools(app.sosToolIDs),
+          filterTools: Boolean(app.myToolsHome && userToolIDs.length),
           status: 'ready',
           hydrated: true,
         }))

@@ -58,3 +58,47 @@ test('a saved tool can be removed again', async ({ page }) => {
   await page.locator('.acronym-explained .close-btn').click()
   await expect(page.getByRole('button', { name: /My tools/ })).toHaveCount(0)
 })
+
+test('the title stays in place while a tool scrolls', async ({ page }) => {
+  await openApp(page, '/tools/s-t-o-p-p-')
+  // On a phone, the browser's address bar leaves the page shorter than 100vh.
+  await page.addStyleTag({ content: '.main { height: calc(100vh - 80px) !important }' })
+  const header = page.locator('.acronym-explained__header')
+  const content = page.locator('#AccContent')
+  const top = (await header.boundingBox()).y
+  const expectStill = async () => expect((await header.boundingBox()).y).toBe(top)
+
+  // Scrolling on past the end must not carry the title with it.
+  await content.evaluate((el) => {
+    el.scrollTop = el.scrollHeight
+    document.querySelector('.main').scrollTop = 1000
+  })
+  expect(await content.evaluate((el) => el.scrollTop)).toBeGreaterThan(0)
+  await expectStill()
+
+  await page.getByRole('button', { name: 'Info' }).click()
+  await expect.poll(() => content.evaluate((el) => el.scrollTop)).toBe(0)
+  await expectStill()
+
+  await page.getByRole('button', { name: 'Videos' }).click()
+  await expect.poll(() => content.evaluate((el) => el.scrollTop)).toBeGreaterThan(0)
+  await expect(page.locator('#videos')).toBeInViewport()
+  await expectStill()
+})
+
+test('long titles stay clear of quick exit', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 })
+  await openApp(page, '/tools/play-the-tape-forward')
+  const title = page.locator('.acronym-explained__title-full')
+  await expect(title).toBeVisible()
+  const exitButton = await page.getByRole('button', { name: /quick exit|leave/i }).first().boundingBox()
+  for (const tool of nodes.filter(({ toolFieldGroup }) => !toolFieldGroup.isAcronym)) {
+    await page.goto('/tools/' + tool.title.toLowerCase().replaceAll(/[^a-z0-9]+/g, '-'))
+    const right = await title.evaluate((el) => {
+      const range = document.createRange()
+      range.selectNodeContents(el)
+      return range.getBoundingClientRect().right
+    })
+    expect(right, tool.title).toBeLessThanOrEqual(exitButton.x)
+  }
+})

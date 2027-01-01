@@ -27,7 +27,9 @@ div.activity-explained-bg {
 body .main section.activity-acronym-explained {
   display: flex;
 
-  position: absolute;
+  // Fills the visible screen. 100vh runs under a phone's address bar, which let the title scroll away.
+  position: fixed;
+  inset: 0;
   flex-flow: column wrap;
   align-content: center;
   justify-content: center;
@@ -35,8 +37,7 @@ body .main section.activity-acronym-explained {
 
   padding: 0;
   width: 100%;
-  height: 100vh;
-  max-height: 100vh;
+  height: auto;
 
   .inner {}
 
@@ -197,6 +198,12 @@ body .main section.activity-acronym-explained {
 
       &.long {
         font-size: variables.$lrg_size;
+
+        // Keeps long titles clear of quick exit.
+        @media (width < 768px) {
+          width: calc(100% - 130px);
+          font-size: min(#{variables.$lrg_size}, 7.6vw);
+        }
       }
     }
 
@@ -212,6 +219,7 @@ body .main section.activity-acronym-explained {
       padding: 0 0.75rem;
       overflow-x: hidden;
       overflow-y: scroll;
+      overscroll-behavior: contain;
       font-size: variables.$default_size;
       line-height: variables.$p_line_height;
 
