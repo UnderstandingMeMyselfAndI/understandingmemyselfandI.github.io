@@ -32,18 +32,46 @@ export const test = base.extend({
 
 export { expect }
 
-/** Opens the app as someone who has confirmed their age and refused to be counted. */
-export async function openApp(page, path = '/') {
+/**
+ * Opens the app as someone who has confirmed their age and refused to be counted. They have already been
+ * offered to lock the app, so that dialog does not open during the test. For that, pass `{ offered: false }`.
+ */
+export async function openApp(page, path = '/', { offered = true } = {}) {
   await page.goto(path)
   await page.getByRole('button', { name: 'Yes', exact: true }).click()
   await page.getByRole('button', { name: 'No thanks' }).click()
   await expect(page.getByRole('dialog', { name: 'Can we count' })).toBeHidden()
+  if (offered) await page.evaluate(() => localStorage.setItem('ummi.security.offeredAt', '1'))
+}
+
+/** Shows the app at its real address, the only one that is counted, and collects what it sends to Umami. */
+export async function openLive(page, baseURL, path) {
+  const sent = []
+  await page.route('https://app.ummi.now/**', async (route) => {
+    const response = await route.fetch({ url: route.request().url().replace('https://app.ummi.now', baseURL) })
+    await route.fulfill({ response })
+  })
+  await page.route('https://gateway.umami.is/**', (route) => {
+    sent.push(route.request().postDataJSON().payload)
+    return route.fulfill({ json: {}, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' } })
+  })
+  await page.goto(`https://app.ummi.now${path}`)
+  await page.getByRole('button', { name: 'Yes', exact: true }).click()
+  return sent
 }
 
 export const tab = (page, name) =>
   page.getByRole('navigation', { name: 'Main' }).getByRole('button', { name, exact: true })
 
 export const moreTile = (page, name) => page.locator('.more__grid').getByRole('button', { name })
+
+/** Sets a passcode from the Secure dialog, which must be open. */
+export async function choosePasscode(page, passcode) {
+  await page.getByRole('button', { name: /^Passcode/ }).click()
+  await page.getByLabel(/^Passcode/).fill(passcode)
+  await page.getByLabel('Confirm Passcode', { exact: true }).fill(passcode)
+  await page.locator('.pc-form').getByRole('button', { name: 'Secure' }).click()
+}
 
 export const closeActivity = (page) => page.locator('.activity .close-btn').first().click()
 

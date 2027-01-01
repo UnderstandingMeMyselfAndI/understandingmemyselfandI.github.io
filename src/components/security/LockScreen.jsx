@@ -87,27 +87,26 @@ const LockScreen = ({ ready }) => {
     return () => window.removeEventListener("keydown", handleKeyDown)
   })
 
-  const digit = (value, extra = "") => (
-    <button key={value} type='button' className={"lock__key" + extra} onClick={() => add(value)}>
+  const digit = (value) => (
+    <button key={value} type='button' className='lock__key' onClick={() => add(value)}>
       {value}
     </button>
   )
+
+  // Only there to look right. They do nothing, so screen readers and the Tab key skip them.
+  const blank = (symbol, extra = "") => (
+    <div key={symbol} className={"lock__key" + extra} aria-hidden='true'>
+      {symbol}
+    </div>
+  )
+  const operator = (symbol) => blank(symbol, " lock__key--light")
 
   return (
     <main className='lock'>
       {/* A click must not move the focus to a key, or Enter would press that key again. */}
       <div className='lock__body' onMouseDown={(event) => event.preventDefault()}>
         <div className='lock__display'>
-          <div className='lock__line'>
-            <h1>{text.title}</h1>
-            <button
-              type='button'
-              className='lock__view'
-              aria-label={visible ? text.hide : text.show}
-              onClick={() => setVisible(!visible)}>
-              {visible ? <IconView /> : <IconViewOff />}
-            </button>
-          </div>
+          <h1>{text.title}</h1>
           <div
             className='lock__digits'
             ref={displayRef}
@@ -121,16 +120,34 @@ const LockScreen = ({ ready }) => {
           </p>
         </div>
 
-        <div className='lock__keys'>
-          {["7", "8", "9"].map((value) => digit(value))}
+        <div className='lock__tools'>
+          <button type='button' className='lock__tool' aria-label={text.help} onClick={() => setPanel("help")}>
+            ?
+          </button>
           <button
             type='button'
-            className='lock__key lock__key--light'
-            aria-label={text.back}
-            onClick={removeLast}>
+            className='lock__tool'
+            aria-label={visible ? text.hide : text.show}
+            onClick={() => setVisible(!visible)}>
+            {visible ? <IconView /> : <IconViewOff />}
+          </button>
+          {biometric && (
+            <button
+              type='button'
+              className='lock__tool'
+              aria-label={text.biometric}
+              disabled={busy}
+              onClick={tryBiometric}>
+              <IconFingerprint />
+            </button>
+          )}
+          <button type='button' className='lock__tool lock__tool--back' aria-label={text.back} onClick={removeLast}>
             <BackspaceOutlinedIcon />
           </button>
-          {["4", "5", "6"].map((value) => digit(value))}
+        </div>
+
+        {/* The same places as on a phone's calculator. 1 2 3 on the top row would be a phone's lock screen. */}
+        <div className='lock__keys'>
           <button
             type='button'
             className='lock__key lock__key--light'
@@ -138,7 +155,16 @@ const LockScreen = ({ ready }) => {
             onClick={clear}>
             C
           </button>
-          {["1", "2", "3"].map((value) => digit(value))}
+          {["( )", "%", "÷"].map(operator)}
+          {["7", "8", "9"].map(digit)}
+          {operator("×")}
+          {["4", "5", "6"].map(digit)}
+          {operator("−")}
+          {["1", "2", "3"].map(digit)}
+          {operator("+")}
+          {blank("+/−")}
+          {digit("0")}
+          {blank(".")}
           <button
             type='button'
             className='lock__key lock__key--equals'
@@ -147,24 +173,6 @@ const LockScreen = ({ ready }) => {
             onClick={submit}>
             =
           </button>
-          <button
-            type='button'
-            className='lock__key lock__key--light'
-            aria-label={text.help}
-            onClick={() => setPanel("help")}>
-            ?
-          </button>
-          {digit("0", biometric ? "" : " lock__key--wide")}
-          {biometric && (
-            <button
-              type='button'
-              className='lock__key lock__key--light'
-              aria-label={text.biometric}
-              disabled={busy}
-              onClick={tryBiometric}>
-              <IconFingerprint />
-            </button>
-          )}
         </div>
       </div>
 

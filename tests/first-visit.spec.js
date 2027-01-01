@@ -1,4 +1,4 @@
-import { test, expect, andSave, closeActivity, openApp, moreTile, tab } from './app.js'
+import { test, expect, andSave, closeActivity, openApp, openLive, moreTile, tab } from './app.js'
 
 test('asks for age before showing anything, and remembers the answer', async ({ page }) => {
   await page.goto('/')
@@ -33,21 +33,6 @@ test('contacts no outside service before a choice on being counted, or after ref
   expect(external).toEqual([])
 })
 
-/** Shows the app at its real address, the only one that is counted, and collects what it sends to Umami. */
-async function openLive(page, baseURL, path) {
-  const sent = []
-  await page.route('https://app.ummi.now/**', async (route) => {
-    const response = await route.fetch({ url: route.request().url().replace('https://app.ummi.now', baseURL) })
-    await route.fulfill({ response })
-  })
-  await page.route('https://gateway.umami.is/**', (route) => {
-    sent.push(route.request().postDataJSON().payload)
-    return route.fulfill({ json: {}, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' } })
-  })
-  await page.goto(`https://app.ummi.now${path}`)
-  await page.getByRole('button', { name: 'Yes', exact: true }).click()
-  return sent
-}
 const urls = (sent) => sent.map((payload) => payload.url)
 
 test('counts screens only after agreeing, and stops when it is turned off', async ({ page, baseURL }) => {
@@ -79,7 +64,7 @@ test('the optional tour can be followed to the end', async ({ page }) => {
   const titles = [
     'The tools', 'Why the odd names?', 'Your own tools', 'Book of Small Wins', 'SOS', 'Days Counter', 'More',
     'Recovery Timeline', 'Wheel of Life', 'Units Calculator', 'Lingo & Phrases', 'Take your mind off it',
-    'Passcode', 'Quick exit',
+    'Secure', 'Quick exit',
   ]
   for (const title of titles) {
     await expect(tour.getByRole('heading', { name: title, exact: true })).toBeVisible()

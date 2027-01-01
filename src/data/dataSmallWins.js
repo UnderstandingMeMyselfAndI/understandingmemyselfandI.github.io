@@ -96,6 +96,6 @@ export const WHY_SMALL_WINS = [
   },
   {
     heading: "It's ours and only ours",
-    body: 'The Book of Small Wins is protected with a passcode/biometrics and the data lives only on the device where they were recorded. <br /><br />Nothing leaves that device and it can be deleted at any time by visiting settings.',
+    body: 'The wins live only on the device where they were recorded. You can lock Ummi with a passcode or biometrics under Secure, on the More screen. <br /><br />Nothing leaves that device and it can be deleted at any time by visiting settings.',
   },
 ]

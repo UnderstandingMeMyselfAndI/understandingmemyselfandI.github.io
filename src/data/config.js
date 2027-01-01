@@ -210,6 +210,14 @@ const strings = {
           year: "Per Year",
         },
         add: "Add Counter",
+        empty: {
+          title: "See how far you've come",
+          text: [
+            "Pick a day that matters to you. Ummi keeps count from there.",
+            "Add what it was costing you each day, and watch the money you've saved add up too.",
+            "It doesn't have to be a big number. Day one counts.",
+          ],
+        },
         load_error: "Couldn't load your counters. Close this and try again.",
         delete: {
           confirm_delete: {
@@ -926,7 +934,7 @@ const strings = {
   },
   home: {
     seeTools: "See the tools",
-    passcode: "Passcode",
+    secure: "Secure",
     takeTour: "Take a quick tour",
     hintNone: "Save the tools that work for you and you can make them your home screen.",
     hintSaved: "Open My tools and you can make them your home screen.",
@@ -1029,8 +1037,8 @@ const strings = {
         },
         {
           on: "more",
-          target: '.more [data-activity="passcode"]',
-          title: "Passcode",
+          target: '.more [data-activity="secure"]',
+          title: "Secure",
           text: "Lock Ummi behind a screen that looks like a calculator.",
         },
         {
@@ -1068,6 +1076,11 @@ const strings = {
     title: "Browser not supported",
     text: "This app needs Web Crypto to encrypt your data. Please update your browser.",
   },
+  biometrics: {
+    enable: "Enter your current passcode to enable biometric unlock. Your device may ask for your fingerprint or face twice: to save a passkey, then to check it.",
+    noSecureKey: "Your passkey app does not give Ummi the secure key it needs. Use your passcode instead, or try again and save the passkey in a different app, such as Google Password Manager.",
+    notFinished: "Biometric unlock is not on yet. Please try again and approve both requests from your device.",
+  },
   // Shown while locked. Never name the app, a feature or recovery here.
   lock: {
     tabTitle: "Calculator",
@@ -1099,6 +1112,18 @@ const strings = {
       back: "Back",
       failed: "That didn't work. Please try again.",
     },
+  },
+  security: {
+    title: "Secure",
+    intro: "Choose how to lock Ummi, so only you can open it on this device.",
+    offer: "You've added something personal. Would you like to lock Ummi, so only you can open it on this device?",
+    passcode: "Passcode",
+    passcodeHint: "Unlock with a number only you know.",
+    biometrics: "Biometrics",
+    biometricsHint: "Unlock with your fingerprint or face. You'll set a passcode first, as a backup.",
+    unsupported: "Not supported on this device.",
+    notNow: "Not now",
+    close: "Close",
   },
   // Shown when someone sets up or changes their passcode.
   lockExplained:

@@ -6,6 +6,7 @@ import Backdrop from '@components/backdrop/Backdrop'
 import parse from 'html-react-parser'
 import { isArrayOfStrings } from '@js/utils'
 import DOMPurify from 'dompurify'
+import { useRegisterModal } from '@utils/modalDepth'
 import './dialog.scss'
 
 const Dialog = ({
@@ -20,6 +21,7 @@ const Dialog = ({
   classes = [],
   showCancel = true,
 }) => {
+  useRegisterModal()
   // const [open, setOpen] = useState(show)
   const contentEl = document.getElementById('dialog-instruction')
   const setShowBurgerStack = useAppStore((state) => state.setShowBurgerStack)

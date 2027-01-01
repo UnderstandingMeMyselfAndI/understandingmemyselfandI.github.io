@@ -17,7 +17,7 @@
   // As wide as the screen allows, a little less tall than wide, and low enough for every key to fit.
   --gap: 0.6rem;
   --key-width: min(96px, (100vw - 2rem - 3 * var(--gap)) / 4);
-  --key: max(44px, min(var(--key-width) * 0.78, (100dvh - 15.5rem) / 4));
+  --key: max(44px, min(var(--key-width) * 0.78, (100dvh - 16.5rem) / 5));
 
   display: flex;
   flex-direction: column;
@@ -52,39 +52,50 @@
   }
 }
 
-.lock__line {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.25rem;
-
-  h1 {
-    margin: 0;
-    color: #b0b0b0;
-    font-size: 1rem;
-    font-weight: 400;
-    font-variation-settings: "wght" 400;
-    line-height: 1.4;
-  }
+.lock__display h1 {
+  margin: 0;
+  color: #b0b0b0;
+  font-size: 1rem;
+  font-weight: 400;
+  font-variation-settings: "wght" 400;
+  line-height: 1.4;
+  text-align: right;
 }
 
-.lock button.lock__view {
+// The row of small symbols above the keys.
+.lock__tools {
+  display: flex;
+  margin: 0 -8px;
+}
+
+body #root .lock button.lock__tool {
   display: grid;
   place-items: center;
   width: 48px;
   height: 48px;
-  margin-right: -12px;
   padding: 0;
   border: 0;
+  outline: none;
   background: none;
   box-shadow: none;
-  outline: none;
+  color: #b0b0b0;
+  font: 500 1.5rem / 1 "Plus Jakarta Sans", system-ui, sans-serif;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 
   svg {
-    width: 22px;
-    height: 22px;
+    width: 24px;
+    height: 24px;
     fill: #b0b0b0;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+  }
+
+  &.lock__tool--back {
+    margin-left: auto;
   }
 }
 
@@ -105,7 +116,7 @@
 }
 
 // `body #root` and `button` beat the app's own button styles, which must not show here.
-body #root .lock button.lock__key {
+body #root .lock .lock__key {
   display: grid;
   place-items: center;
   width: 100%;
@@ -121,6 +132,7 @@ body #root .lock button.lock__key {
   color: #fff;
   font: 500 calc(var(--key) * 0.45) / 1 "Plus Jakarta Sans", system-ui, sans-serif;
   cursor: pointer;
+  user-select: none;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 
@@ -133,31 +145,16 @@ body #root .lock button.lock__key {
     outline-offset: 2px;
   }
 
-  &.lock__key--wide {
-    grid-column: span 2;
-  }
-
   &.lock__key--light {
     background: #a5a5a5;
     color: #000;
-
-    svg {
-      width: calc(var(--key) * 0.42);
-      height: calc(var(--key) * 0.42);
-      fill: #000;
-    }
   }
 
   &.lock__key--equals {
-    grid-row: span 2;
     font-size: calc(var(--key) * 0.55);
     background: #ff9f0a;
     color: #000;
   }
-}
-
-.lock button.lock__view:focus-visible {
-  outline: 2px solid #fff;
 }
 
 .lock__confirm {
