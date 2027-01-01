@@ -268,6 +268,7 @@ describe('every place that writes to localStorage', () => {
     "components/activity/cookieConsent/CookieConsent.jsx: 'cookieConsent'",
     "components/activity/cookieConsent/CookieConsent.jsx: 'cookieConsentDate'",
     'store/useThemeStore.js: THEME_KEY',
+    'utils/passkeys.js: MADE_BEFORE', // a random passkey id
     'store/useGameStore.js: ummi-game-store', // game settings, in idb-keyval
     'utils/securityGate.js: key', // passcode bookkeeping, removed by resetPasscode()
   ]
