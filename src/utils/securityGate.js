@@ -432,23 +432,21 @@ export async function disableBiometric(currentPasscode) {
   return true
 }
 
-// --- reminder ------------------------------------------------------------
+// --- offer to lock the app, see securityOffer.js -------------------------
 
-const REMINDER_KEY = () => `${prefix()}security.reminderShownAt`
+const OFFERED_KEY = () => `${prefix()}security.offeredAt`
 
-function sameLocalDay(a, b) {
-  const da = new Date(a)
-  const db = new Date(b)
-  return da.getFullYear() === db.getFullYear() && da.getMonth() === db.getMonth() && da.getDate() === db.getDate()
+export function hasSecurityBeenOffered() {
+  return readRaw(OFFERED_KEY()) !== null
 }
 
-export function hasPasscodeReminderBeenShownToday(now = Date.now()) {
-  const last = Number(readRaw(REMINDER_KEY())) || 0
-  return last > 0 && sameLocalDay(last, now)
+export function markSecurityOffered() {
+  writeRaw(OFFERED_KEY(), String(Date.now()))
 }
 
-export function markPasscodeReminderShown(now = Date.now()) {
-  writeRaw(REMINDER_KEY(), String(now))
+/** After all data is cleared, the next personal information counts as the first again. */
+export function forgetSecurityOffer() {
+  removeRaw(OFFERED_KEY())
 }
 
 // --- misc ----------------------------------------------------------------

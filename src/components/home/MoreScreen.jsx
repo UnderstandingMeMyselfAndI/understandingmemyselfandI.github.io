@@ -73,9 +73,9 @@ const MoreScreen = () => {
               <span>{title}</span>
             </button>
           ))}
-          <button type='button' className='more__tile' data-activity='passcode' onClick={requestPasscodeDialog}>
+          <button type='button' className='more__tile' data-activity='secure' onClick={requestPasscodeDialog}>
             <IconLock />
-            <span>{strings.home.passcode}</span>
+            <span>{strings.home.secure}</span>
           </button>
           <button type='button' className='more__tile' data-activity='tour' onClick={() => setTourOpen(true)}>
             <IconView />

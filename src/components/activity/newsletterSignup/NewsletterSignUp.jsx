@@ -1,6 +1,7 @@
 import useAppStore from '@store/useAppStore'
 import { useState, useEffect } from 'react'
 import { trackEvent } from '@js/analytics/analytics'
+import { offerSecurity } from '@utils/securityOffer'
 import './styles.scss'
 
 const NewsletterSignUp = () => {
@@ -45,6 +46,7 @@ const NewsletterSignUp = () => {
 
   const onSuccess = () => {
     setNss(true)
+    offerSecurity()
     trackEvent('NLTR_sub_success', {}, gae)
   }
   const onError = (msg) => {

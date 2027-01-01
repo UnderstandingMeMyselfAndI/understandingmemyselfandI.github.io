@@ -17,12 +17,13 @@ import IconChangeCircle from "@icons/IconChangeCircle"
 import IconLock from "@icons/IconLock"
 import IconLockOpenRight from "@icons/IconLockOpenRight"
 import IconFingerprint from "@icons/IconFingerprint"
-import { useRegisterModal } from "@utils/modalDepth"
 import PasscodeField from "./PasscodeField"
 import Modal from "@ui/modal/Modal"
 import { strings } from "@data/config"
 // import CloseBtn from "@buttons/close/CloseBtn"
 import "./passcodeDialog.scss"
+
+const text = strings.security
 
 function DialogShell({ title, onClose, children }) {
   return (
@@ -33,7 +34,7 @@ function DialogShell({ title, onClose, children }) {
   )
 }
 
-function CreateView({ onDone, onCancel }) {
+function CreateView({ onDone, onBack }) {
   const [passcode, setPasscode] = useState("")
   const [confirm, setConfirm] = useState("")
   const [error, setError] = useState("")
@@ -96,14 +97,48 @@ function CreateView({ onDone, onCancel }) {
         )}
       </div>
       <div className='pc-dialog__actions'>
-        <button type='button' className='pc-dialog__btn pc-dialog__btn--ghost' onClick={onCancel}>
-          Cancel
+        <button type='button' className='pc-dialog__btn pc-dialog__btn--ghost' onClick={onBack}>
+          Back
         </button>
         <button type='submit' className='pc-dialog__btn pc-dialog__btn--primary' disabled={busy}>
           {busy ? "Creating…" : "Secure"}
         </button>
       </div>
     </form>
+  )
+}
+
+/** Before there is a passcode. Biometrics need one, so that there is always a second way in. */
+function SetUpView({ isOffer, onPasscode, onBiometric, onClose, biometricAvailable }) {
+  return (
+    <>
+      <p className='pc-dialog__lede'>{isOffer ? text.offer : text.intro}</p>
+      <div className='pc-dialog__menu'>
+        <button type='button' className='pc-dialog__menu-item' onClick={onPasscode}>
+          <div>
+            <IconLock />
+            <span className='pc-dialog__menu-title'>{text.passcode}</span>
+          </div>
+          <span className='pc-dialog__menu-sub'>{text.passcodeHint}</span>
+        </button>
+        <button
+          type='button'
+          className='pc-dialog__menu-item'
+          onClick={onBiometric}
+          disabled={!biometricAvailable}>
+          <div>
+            <IconFingerprint />
+            <span className='pc-dialog__menu-title'>{text.biometrics}</span>
+          </div>
+          <span className='pc-dialog__menu-sub'>{biometricAvailable ? text.biometricsHint : text.unsupported}</span>
+        </button>
+      </div>
+      <div className='pc-dialog__actions'>
+        <button type='button' className='pc-dialog__btn pc-dialog__btn--ghost' onClick={onClose}>
+          {isOffer ? text.notNow : text.close}
+        </button>
+      </div>
+    </>
   )
 }
 
@@ -145,14 +180,14 @@ function SettingsView({ onNavigate, onClose, biometricAvailable, biometricEnable
         <button type='button' className='pc-dialog__menu-item' onClick={() => onNavigate("change")}>
           <div>
             <IconChangeCircle />
-            <span className='pc-dialog__menu-title'>Change </span>
+            <span className='pc-dialog__menu-title'>Change passcode</span>
           </div>
           <span className='pc-dialog__menu-sub'>Change your passcode.</span>
         </button>
         <button type='button' className='pc-dialog__menu-item' onClick={() => onNavigate("disable")}>
           <div>
             <IconLockOpenRight />
-            <span className='pc-dialog__menu-title'>Disable</span>
+            <span className='pc-dialog__menu-title'>Disable passcode</span>
           </div>
           <span className='pc-dialog__menu-sub'>Keep your data, remove the passcode lock.</span>
         </button>
@@ -349,10 +384,9 @@ function DoneView({ message, onClose }) {
   )
 }
 
-export default function PasscodeDialog({ startView = "settings", onClose }) {
-  useRegisterModal()
-
-  const [view, setView] = useState(startView)
+export default function PasscodeDialog({ isOffer = false, onClose }) {
+  const [view, setView] = useState("menu")
+  const [wantsBiometric, setWantsBiometric] = useState(false)
   const [doneMessage, setDoneMessage] = useState("")
   const [biometricAvailable, setBiometricAvailable] = useState(false)
   const [biometricEnabled, setBiometricEnabled] = useState(isBiometricEnabled)
@@ -369,15 +403,20 @@ export default function PasscodeDialog({ startView = "settings", onClose }) {
 
   const titles = {
     create: "Create a Passcode",
-    settings: "Passcode Settings",
+    menu: text.title,
     change: "Change Passcode",
     disable: "Disable Passcode",
     "enable-biometric": "Enable Biometric Unlock",
     "disable-biometric": "Disable Biometric Unlock",
-    done: "Passcode",
+    done: text.title,
   }
 
-  const goBack = () => setView(hasPasscode() ? "settings" : "done")
+  const goBack = () => setView("menu")
+
+  const startPasscode = (thenBiometric) => {
+    setWantsBiometric(thenBiometric)
+    setView("create")
+  }
 
   const finish = (message) => {
     setDoneMessage(message)
@@ -390,9 +429,24 @@ export default function PasscodeDialog({ startView = "settings", onClose }) {
 
   return (
     <DialogShell title={titles[view]} onClose={onClose}>
-      {view === "create" && <CreateView onDone={() => finish("Passcode is now set.")} onCancel={onClose} />}
+      {view === "create" && (
+        <CreateView
+          onDone={() => (wantsBiometric ? setView("enable-biometric") : finish("Passcode is now set."))}
+          onBack={goBack}
+        />
+      )}
 
-      {view === "settings" && (
+      {view === "menu" && !hasPasscode() && (
+        <SetUpView
+          isOffer={isOffer}
+          onPasscode={() => startPasscode(false)}
+          onBiometric={() => startPasscode(true)}
+          onClose={onClose}
+          biometricAvailable={biometricAvailable}
+        />
+      )}
+
+      {view === "menu" && hasPasscode() && (
         <SettingsView
           onNavigate={setView}
           onClose={onClose}

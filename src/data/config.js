@@ -926,7 +926,7 @@ const strings = {
   },
   home: {
     seeTools: "See the tools",
-    passcode: "Passcode",
+    secure: "Secure",
     takeTour: "Take a quick tour",
     hintNone: "Save the tools that work for you and you can make them your home screen.",
     hintSaved: "Open My tools and you can make them your home screen.",
@@ -1029,8 +1029,8 @@ const strings = {
         },
         {
           on: "more",
-          target: '.more [data-activity="passcode"]',
-          title: "Passcode",
+          target: '.more [data-activity="secure"]',
+          title: "Secure",
           text: "Lock Ummi behind a screen that looks like a calculator.",
         },
         {
@@ -1084,6 +1084,18 @@ const strings = {
       back: "Back",
       failed: "That didn't work. Please try again.",
     },
+  },
+  security: {
+    title: "Secure",
+    intro: "Choose how to lock Ummi, so only you can open it on this device.",
+    offer: "You've added something personal. Would you like to lock Ummi, so only you can open it on this device?",
+    passcode: "Passcode",
+    passcodeHint: "Unlock with a number only you know.",
+    biometrics: "Biometrics",
+    biometricsHint: "Unlock with your fingerprint or face. You'll set a passcode first, as a backup.",
+    unsupported: "Not supported on this device.",
+    notNow: "Not now",
+    close: "Close",
   },
   // Shown when someone sets up or changes their passcode.
   lockExplained:

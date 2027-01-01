@@ -3,7 +3,7 @@
 // clearAllSettings(). Add any new personal key here.
 
 import { delMany } from 'idb-keyval'
-import { isDryRun } from './securityGate'
+import { forgetSecurityOffer, isDryRun } from './securityGate'
 
 // Where older versions kept the Days Counter, in localStorage.
 export const OLD_DAYS_COUNTER_KEY = 'daysCounterDates'
@@ -20,6 +20,7 @@ export function isPersonalKey(key) {
 }
 
 export async function clearPlaintextData() {
+  forgetSecurityOffer()
   if (isDryRun()) return
   await delMany([LEGACY_KEY, LEGACY_RENAMED_KEY])
 

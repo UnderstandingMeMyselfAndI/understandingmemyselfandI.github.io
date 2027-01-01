@@ -61,6 +61,7 @@ const EPHEMERAL = {
   snackbarAction: null,
   showSnackbar: false,
   passcodeDialogRequest: 0,
+  isSecurityOffer: false, // whether that request came from securityOffer.js
   activity: -1,
   cameFromMore: false,
   cameFromSos: false,
@@ -175,7 +176,10 @@ export const useAppStore = create((set, get) => {
     clearSnackbar: () => set({ message: "", snackbarAction: null }),
     setShowSnackbar: (v) => set({ showSnackbar: v }),
     setSnackbarAction: (v) => set({ snackbarAction: v }),
-    requestPasscodeDialog: () => set((s) => ({ passcodeDialogRequest: s.passcodeDialogRequest + 1 })),
+    requestPasscodeDialog: () =>
+      set((s) => ({ passcodeDialogRequest: s.passcodeDialogRequest + 1, isSecurityOffer: false })),
+    requestSecurityOffer: () =>
+      set((s) => ({ passcodeDialogRequest: s.passcodeDialogRequest + 1, isSecurityOffer: true })),
     // Activities close by going to -1. One opened from More or SOS goes back there instead.
     setActivity: (v) =>
       set((s) => {

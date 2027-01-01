@@ -5,11 +5,12 @@
 import { useEffect, useRef, useState } from 'react'
 import useAppStore from '@store/useAppStore'
 import PasscodeDialog from './PasscodeDialog'
-import { hasPasscode, markPasscodeReminderShown } from '@utils/securityGate'
+import { markSecurityOffered } from '@utils/securityGate'
 
 export default function PasscodeDialogController() {
   const [open, setOpen] = useState(false)
   const request = useAppStore((s) => s.passcodeDialogRequest)
+  const isOffer = useAppStore((s) => s.isSecurityOffer)
   const lastRequestRef = useRef(request)
 
   useEffect(() => {
@@ -18,12 +19,12 @@ export default function PasscodeDialogController() {
     setOpen(true)
   }, [request])
 
-  // Any interaction with the passcode dialog counts as "user has been reminded".
+  // Opening it from More counts too: after that there is no need to offer it.
   useEffect(() => {
-    if (open) markPasscodeReminderShown()
+    if (open) markSecurityOffered()
   }, [open])
 
   if (!open) return null
 
-  return <PasscodeDialog startView={hasPasscode() ? 'settings' : 'create'} onClose={() => setOpen(false)} />
+  return <PasscodeDialog isOffer={isOffer} onClose={() => setOpen(false)} />
 }
