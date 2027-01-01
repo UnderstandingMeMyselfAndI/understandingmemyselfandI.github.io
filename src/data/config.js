@@ -1061,6 +1061,11 @@ const strings = {
     title: "Browser not supported",
     text: "This app needs Web Crypto to encrypt your data. Please update your browser.",
   },
+  biometrics: {
+    enable: "Enter your current passcode to enable biometric unlock. Your device may ask for your fingerprint or face twice: to save a passkey, then to check it.",
+    noSecureKey: "Your passkey app does not give Ummi the secure key it needs. Use your passcode instead, or try again and save the passkey in a different app, such as Google Password Manager.",
+    notFinished: "Biometric unlock is not on yet. Please try again and approve both requests from your device.",
+  },
   // Shown while locked. Never name the app, a feature or recovery here.
   lock: {
     tabTitle: "Calculator",

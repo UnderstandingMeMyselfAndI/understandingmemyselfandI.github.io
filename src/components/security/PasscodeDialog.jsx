@@ -182,8 +182,8 @@ function BiometricView({ mode, onDone, onBack }) {
         if (!result.ok) {
           setError(
             result.reason === "prf-unsupported"
-              ? "This device does not support secure biometric keys. Use your passcode instead."
-              : `Could not enable biometrics: ${result.reason}`,
+              ? strings.biometrics.noSecureKey
+              : strings.biometrics.notFinished,
           )
           return
         }
@@ -202,7 +202,7 @@ function BiometricView({ mode, onDone, onBack }) {
     <form onSubmit={submit} className="pc-form">
       <p className='pc-dialog__lede'>
         {mode === "enable"
-          ? "Enter your current passcode to enable biometric unlock."
+          ? strings.biometrics.enable
           : "Enter your current passcode to disable biometric unlock."}
       </p>
 
@@ -354,7 +354,7 @@ export default function PasscodeDialog({ startView = "settings", onClose }) {
 
   const [view, setView] = useState(startView)
   const [doneMessage, setDoneMessage] = useState("")
-  const [biometricAvailable, setBiometricAvailable] = useState(false)
+  const [biometricAvailable, setBiometricAvailable] = useState(true) // until the browser answers
   const [biometricEnabled, setBiometricEnabled] = useState(isBiometricEnabled)
 
   useEffect(() => {

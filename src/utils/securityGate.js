@@ -3,7 +3,8 @@
 // PIN and biometric are independent slots; both may be usable at once.
 // When neither is configured, the existing device-key fallback applies.
 
-import { Keystore, browserStorage, browserWebAuthn } from 'keystore-kit'
+import { Keystore, browserStorage } from 'keystore-kit'
+import { passkeys } from './passkeys'
 
 export const MIN_PASSCODE_LENGTH = 6
 export const MAX_PASSCODE_LENGTH = 12
@@ -94,7 +95,7 @@ function getKeystore() {
 
   let webauthn
   try {
-    webauthn = browserWebAuthn()
+    webauthn = passkeys()
   } catch {
     webauthn = undefined
   }
