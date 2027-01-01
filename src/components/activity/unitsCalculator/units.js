@@ -94,6 +94,10 @@ export function progressOn({ days, targets }, iso) {
 export const isMissed = (days, iso, today) =>
   iso < today && !isLogged(days[iso]) && Object.keys(days).some((logged) => logged < iso)
 
+/** The missed days from one day to another, oldest first. */
+export const missedIn = (days, from, to, today) =>
+  Array.from({ length: daysBetween(from, to) + 1 }, (_, i) => addDays(from, i)).filter((iso) => isMissed(days, iso, today))
+
 /** The last `length` days up to `today`, oldest first. */
 export function recentDays({ days, targets }, today, length) {
   return Array.from({ length }, (_, i) => {
@@ -123,7 +127,7 @@ export function recentWeeks({ days, targets }, today, most) {
     if (target.per === 'week') {
       const week = Array.from({ length: 7 }, (_, i) => addDays(from, i))
       const daysLogged = week.filter((day) => isLogged(days[day])).length
-      const daysMissed = week.filter((day) => isMissed(days, day, today)).length
+      const daysMissed = missedIn(days, from, to, today).length
       weeks.unshift({ from, to, units, target: target.units, daysLogged, daysMissed })
     }
     // Before this week, or before a daily target, which has no weeks.

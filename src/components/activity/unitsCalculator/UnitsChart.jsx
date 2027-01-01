@@ -1,13 +1,16 @@
 import { useState } from 'react'
 import PropTypes from 'prop-types'
 import { UNITS_STRINGS } from '@data/dataUnits'
+import DaySign from './DaySign'
 import { formatUnits, inWords, targetLabels } from './units'
 
 const TEXT = UNITS_STRINGS.chart
 
 /**
  * What someone logged, as bars, with the targets they set, as a line across each bar's column.
- * A day or week that was missed is hatched, so that it cannot be mistaken for one without alcohol.
+ * A ring marks 0 units. Hatching with a question mark is a day that was missed, so the two cannot be mistaken.
+ * A hollow bar is a day with units but no target, which only the taper plan points out.
+ * A week is hatched if any of its days were missed, because its total may be too low.
  */
 const UnitsChart = ({ items, title, hint, onOpen }) => {
   const [pointed, setPointed] = useState(null)
@@ -20,6 +23,7 @@ const UnitsChart = ({ items, title, hint, onOpen }) => {
       item.label,
       item.logged ? TEXT.actualIs(inWords(item.units)) : item.missed ? TEXT.missed : TEXT.notLogged,
       item.target !== null && TEXT.targetIs(inWords(item.target)),
+      item.isUntargeted && TEXT.untargeted,
       item.note,
     ]
       .filter(Boolean)
@@ -38,13 +42,20 @@ const UnitsChart = ({ items, title, hint, onOpen }) => {
             <button
               type='button'
               key={item.iso}
-              className={item.missed ? 'is-missing' : ''}
+              className={item.missed || item.isPartial ? 'is-missing' : ''}
               aria-label={describe(item)}
               onPointerEnter={() => setPointed(item.iso)}
               onFocus={() => setPointed(item.iso)}
               onBlur={() => setPointed(null)}
               onClick={() => onOpen(item.iso)}>
-              {item.logged && <span className='units__bar' style={{ height: height(item.units) }} />}
+              {item.units > 0 && (
+                <span
+                  className={'units__bar' + (item.isUntargeted ? ' units__bar--untargeted' : '')}
+                  style={{ height: height(item.units) }}
+                />
+              )}
+              {item.logged && item.units === 0 && <DaySign type='zero' />}
+              {item.missed && <DaySign type='missed' />}
               {item.target !== null && <span className='units__mark' style={{ bottom: height(item.target) }} />}
             </button>
           ))}
@@ -75,9 +86,24 @@ const UnitsChart = ({ items, title, hint, onOpen }) => {
             <i className='units__key units__key--mark' /> {TEXT.target}
           </span>
         )}
+        {items.some((item) => item.isUntargeted) && (
+          <span>
+            <DaySign type='untargeted' /> {TEXT.untargeted}
+          </span>
+        )}
+        {items.some((item) => item.logged && item.units === 0) && (
+          <span>
+            <DaySign type='zero' /> {TEXT.zero}
+          </span>
+        )}
         {items.some((item) => item.missed) && (
           <span>
-            <i className='units__key units__key--missing' /> {TEXT.missed}
+            <DaySign type='missed' /> {TEXT.missed}
+          </span>
+        )}
+        {items.some((item) => item.isPartial) && (
+          <span>
+            <i className='units__key units__key--missing' /> {TEXT.partial}
           </span>
         )}
       </p>
@@ -94,6 +120,8 @@ UnitsChart.propTypes = {
       units: PropTypes.number.isRequired,
       logged: PropTypes.bool.isRequired,
       missed: PropTypes.bool.isRequired,
+      isUntargeted: PropTypes.bool, // units, but no target to compare them with
+      isPartial: PropTypes.bool, // a week with missed days
       target: PropTypes.number,
       note: PropTypes.string,
     }),

@@ -211,6 +211,36 @@ test('the taper plan logs what someone drank, and compares it with daily and wee
   await expect(total(page)).toHaveText('2 units')
 })
 
+test('a day of 0 units and a missed day look different, and a missed day can be filled in', async ({ page }) => {
+  await openApp(page, '/units-calculator')
+  await openTab(page, 'tracker')
+  await expect(total(page)).toHaveText('No amount yet')
+  await logDrink(page, /^Single/)
+  for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Previous day' }).click()
+  await andSave(page, () => page.getByRole('button', { name: 'No alcohol this day' }).click())
+  await expect(total(page)).toHaveText('0 units')
+  await expect(total(page).locator('.units__sign--zero')).toBeVisible()
+
+  const chart = page.locator('.units__chart')
+  await expect(chart.locator('.units__sign--zero')).toHaveCount(1)
+  await expect(chart.locator('.units__sign--missed')).toHaveCount(2)
+  await expect(page.locator('.units__legend')).toHaveText(/0 units.*Missed/)
+  await page.getByRole('button', { name: 'Yesterday Missed, tap to fill in' }).click()
+  await expect(total(page)).toHaveText('?Missed')
+  await logDrink(page, /^Double/)
+  await expect(chart.locator('.units__sign--missed')).toHaveCount(1)
+
+  // A weekly total says that a day is missing, and leads to it.
+  await openPlanner(page)
+  await makePlan(page, { per: 'Week', amount: '9', reduceBy: '3', every: '1', goal: '3', from: await daysFromNow(page, -3) })
+  await expect(page.locator('.units__table')).toContainText('3May be too low')
+  await expect(page.locator('.units__legend')).toContainText('Has missed days')
+  await page.getByRole('button', { name: /^Fill in/ }).click()
+  await expect(total(page)).toHaveText('?Missed')
+  await page.getByRole('button', { name: 'Next day' }).click()
+  await expect(page.getByText('1 day was missed, so this total may be too low.')).toBeVisible()
+})
+
 test('on a preview, an empty log can be filled with test data and cleared again', async ({ page }) => {
   await openApp(page, '/units-calculator')
   const fill = page.getByRole('button', { name: 'Fill with test data' })
@@ -222,6 +252,17 @@ test('on a preview, an empty log can be filled with test data and cleared again'
   await page.getByRole('checkbox').check() // the warning still comes first
   await page.getByRole('button', { name: 'Continue' }).click()
   await expect(steps(page)).toHaveCount(6)
+  // Every kind of day is in it, and looks different in the graph and the table.
+  await page.getByRole('button', { name: '30 days' }).click()
+  await expect(page.locator('.units__legend')).toHaveText(/Actual.*Your target.*No daily target.*0 units.*Missed/)
+  for (const place of ['.units__chart .units__bar--untargeted', '.units__table .units__sign--untargeted']) {
+    await expect(page.locator(place).first()).toBeVisible()
+  }
+  for (const sign of ['zero', 'missed']) {
+    await expect(page.locator(`.units__chart .units__sign--${sign}`).first()).toBeVisible()
+    await expect(page.locator(`.units__table .units__sign--${sign}`).first()).toBeVisible()
+  }
+  await expect(page.locator('.units__table tr.is-missing')).toHaveCount(2)
   await page.getByRole('button', { name: 'Weeks' }).click()
   await expect(page.locator('.units__chart button')).toHaveCount(4)
   await andSave(page, () => page.getByRole('button', { name: 'Clear test data' }).click())

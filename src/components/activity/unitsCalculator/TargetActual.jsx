@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import PropTypes from 'prop-types'
 import { UNITS_STRINGS } from '@data/dataUnits'
+import DaySign from './DaySign'
 import UnitsChart from './UnitsChart'
-import { dayItems, dayMonth, formatUnits, recentDays, recentWeeks, targetOn } from './units'
+import { dayItems, dayMonth, formatUnits, missedIn, recentDays, recentWeeks, shortDate, targetOn } from './units'
 
 const { compare: TEXT, chart: CHART } = UNITS_STRINGS
 const WEEKS_SHOWN = 12
@@ -14,8 +15,31 @@ const weekItem = (week) => ({
   axis: dayMonth(week.from),
   logged: week.daysLogged > 0,
   missed: week.daysLogged === 0 && week.daysMissed > 0,
+  isPartial: week.daysLogged > 0 && week.daysMissed > 0,
   note: TEXT.daysLogged(week.daysLogged, week.daysMissed),
 })
+
+const dayItem = (day) => ({ ...day, isUntargeted: day.units > 0 && day.target === null })
+
+/** What was logged, with a way to fill in what was missed. */
+const Actual = ({ item, toFill, onDay }) => (
+  <>
+    {item.logged && item.units === 0 && <DaySign type='zero' />}
+    {item.isUntargeted && <DaySign type='untargeted' />}
+    {item.missed && <DaySign type='missed' />}
+    {item.logged ? formatUnits(item.units) : item.missed ? CHART.missed : CHART.notLogged}
+    {item.isPartial && <small>{TEXT.partial}</small>}
+    {toFill && (
+      <button
+        type='button'
+        className='units__fill'
+        aria-label={TEXT.fillLabel(shortDate(toFill))}
+        onClick={() => onDay(toFill)}>
+        {TEXT.fill}
+      </button>
+    )}
+  </>
+)
 
 /** Compares the log with the targets the person set. It shows their own figures and never comments on them. */
 const TargetActual = ({ units, today, onLog, onDay }) => {
@@ -26,7 +50,7 @@ const TargetActual = ({ units, today, onLog, onDay }) => {
   const [chosen, setChosen] = useState(first)
   const view = views.includes(chosen) ? chosen : first
   const isWeeks = view === 'weeks'
-  const items = isWeeks ? weeks.map(weekItem) : dayItems(recentDays(units, today, view))
+  const items = isWeeks ? weeks.map(weekItem) : dayItems(recentDays(units, today, view)).map(dayItem)
 
   return (
     <section className='units__compare' aria-labelledby='units-compare-title'>
@@ -73,19 +97,31 @@ const TargetActual = ({ units, today, onLog, onDay }) => {
         </thead>
         <tbody>
           {[...items].reverse().map((item) => (
-            <tr key={item.iso}>
+            <tr key={item.iso} className={item.missed ? 'is-missing' : ''}>
               <th scope='row'>
                 {item.label}
                 {item.note && <small>{item.note}</small>}
               </th>
               <td>{item.target === null ? TEXT.none : formatUnits(item.target)}</td>
-              <td>{item.logged ? formatUnits(item.units) : item.missed ? CHART.missed : CHART.notLogged}</td>
+              <td>
+                <Actual
+                  item={item}
+                  toFill={missedIn(units.days, item.iso, item.to ?? item.iso, today)[0]}
+                  onDay={onDay}
+                />
+              </td>
             </tr>
           ))}
         </tbody>
       </table>
     </section>
   )
+}
+
+Actual.propTypes = {
+  item: PropTypes.object.isRequired,
+  toFill: PropTypes.string, // the first missed day, if there is one
+  onDay: PropTypes.func.isRequired,
 }
 
 TargetActual.propTypes = {

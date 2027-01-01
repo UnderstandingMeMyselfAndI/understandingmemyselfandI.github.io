@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import PropTypes from 'prop-types'
 import { UNITS_STRINGS } from '@data/dataUnits'
+import DaySign from './DaySign'
 import UnitsChart from './UnitsChart'
 import { dayItems, formatUnits, inWords, recentDays, shortDate, summary } from './units'
 
@@ -60,12 +61,20 @@ const History = ({ units, today, onDay }) => {
           <ul className='units__list'>
             {[...recent]
               .reverse()
-              .filter((day) => day.logged)
+              .filter((day) => day.logged || day.missed)
               .map((day) => (
-                <li key={day.iso}>
+                <li key={day.iso} className={day.missed ? 'is-missing' : ''}>
                   <button type='button' onClick={() => onDay(day.iso)}>
                     <span>{shortDate(day.iso)}</span>
-                    <strong>{inWords(day.units)}</strong>
+                    {day.missed ? (
+                      <span className='units__fill'>
+                        <DaySign type='missed' /> {TEXT.missedDay}
+                      </span>
+                    ) : (
+                      <strong>
+                        {day.units === 0 && <DaySign type='zero' />} {inWords(day.units)}
+                      </strong>
+                    )}
                   </button>
                 </li>
               ))}
