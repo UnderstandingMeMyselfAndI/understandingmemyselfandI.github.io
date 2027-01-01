@@ -1,7 +1,7 @@
 // The sums behind the Units Calculator, tracker and taper planner. It only adds up and compares with the person's own targets.
 // It must never work out or suggest a target.
 
-import { fromIsoDate, toIsoDate } from '@utils/formatSmallWinDate'
+import { formatSmallWinDate, fromIsoDate, toIsoDate } from '@utils/formatSmallWinDate'
 
 /** UK units: volume in ml x ABV % / 1000. */
 export const unitsIn = ({ volume, abv, count = 1 }) => (volume * abv * count) / 1000
@@ -22,6 +22,12 @@ export const daysBetween = (from, to) => dayNumber(to) - dayNumber(from)
 /** A date that cannot be mistaken, without "Today" or "Mon". */
 export const plainDate = (iso) =>
   fromIsoDate(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })
+
+/** Such as Today, Yesterday, Mon or 11 Jan. */
+export const shortDate = (iso) => formatSmallWinDate(iso, new Date(), true)
+
+/** Such as 11 Jan. */
+export const dayMonth = (iso) => fromIsoDate(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })
 
 /** Reads what someone typed, also with a decimal comma. Returns null if it is not a number. */
 export function readNumber(text) {
@@ -80,6 +86,10 @@ export function progressOn({ days, targets }, iso) {
   return { target, from, to, units, isAbove: units > target.units + 1e-9 }
 }
 
+/** Nothing logged on a day that is over, since the person's first entry. Earlier days and today do not count. */
+export const isMissed = (days, iso, today) =>
+  iso < today && !isLogged(days[iso]) && Object.keys(days).some((logged) => logged < iso)
+
 /** The last `length` days up to `today`, oldest first. */
 export function recentDays({ days, targets }, today, length) {
   return Array.from({ length }, (_, i) => {
@@ -88,16 +98,71 @@ export function recentDays({ days, targets }, today, length) {
     return {
       iso,
       logged: isLogged(days[iso]),
+      missed: isMissed(days, iso, today),
       units: dayUnits(days[iso]),
       target: target?.per === 'day' ? target.units : null,
     }
   })
 }
 
+/** Days from recentDays(), as the chart and the table show them. */
+export const dayItems = (recent) => recent.map((day) => ({ ...day, label: shortDate(day.iso), axis: shortDate(day.iso) }))
+
+/** The last weeks that had a weekly target, oldest first. Each counts seven days from the target's start. */
+export function recentWeeks({ days, targets }, today, most) {
+  const weeks = []
+  let iso = today
+  while (weeks.length < most) {
+    const progress = progressOn({ days, targets }, iso)
+    if (!progress) break
+    const { target, from, to, units } = progress
+    if (target.per === 'week') {
+      const week = Array.from({ length: 7 }, (_, i) => addDays(from, i))
+      const daysLogged = week.filter((day) => isLogged(days[day])).length
+      const daysMissed = week.filter((day) => isMissed(days, day, today)).length
+      weeks.unshift({ from, to, units, target: target.units, daysLogged, daysMissed })
+    }
+    // Before this week, or before a daily target, which has no weeks.
+    iso = addDays(target.per === 'week' ? from : target.from, -1)
+  }
+  return weeks
+}
+
+// The chart on the narrowest phone, in pixels. On a wider screen the labels only get further apart.
+const CHART = { width: 210, height: 160 }
+const LABEL_HEIGHT = 16
+const LABEL_OFFSETS = [3, -LABEL_HEIGHT - 3, LABEL_HEIGHT + 4, -2 * LABEL_HEIGHT - 4] // above or below the line
+
+/**
+ * Where to write the value of each target: where it starts, just above its line, or moved when that would
+ * cover another label. One with no free place is left out. Its value is still in the text and the table.
+ */
+export function targetLabels(items, highest) {
+  const labels = []
+  items.forEach(({ iso, target }, i) => {
+    if (target === null || target === items[i - 1]?.target) return
+    const text = formatUnits(target)
+    const width = text.length * 8 + 6
+    const x = Math.min((i / items.length) * CHART.width, CHART.width - width)
+    const line = (target / highest) * CHART.height
+    const offset = LABEL_OFFSETS.find((candidate) => {
+      const y = line + candidate
+      const isFree = labels.every(
+        (other) => x >= other.x + other.width || x + width <= other.x || Math.abs(y - other.y) >= LABEL_HEIGHT,
+      )
+      return y >= 0 && y <= CHART.height + 4 && isFree
+    })
+    if (offset === undefined) return
+    labels.push({ iso, text, width, offset, x, y: line + offset, start: i / items.length, height: target / highest })
+  })
+  return labels
+}
+
 export function summary(recent) {
   const logged = recent.filter((day) => day.logged)
   return {
     logged: logged.length,
+    missed: recent.filter((day) => day.missed).length,
     alcoholFree: logged.filter((day) => day.units === 0).length,
     average: logged.length ? logged.reduce((sum, day) => sum + day.units, 0) / logged.length : null,
   }

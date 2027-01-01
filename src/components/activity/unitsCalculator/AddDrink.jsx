@@ -134,7 +134,7 @@ DrinkButton.propTypes = { drink: drinkShape.isRequired, onAdd: PropTypes.func.is
 AddDrink.propTypes = {
   custom: PropTypes.arrayOf(drinkShape).isRequired,
   onAdd: PropTypes.func.isRequired,
-  onRemember: PropTypes.func, // only the tracker keeps drinks,
+  onRemember: PropTypes.func, // left out in the calculator, which keeps nothing,
   onForget: PropTypes.func.isRequired,
   onClose: PropTypes.func.isRequired,
 }

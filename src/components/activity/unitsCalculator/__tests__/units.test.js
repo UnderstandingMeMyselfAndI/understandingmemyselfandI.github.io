@@ -7,7 +7,9 @@ import {
   progressOn,
   readNumber,
   recentDays,
+  recentWeeks,
   summary,
+  targetLabels,
   targetOn,
   unitsIn,
   withCount,
@@ -15,6 +17,8 @@ import {
   withDrink,
   withDrinks,
 } from '../units'
+import { hasTestData } from '../hasTestData'
+import { testData } from '../testData'
 
 const PINT = { label: 'Pint', type: 'beer', volume: 568, abv: 5 }
 const SINGLE = { label: 'Single', type: 'spirits', volume: 25, abv: 40 }
@@ -56,9 +60,17 @@ describe('the log', () => {
     const days = { '2027-01-01': singles(4), '2026-12-31': { drinks: [], none: true } }
     const recent = recentDays({ days, targets: [] }, '2027-01-01', 7)
     expect(recent[0].iso).toBe('2026-12-26')
-    expect(summary(recent)).toEqual({ logged: 2, alcoholFree: 1, average: 2 })
+    expect(summary(recent)).toEqual({ logged: 2, missed: 0, alcoholFree: 1, average: 2 })
     expect(summary([]).average).toBeNull()
   })
+})
+
+it('counts missed days after the first entry, without today, and keeps them out of the average', () => {
+  const days = { '2026-12-29': singles(4), '2026-12-31': singles(2) }
+  const recent = recentDays({ days, targets: [] }, '2027-01-01', 7)
+  expect(recent.filter((day) => day.missed).map((day) => day.iso)).toEqual(['2026-12-30'])
+  expect(summary(recent)).toEqual({ logged: 2, missed: 1, alcoholFree: 0, average: 3 })
+  expect(summary(recentDays({ days: {}, targets: [] }, '2027-01-01', 7)).missed).toBe(0)
 })
 
 describe('targets', () => {
@@ -89,5 +101,68 @@ describe('targets', () => {
     const first = { from: '2027-01-05', to: '2027-01-11', units: 2, isAbove: false }
     expect(progressOn({ days, targets }, '2027-01-08')).toMatchObject(first)
     expect(progressOn({ days, targets }, '2027-01-12')).toMatchObject({ from: '2027-01-12', units: 7, isAbove: true })
+  })
+
+  it('weeks to compare say how many of their days were logged, and skip daily targets', () => {
+    const plan = [...targets, { id: 'c', from: '2026-12-20', units: 9, per: 'week' }]
+    const days = { '2026-12-21': singles(2), '2027-01-05': { drinks: [], none: true }, '2027-01-12': singles(1) }
+    expect(recentWeeks({ days, targets: plan }, '2027-01-13', 12)).toEqual([
+      { from: '2026-12-20', to: '2026-12-26', units: 2, target: 9, daysLogged: 1, daysMissed: 5 },
+      { from: '2026-12-27', to: '2027-01-02', units: 0, target: 9, daysLogged: 0, daysMissed: 7 },
+      { from: '2027-01-05', to: '2027-01-11', units: 0, target: 3, daysLogged: 1, daysMissed: 6 },
+      { from: '2027-01-12', to: '2027-01-18', units: 1, target: 3, daysLogged: 1, daysMissed: 0 },
+    ])
+    expect(recentWeeks({ days, targets: plan }, '2027-01-13', 2)).toHaveLength(2)
+    expect(recentWeeks({ days, targets: [] }, '2027-01-13', 12)).toEqual([])
+  })
+})
+
+describe('target values on a chart', () => {
+  const chart = (targets) => targets.map((target, i) => ({ iso: String(i), target }))
+
+  it('are written where each target starts', () => {
+    const labels = targetLabels(chart([null, 7, 7, 7, 6, 6, 6]), 10)
+    expect(labels.map(({ iso, text }) => [iso, text])).toEqual([
+      ['1', '7'],
+      ['4', '6'],
+    ])
+  })
+
+  it('never cover each other, also when a target changes every day', () => {
+    for (const length of [7, 12, 30]) {
+      const labels = targetLabels(chart(Array.from({ length }, (_, i) => 41.5 - i)), 45)
+      expect(labels.length).toBeGreaterThan(5)
+      for (const a of labels) {
+        for (const b of labels) {
+          if (a === b) continue
+          const isApart = a.x + a.width <= b.x || b.x + b.width <= a.x || Math.abs(a.y - b.y) >= 16
+          expect(isApart, `${a.text} and ${b.text}`).toBe(true)
+        }
+      }
+    }
+  })
+})
+
+describe('test data', () => {
+  it('is offered on previews and never on the live app', () => {
+    const live = ['app.ummi.now', 'www.ummi.now', 'ummi.now', 'ummi-app.brendan-oliver.workers.dev', 'localhost.ummi.now']
+    expect(live.filter(hasTestData)).toEqual([])
+    const previews = ['5935a42d-ummi-app.brendan-oliver.workers.dev', 'localhost']
+    expect(previews.filter(hasTestData)).toEqual(previews)
+  })
+
+  it('covers every case the charts can show', () => {
+    const units = testData('2027-01-01')
+    const recent = recentDays(units, '2027-01-01', 21)
+    const logged = recent.filter((day) => day.logged)
+    expect(recent.some((day) => !day.logged)).toBe(true)
+    expect(logged.some((day) => day.units === 0)).toBe(true)
+    expect(logged.some((day) => day.units > day.target)).toBe(true)
+    expect(logged.some((day) => day.units > 0 && day.units < day.target)).toBe(true)
+    expect(logged.some((day) => day.units === day.target)).toBe(true)
+    const weeks = recentWeeks(units, '2027-01-01', 12)
+    expect(weeks).toHaveLength(4)
+    expect(new Set(weeks.map((week) => week.units > week.target)).size).toBe(2)
+    expect(units.warningAgreedAt).toBeNull()
   })
 })

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import useAppStore from '@store/useAppStore'
 import ActivityHeader from '@ui/activityHeader/ActivityHeader'
 import { UNITS_STRINGS } from '@data/dataUnits'
@@ -11,6 +11,8 @@ import Calculator from './Calculator'
 import DayLog from './DayLog'
 import History from './History'
 import TaperPlan from './TaperPlan'
+import TestData from './TestData'
+import { hasTestData } from './hasTestData'
 import { withCount, withDay, withDrink, withDrinks } from './units'
 import './unitsCalculator.scss'
 
@@ -30,6 +32,7 @@ const UnitsCalculator = () => {
   const [adding, setAdding] = useState(false)
   const latest = useRef(null)
   const scroller = useRef(null)
+  const scrolledTo = useRef(0) // where to go back to after adding a drink
 
   const today = todayIso()
   const day = chosenDay ?? today
@@ -58,11 +61,21 @@ const UnitsCalculator = () => {
       .catch(() => setSaveFailed(true))
   }
 
-  const setDay = (change) => update(({ days }) => ({ days: withDay(days, day, change(days[day])) }))
+  const setDay = (change, iso = day) => update(({ days }) => ({ days: withDay(days, iso, change(days[iso])) }))
+
+  useLayoutEffect(() => {
+    scroller.current.scrollTop = adding ? 0 : scrolledTo.current
+  }, [adding])
+
+  const startAdding = () => {
+    scrolledTo.current = scroller.current.scrollTop
+    setAdding(true)
+  }
 
   const addDrink = (drink, count) => {
     if (tab === 'calculator') setSum((drinks) => withDrink({ drinks }, drink, count).drinks)
-    else setDay((current) => withDrink(current, drink, count))
+    // The taper plan logs for today, whichever day the tracker was left on.
+    else setDay((current) => withDrink(current, drink, count), tab === 'plan' ? today : day)
     setAdding(false)
     offerSecurity()
   }
@@ -98,7 +111,7 @@ const UnitsCalculator = () => {
           <AddDrink
             custom={units?.custom ?? []}
             onAdd={addDrink}
-            onRemember={tab === 'tracker' ? (drink) => update(({ custom }) => ({ custom: [...custom, drink] })) : undefined}
+            onRemember={tab !== 'calculator' ? (drink) => update(({ custom }) => ({ custom: [...custom, drink] })) : undefined}
             onForget={(drink) => update(({ custom }) => ({ custom: custom.filter((other) => other.id !== drink.id) }))}
             onClose={() => setAdding(false)}
           />
@@ -120,12 +133,15 @@ const UnitsCalculator = () => {
                 </button>
               ))}
             </div>
+            {tab !== 'calculator' && status === 'ready' && hasTestData() && (
+              <TestData units={units} today={today} onChange={update} />
+            )}
             <div className='units__panel' id='units-panel' role='tabpanel' aria-labelledby={`units-tab-${tab}`}>
               {tab === 'calculator' && (
                 <Calculator
                   drinks={sum}
                   onCount={(id, count) => setSum((drinks) => withCount({ drinks }, id, count).drinks)}
-                  onAdd={() => setAdding(true)}
+                  onAdd={startAdding}
                   onClear={() => setSum([])}
                   onLog={status === 'ready' ? logSum : undefined}
                 />
@@ -138,7 +154,7 @@ const UnitsCalculator = () => {
                   today={today}
                   onDay={openDay}
                   onChange={setDay}
-                  onAdd={() => setAdding(true)}
+                  onAdd={startAdding}
                 />
               )}
               {tab === 'tracker' && status === 'ready' && <History units={units} today={today} onDay={openDay} />}
@@ -146,6 +162,8 @@ const UnitsCalculator = () => {
                 <TaperPlan
                   units={units}
                   today={today}
+                  onLog={startAdding}
+                  onDay={openDay}
                   onAgree={() => update(() => ({ warningAgreedAt: new Date().toISOString() }))}
                   onTargets={(change) => {
                     update(({ targets }) => ({ targets: change(targets) }))

@@ -3,6 +3,7 @@ import PropTypes from 'prop-types'
 import IconCautionTriangle from '@icons/IconCautionTriangle'
 import HelpLinks from '@components/sos/HelpLinks'
 import Dialog from '@ui/dialog/Dialog'
+import TargetActual from './TargetActual'
 import { UNITS_STRINGS } from '@data/dataUnits'
 import { URGENT_LINKS } from '@data/helpLinks'
 import { inWords, plainDate, readNumber, sortTargets, targetOn } from './units'
@@ -70,7 +71,7 @@ const TargetForm = ({ target, taken, onSave, onCancel }) => {
       <h3>{target ? TEXT.edit : TEXT.add}</h3>
       <p className='units__reminder'>{TEXT.reminder}</p>
       <label>
-        {TEXT.amount}
+        {TEXT.amount[form.per]}
         <input type='text' name='units' inputMode='decimal' autoComplete='off' value={form.units} onChange={handleChange} />
       </label>
       <fieldset>
@@ -102,7 +103,7 @@ const TargetForm = ({ target, taken, onSave, onCancel }) => {
   )
 }
 
-const TaperPlan = ({ units, today, onAgree, onTargets }) => {
+const TaperPlan = ({ units, today, onAgree, onTargets, onLog, onDay }) => {
   const [editing, setEditing] = useState(null) // a target's id, or 'new'
   const [deleting, setDeleting] = useState(null)
 
@@ -182,6 +183,7 @@ const TaperPlan = ({ units, today, onAgree, onTargets }) => {
         </button>
       )}
       {targets.length > 0 && <p className='units__quiet'>{TEXT.until}</p>}
+      {targets.length > 0 && <TargetActual units={units} today={today} onLog={onLog} onDay={onDay} />}
       <Emergency />
       {deleting && (
         <Dialog
@@ -214,6 +216,8 @@ TaperPlan.propTypes = {
   today: PropTypes.string.isRequired,
   onAgree: PropTypes.func.isRequired,
   onTargets: PropTypes.func.isRequired,
+  onLog: PropTypes.func.isRequired,
+  onDay: PropTypes.func.isRequired,
 }
 
 export default TaperPlan
