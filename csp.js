@@ -14,8 +14,6 @@ import path from "node:path"
 const HEADER = "Content-Security-Policy-Report-Only"
 
 const UMAMI = "https://gateway.umami.is"
-// "Check for updates" under More.
-const VERSION = "https://ummi.now"
 const NEWSLETTER = "https://d44b221a.sibforms.com"
 const YOUTUBE_IMAGES = "https://i.ytimg.com"
 
@@ -26,7 +24,7 @@ const getPolicy = (scriptHashes) => ({
   "style-src": ["'self'", "'unsafe-inline'"],
   "img-src": ["'self'", "data:", YOUTUBE_IMAGES],
   // The service worker fetches the YouTube pictures too, and that counts as a connection.
-  "connect-src": ["'self'", UMAMI, VERSION, NEWSLETTER, YOUTUBE_IMAGES],
+  "connect-src": ["'self'", UMAMI, NEWSLETTER, YOUTUBE_IMAGES],
   "frame-src": ["https://www.youtube-nocookie.com"],
   "object-src": ["'none'"],
   "base-uri": ["'self'"],
