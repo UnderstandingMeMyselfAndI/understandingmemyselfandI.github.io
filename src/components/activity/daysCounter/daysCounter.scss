@@ -223,6 +223,8 @@
   &__empty-add {
     margin-top: 1rem;
     font-size: variables.$med_size;
+    font-weight: 700;
+    font-variation-settings: "wght" 700;
   }
 
   &__empty-icon {
@@ -737,6 +739,14 @@
   &__add-another-btn:hover {
     box-shadow: var(--text-shadow-dark);
     background-color: var(--surface-secondary);
+  }
+
+  // Only for a real pointer. On a phone, hover would leave the button orange after a tap.
+  @media (hover: hover) {
+    html[data-theme="full-colour"] body &__add-another-btn:hover {
+      background-color: var(--accent);
+      color: var(--on-accent);
+    }
   }
 
   &__note-container {
