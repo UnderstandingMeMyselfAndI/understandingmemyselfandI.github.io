@@ -223,7 +223,7 @@ async function addFingerprintReader(page, { hasPrf = true, atSetup } = {}) {
 }
 
 async function turnOnBiometrics(page) {
-  await moreTile(page, 'Passcode').click()
+  await moreTile(page, 'Secure').click()
   await page.getByRole('button', { name: /^Biometrics/ }).click()
   await page.getByLabel('Current passcode', { exact: true }).fill(PASSCODE)
   await page.getByRole('button', { name: 'Enable', exact: true }).click()
@@ -270,7 +270,7 @@ test('turning biometrics on again uses the passkey the phone has, or makes one i
   const enabled = page.getByText('Biometric unlock is enabled.')
   const close = () => page.locator('.pc-dialog__actions').getByRole('button', { name: 'Close' }).click()
   const turnOff = async () => {
-    await moreTile(page, 'Passcode').click()
+    await moreTile(page, 'Secure').click()
     await page.getByRole('button', { name: /^Disable biometrics/ }).click()
     await page.getByLabel('Current passcode', { exact: true }).fill(PASSCODE)
     await page.getByRole('button', { name: 'Disable', exact: true }).click()
