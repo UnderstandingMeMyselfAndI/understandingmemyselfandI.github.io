@@ -154,9 +154,11 @@ for (const [width, height] of [[320, 480], [360, 640], [414, 896], [1280, 800]])
     await openApp(page, '/more')
     await setPasscode(page)
     await page.reload()
-    for (const name of ['7', 'Delete last digit', '3', 'Help']) {
-      const key = await page.getByRole('button', { name, exact: true }).boundingBox()
-      expect(key.width).toBeGreaterThan(key.height)
+    for (const name of ['Help', 'Show passcode', 'Delete last digit', 'Clear', '7', '3', '0', 'Unlock']) {
+      const button = page.getByRole('button', { name, exact: true })
+      const key = await button.boundingBox()
+      // The small symbols above the keys are square.
+      if (await button.evaluate((el) => el.matches('.lock__key'))) expect(key.width).toBeGreaterThan(key.height)
       expect(key.height).toBeGreaterThanOrEqual(44)
       expect(key.x + key.width).toBeLessThanOrEqual(width)
       expect(key.y + key.height).toBeLessThanOrEqual(height)
@@ -164,6 +166,30 @@ for (const [width, height] of [[320, 480], [360, 640], [414, 896], [1280, 800]])
     await expect(page.getByRole('button', { name: 'Show passcode' })).toBeInViewport({ ratio: 1 })
   })
 }
+
+test('the keys are where a phone calculator has them', async ({ page }) => {
+  await openApp(page, '/more')
+  await setPasscode(page)
+  await page.reload()
+  const at = (name) => page.getByRole('button', { name, exact: true }).boundingBox()
+  await expect(page.getByRole('button', { name: 'Unlock', exact: true })).toBeVisible()
+
+  const rows = [['7', '8', '9'], ['4', '5', '6'], ['1', '2', '3']]
+  let above = await at('Clear')
+  for (const row of rows) {
+    const [left, middle, right] = [await at(row[0]), await at(row[1]), await at(row[2])]
+    expect(left.y).toBeGreaterThan(above.y)
+    expect([middle.y, right.y]).toEqual([left.y, left.y])
+    expect(middle.x).toBeGreaterThan(left.x)
+    expect(right.x).toBeGreaterThan(middle.x)
+    above = left
+  }
+  const [two, zero, equals] = [await at('2'), await at('0'), await at('Unlock')]
+  expect(zero.x).toBe(two.x)
+  expect(zero.y).toBeGreaterThan(two.y)
+  expect([equals.y, equals.width, equals.height]).toEqual([zero.y, zero.width, zero.height])
+  expect(equals.x).toBeGreaterThan((await at('3')).x)
+})
 
 test('the Ummi logo plays after the right passcode and never before, and a tap skips it', async ({ page }) => {
   await openApp(page, '/more')
