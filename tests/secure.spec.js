@@ -31,10 +31,29 @@ const GIVING = {
     await page.getByLabel('Phone number').fill('07700900123')
     await page.getByRole('button', { name: 'Save', exact: true }).click()
   },
+  'a quiz score': (page) => playQuiz(page, { record: true }),
+  'a drink': async (page) => {
+    await page.goto('/units-calculator')
+    await page.getByRole('button', { name: 'Add Custom Drink' }).click()
+  },
+}
+
+/** Plays a whole quiz with "Record my scores" on or off. */
+async function playQuiz(page, { record }) {
+  await page.goto('/recovery-quiz')
+  await page.getByLabel('Record my scores').setChecked(record)
+  await page.getByRole('button', { name: 'Start Quiz' }).click()
+  for (let i = 0; i < 15; i++) {
+    await expect(page.getByText(`${i + 1} of 15`)).toBeVisible()
+    await page.locator('.answers-form label').first().click()
+    await page.getByRole('button', { name: 'Submit' }).click()
+    await page.getByRole('button', { name: 'Next' }).click()
+  }
+  await expect(page.getByText('Final Results')).toBeVisible()
 }
 
 for (const [what, give] of Object.entries(GIVING)) {
-  test(`after ${what} is saved, Ummi offers once to lock itself`, async ({ page }) => {
+  test(`after ${what} is added, Ummi offers once to lock itself`, async ({ page }) => {
     await openApp(page, '/more', { offered: false })
     await give(page)
     await expect(offer(page)).toBeVisible()
@@ -48,6 +67,31 @@ for (const [what, give] of Object.entries(GIVING)) {
     await expect(offer(page)).toBeHidden()
   })
 }
+
+test('a quiz score that is not recorded brings up no offer, and none is ever sent to analytics', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.sent = []
+    Object.defineProperty(window, 'gtag', { get: () => (...args) => window.sent.push(args), set: () => {} })
+  })
+  await openApp(page, '/recovery-quiz', { offered: false })
+  await playQuiz(page, { record: false })
+  await page.waitForTimeout(QUIET_MS)
+  await expect(offer(page)).toBeHidden()
+
+  await playQuiz(page, { record: true })
+  const completed = () => page.evaluate(() => window.sent.filter(([, name]) => name === 'quiz_complete'))
+  await expect.poll(completed).toHaveLength(1)
+  expect(Object.keys((await completed())[0][2]).sort()).toEqual(['level', 'total_questions'])
+})
+
+test('recorded quiz scores are encrypted, and still there after closing the app', async ({ page }) => {
+  await openApp(page, '/recovery-quiz')
+  await playQuiz(page, { record: true })
+  expect(await page.evaluate(() => localStorage.getItem('ummi-quiz'))).toBeNull()
+  await page.reload()
+  await page.getByRole('button', { name: 'Stats' }).click()
+  await expect(page.getByRole('heading', { name: 'Your Progress' })).toBeVisible()
+})
 
 test('the offer waits while someone is still typing', async ({ page }) => {
   await openApp(page, '/book-of-small-wins', { offered: false })

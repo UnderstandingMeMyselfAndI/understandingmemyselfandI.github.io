@@ -30,7 +30,7 @@ const Quiz = () => {
   const [started, setStarted] = useState(false)
   const [view, setView] = useState("start") // 'start', 'question', 'stats'
   const [currentLevel, setCurrentLevel] = useState(null)
-  const { incrementPlayCount, getPlayCount, saveScore, addToHistory, optIn } = useQuizStore()
+  const { hydrate, incrementPlayCount, recordGame, optIn } = useQuizStore()
   const [currentIndex, setCurrentIndex] = useState(0)
   const [score, setScore] = useState(0)
   const [totalAnswered, setTotalAnswered] = useState(0)
@@ -40,6 +40,8 @@ const Quiz = () => {
   // const isModal = useAppStore((s) => s.isModal)
   // const strings = activityStringsByName[name]
   // const { activity } = useAppStore(useShallow((state) => ({ activity: state.activity })))
+
+  useEffect(() => void hydrate(), [hydrate])
 
   const totalQuestions = activeQuestions.length
 
@@ -118,23 +120,19 @@ const Quiz = () => {
   // Immediate save on completion
   useEffect(() => {
     if (isComplete && currentLevel) {
-      // Record completion event
+      // Scores are personal, so they never go to analytics.
       trackEvent(
         "quiz_complete",
         {
           level: currentLevel,
-          score,
           total_questions: totalQuestions,
-          accuracy: totalQuestions > 0 ? Math.round((score / totalQuestions) * 100) : 0,
-          play_number: getPlayCount() + 1,
         },
         optIn,
       )
 
       // Save to history/scores if opted in
       if (optIn) {
-        saveScore(currentLevel, score)
-        addToHistory({
+        recordGame({
           level: currentLevel,
           score,
           total: totalQuestions,
@@ -142,7 +140,7 @@ const Quiz = () => {
         })
       }
     }
-  }, [isComplete, addToHistory, currentLevel, getPlayCount, optIn, saveScore, score, totalQuestions])
+  }, [isComplete, currentLevel, optIn, recordGame, score, totalQuestions])
 
   const handleClose = () => {
     resetQuiz()

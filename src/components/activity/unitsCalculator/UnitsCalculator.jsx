@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import useAppStore from '@store/useAppStore'
+import { offerSecurity } from '@utils/securityOffer'
 import ActivityHeader from '@ui/activityHeader/ActivityHeader'
 import parse from 'html-react-parser'
 import DOMPurify from 'dompurify'
@@ -99,6 +100,7 @@ const UnitsCalculator = () => {
   }
 
   const addDrink = (preset, countToAdd = 1) => {
+    offerSecurity()
     const existingDrink = drinks.find(
       (d) => d.label === preset.label && d.volume === preset.volume && d.abv === preset.abv,
     )
