@@ -6,6 +6,8 @@ import parse from "html-react-parser"
 import DOMPurify from "dompurify"
 import { prefetchActivity } from "@activity/activityLoaders"
 import ToolViews from "./ToolViews"
+import TourBtn from "@buttons/tour/TourBtn"
+import { TOOLS_ID } from "@data/screens"
 import toolsData from "@data/tools.js"
 import { strings } from "@data/config.js"
 import "./tools.scss"
@@ -19,6 +21,7 @@ const Tools = () => {
   const filterTools = usePrivateStore((s) => s.filterTools && s.yourToolsEnabled && s.userToolIDs.length > 0)
   const getActiveToolIDs = usePrivateStore((s) => s.getActiveToolIDs)
   const setActivity = useAppStore((s) => s.setActivity)
+  const quickExitEnabled = useAppStore((s) => s.quickExitEnabled)
   const setAcronymID = useAppStore((s) => s.setAcronymID)
 
   const content = strings.activity.find((a) => a.name === component_name) || null
@@ -63,6 +66,8 @@ const Tools = () => {
               <h2 className={filterTools ? "your-tools" : ""}>{filterTools ? strings.home.views.mine : content?.title}</h2>
               <div className='tools__intro'>{content?.introduction}</div>
             </div>
+            <TourBtn id={TOOLS_ID} />
+            {quickExitEnabled && <span className='tools__quick-exit-space' />}
           </header>
           {yourToolsEnabled && <ToolViews showingMine={filterTools} />}
           <div className='tools-wrapper'>

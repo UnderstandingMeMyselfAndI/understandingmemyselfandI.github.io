@@ -301,6 +301,20 @@ body .main section.activity.activity-peng-game {
     background: transparent;
 }
 
+// Leaves room for the title beside the other buttons in the title bar.
+.activity-peng-game .activity-header .settings-button {
+    flex: 0 0 44px;
+    width: 44px;
+    min-width: 0;
+    height: 48px;
+    padding: 0;
+    outline: none;
+
+    &:focus-visible {
+        outline: 2px solid var(--primary);
+    }
+}
+
 /* Modal styles */
 .activity-peng-game .modal-overlay {
     position: fixed;

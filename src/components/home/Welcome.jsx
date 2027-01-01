@@ -2,9 +2,10 @@ import PropTypes from "prop-types"
 import useAppStore from "@store/useAppStore"
 import SeeTools from "./SeeTools"
 import { strings } from "@data/config"
+import { QUICK_TOUR } from "@data/screens"
 
 const Welcome = ({ onSeeTools, showToolsLink }) => {
-  const setTourOpen = useAppStore((s) => s.setTourOpen)
+  const setTour = useAppStore((s) => s.setTour)
   const { title, intro, points } = strings.home.welcome
 
   return (
@@ -21,7 +22,7 @@ const Welcome = ({ onSeeTools, showToolsLink }) => {
       </ul>
       {showToolsLink && (
         <>
-          <button type='button' className='btn' onClick={() => setTourOpen(true)}>
+          <button type='button' className='btn' onClick={() => setTour(QUICK_TOUR)}>
             {strings.home.takeTour}
           </button>
           <SeeTools onClick={onSeeTools} />

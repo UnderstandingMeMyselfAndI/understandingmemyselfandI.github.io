@@ -1,7 +1,7 @@
 .tour {
   position: fixed;
   inset: 0;
-  z-index: 156000; // above the quick exit button, which the tour points at
+  z-index: 10000000; // above every feature, Peng included, and below the quick exit button, so that always works
   overflow: hidden;
 
   &__spotlight {
@@ -10,6 +10,14 @@
     outline: 2px solid var(--accent);
     box-shadow: 0 0 0 200vmax var(--tour-shade, rgba(10, 8, 25, 0.75));
     transition: all 0.25s ease;
+
+    // Nothing to point at, so the whole screen is shaded.
+    &--none {
+      top: 50%;
+      left: 50%;
+      outline: none;
+      transition: none;
+    }
   }
 
   &__card {
@@ -30,6 +38,12 @@
     &--top {
       top: calc(4.5rem + env(safe-area-inset-top)); // below the quick exit button
       bottom: auto;
+    }
+
+    &--middle {
+      top: 50%;
+      bottom: auto;
+      transform: translate(-50%, -50%);
     }
 
     h2 {

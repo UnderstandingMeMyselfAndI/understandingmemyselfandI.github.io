@@ -13,6 +13,29 @@
     color: var(--on-secondary);
   }
 
+  &__title-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    h1 {
+      flex: 1;
+      min-width: 0;
+      margin: 0;
+    }
+  }
+
+  // Level with the quick exit button, which is higher than the title.
+  .tour-btn {
+    margin-top: calc(12px - 1.25rem);
+    align-self: flex-start;
+  }
+
+  // The quick exit button is fixed at the top right of the window.
+  &__quick-exit-space {
+    flex: 0 0 calc(60px - var(--gutters));
+  }
+
   h2 {
     margin: 0 0 0.75rem;
     font-size: 1.35rem;
@@ -25,7 +48,7 @@
 .sos__section {
   margin-top: 2rem;
 
-  h1 + & {
+  .sos__title-bar + & {
     margin-top: 1rem;
   }
 }
