@@ -57,18 +57,11 @@ const AcronymExplained = () => {
     setActivity(cameFromSos ? SOS_ID : TOOLS_ID)
   }
 
-  const smoothScrollToVideo = (e) => {
-    e.preventDefault()
-    const element = document.getElementById("videos")
-    console.log("videos ", element)
-    element?.scrollIntoView({ block: "end", behavior: "smooth" })
-  }
+  const scrollContentTo = (top) => contentRef.current?.scrollTo({ top, behavior: "smooth" })
 
-  const smoothToAccronym = (e) => {
-    e.preventDefault()
-    console.log("smoothToAccronym ", contentRef)
-    contentRef.current?.scrollTo({ top: 0, left: 0, behavior: "smooth" })
-  }
+  const handleVideosClick = () => scrollContentTo(document.getElementById("videos")?.offsetTop ?? 0)
+
+  const handleInfoClick = () => scrollContentTo(0)
 
   const isAcronym = acronymData?.toolFieldGroup?.isAcronym
   const titleBare = acronymData?.title?.replaceAll(".", "")
@@ -198,13 +191,13 @@ const AcronymExplained = () => {
         <div className={`${name}__actions`}>
           <ButtonToolbox id={acronymData?.id} classes={[`${name}__btn`]} />
           {acronymData?.toolFieldGroup?.videosField?.nodes.length > 0 && (
-            <button onClick={smoothScrollToVideo} className={`${name}__btn`}>
+            <button onClick={handleVideosClick} className={`${name}__btn`}>
               <IconVideoLibrary />
               <div>Videos</div>
             </button>
           )}
           {/* {acronymData?.toolFieldGroup?.videosField?.nodes.length > 0 && ( */}
-          <button onClick={smoothToAccronym} className={`${name}__btn`}>
+          <button onClick={handleInfoClick} className={`${name}__btn`}>
             <IconCognition />
             <div>Info</div>
           </button>
