@@ -3,12 +3,12 @@ import { PIN, UNITS, openApp, rawStores, readLocalStorage } from './helpers'
 
 it('starts empty, and keeps the log, drinks and targets encrypted', async () => {
   const app = await openApp()
-  expect(await app.units.loadUnits()).toEqual({ days: {}, custom: [], targets: [], warningAgreedAt: null })
+  expect(await app.units.loadUnits()).toEqual({ days: {}, custom: [], plan: null, targets: [], warningAgreedAt: null })
   await app.units.saveUnits(UNITS)
   const reloaded = await openApp()
   expect(await reloaded.units.loadUnits()).toEqual(UNITS)
   const device = JSON.stringify([readLocalStorage(), await rawStores(reloaded)])
-  for (const secret of ['Zoë wine', '2026-11-25', '41.5', 'drinks', 'targets']) expect(device).not.toContain(secret)
+  for (const secret of ['Zoë wine', '2026-11-25', '41.5', 'drinks', 'targets', 'reduceBy']) expect(device).not.toContain(secret)
 })
 
 it('keeps the last of several quick changes', async () => {

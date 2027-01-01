@@ -3,15 +3,15 @@ import PropTypes from 'prop-types'
 import IconCautionTriangle from '@icons/IconCautionTriangle'
 import HelpLinks from '@components/sos/HelpLinks'
 import Dialog from '@ui/dialog/Dialog'
+import PlanForm from './PlanForm'
+import PlanReview, { Schedule } from './PlanReview'
 import TargetActual from './TargetActual'
 import { UNITS_STRINGS } from '@data/dataUnits'
 import { URGENT_LINKS } from '@data/helpLinks'
-import { inWords, plainDate, readNumber, sortTargets, targetOn } from './units'
+import { formFor, nextTarget, pausePlan, planTargets, resumedTargets, resumePlan, withPlan } from './taper'
+import { perText, plainDate, targetOn } from './units'
 
 const TEXT = UNITS_STRINGS.plan
-const MAX_UNITS = 1000
-// Every field starts empty: Ummi must not suggest an amount, a date or how often to cut down.
-const BLANK = { units: '', per: '', from: '' }
 
 const Warning = () => (
   <div className='units__warning' role='note' aria-labelledby='units-warning-title'>
@@ -53,59 +53,51 @@ const Agree = ({ onAgree }) => {
   )
 }
 
-const TargetForm = ({ target, taken, onSave, onCancel }) => {
-  const [form, setForm] = useState(target ? { ...target, units: String(target.units) } : BLANK)
-  const [error, setError] = useState(null)
-  const handleChange = ({ target: field }) => setForm((current) => ({ ...current, [field.name]: field.value }))
-
-  const handleSubmit = (event) => {
-    event.preventDefault()
-    const units = readNumber(form.units)
-    if (units === null || units > MAX_UNITS || !form.per || !form.from) return setError(TEXT.invalid)
-    if (taken.includes(form.from)) return setError(TEXT.taken)
-    onSave({ id: target?.id ?? crypto.randomUUID(), units, per: form.per, from: form.from })
-  }
+/** The saved plan: today's target, the next one, and all of them. */
+const PlanSummary = ({ units, today, onPause, onResume, onChange, onDelete }) => {
+  const { plan, targets } = units
+  const current = targetOn(targets, today)
+  const next = nextTarget(targets, today)
 
   return (
-    <form className='units__card units__form' onSubmit={handleSubmit} noValidate>
-      <h3>{target ? TEXT.edit : TEXT.add}</h3>
-      <p className='units__reminder'>{TEXT.reminder}</p>
-      <label>
-        {TEXT.amount[form.per]}
-        <input type='text' name='units' inputMode='decimal' autoComplete='off' value={form.units} onChange={handleChange} />
-      </label>
-      <fieldset>
-        <legend>{TEXT.per}</legend>
-        {[
-          ['day', TEXT.perDay],
-          ['week', TEXT.perWeek],
-        ].map(([value, label]) => (
-          <label key={value}>
-            <input type='radio' name='per' value={value} checked={form.per === value} onChange={handleChange} />
-            {label}
-          </label>
-        ))}
-      </fieldset>
-      <label>
-        {TEXT.from}
-        <input type='date' name='from' value={form.from} onChange={handleChange} />
-      </label>
-      {error && <p role='alert'>{error}</p>}
+    <section className='units__card units__plan' aria-labelledby='units-plan-title'>
+      <h2 id='units-plan-title'>{TEXT.yours}</h2>
+      <p className='units__plan-now'>{current ? TEXT.current(perText(current)) : TEXT.notStarted}</p>
+      <p>
+        {plan.paused && TEXT.paused}
+        {!plan.paused && (next ? TEXT.next(perText(next), plainDate(next.from)) : TEXT.finished)}
+      </p>
+      <p className='units__quiet'>{TEXT.rule(plan)}</p>
       <div className='units__form-row'>
-        <button type='submit' className='units__button units__button--main'>
-          {TEXT.save}
+        {plan.paused && (
+          <button type='button' className='units__button units__button--main' onClick={onResume}>
+            {TEXT.resume}
+          </button>
+        )}
+        {!plan.paused && plan.from <= today && next && (
+          <button type='button' className='units__button' onClick={onPause}>
+            {TEXT.pause}
+          </button>
+        )}
+        <button type='button' className='units__button' onClick={onChange}>
+          {TEXT.change}
         </button>
-        <button type='button' className='units__button' onClick={onCancel}>
-          {TEXT.cancel}
+        <button type='button' className='units__button' onClick={onDelete}>
+          {TEXT.delete}
         </button>
       </div>
-    </form>
+      <details className='units__about'>
+        <summary>{TEXT.all}</summary>
+        <Schedule targets={targets} current={current} />
+      </details>
+    </section>
   )
 }
 
-const TaperPlan = ({ units, today, onAgree, onTargets, onLog, onDay }) => {
-  const [editing, setEditing] = useState(null) // a target's id, or 'new'
-  const [deleting, setDeleting] = useState(null)
+const TaperPlan = ({ units, today, onAgree, onPlan, onLog, onDay }) => {
+  // null, or what is open: { form } to fill in, { form, plan } to check it, or 'resume' to check what is left
+  const [open, setOpen] = useState(null)
+  const [isDeleting, setIsDeleting] = useState(false)
 
   if (!units.warningAgreedAt) {
     return (
@@ -117,85 +109,77 @@ const TaperPlan = ({ units, today, onAgree, onTargets, onLog, onDay }) => {
     )
   }
 
-  const targets = sortTargets(units.targets)
+  const { plan, targets } = units
   const current = targetOn(targets, today)
-
-  const save = (saved) => {
-    onTargets((all) => [...all.filter(({ id }) => id !== saved.id), saved])
-    setEditing(null)
+  const close = () => setOpen(null)
+  const save = (change) => {
+    onPlan(change)
+    close()
   }
-
-  const form = (target) => (
-    <TargetForm
-      key={editing}
-      target={target}
-      taken={targets.filter(({ id }) => id !== target?.id).map(({ from }) => from)}
-      onSave={save}
-      onCancel={() => setEditing(null)}
-    />
-  )
 
   return (
     <>
       <Warning />
-      <h2 className='units__list-title'>{TEXT.targets}</h2>
-      {targets.length === 0 && editing !== 'new' && <p>{TEXT.empty}</p>}
-      {targets.length > 0 && (
-        <ol className='units__targets'>
-          {targets.map((target) => {
-            const date = plainDate(target.from)
-            if (editing === target.id) return <li key={target.id}>{form(target)}</li>
-            return (
-              <li key={target.id} className={'units__card' + (target === current ? ' is-current' : '')}>
-                <div>
-                  <strong>
-                    {inWords(target.units)} {target.per === 'week' ? TEXT.eachWeek : TEXT.eachDay}
-                  </strong>
-                  <span className='units__quiet'>
-                    {TEXT.fromDate(date)}
-                    {target === current && <b className='units__now'>{TEXT.now}</b>}
-                  </span>
-                </div>
-                <button
-                  type='button'
-                  className='units__button'
-                  aria-label={TEXT.editLabel(date)}
-                  onClick={() => setEditing(target.id)}>
-                  Edit
-                </button>
-                <button
-                  type='button'
-                  className='units__button'
-                  aria-label={TEXT.deleteLabel(date)}
-                  onClick={() => setDeleting(target.id)}>
-                  Delete
-                </button>
-              </li>
-            )
-          })}
-        </ol>
+      {!plan && !open && (
+        <>
+          <p>{TEXT.empty}</p>
+          <button type='button' className='units__button units__button--main' onClick={() => setOpen({})}>
+            {TEXT.create}
+          </button>
+        </>
       )}
-      {editing === 'new' ? (
-        form()
-      ) : (
-        <button type='button' className='units__button units__button--main' onClick={() => setEditing('new')}>
-          {TEXT.add}
-        </button>
+      {plan && !open && (
+        <PlanSummary
+          units={units}
+          today={today}
+          onPause={() => onPlan((latest) => pausePlan(latest, today))}
+          onResume={() => setOpen('resume')}
+          onChange={() => setOpen({ form: formFor(plan, targets, today) })}
+          onDelete={() => setIsDeleting(true)}
+        />
       )}
-      {targets.length > 0 && <p className='units__quiet'>{TEXT.until}</p>}
-      {targets.length > 0 && <TargetActual units={units} today={today} onLog={onLog} onDay={onDay} />}
+      {open === 'resume' && (
+        <PlanReview
+          targets={resumedTargets(units, today)}
+          current={current}
+          confirmLabel={TEXT.resume}
+          backLabel={TEXT.cancel}
+          onConfirm={() => save((latest) => resumePlan(latest, today))}
+          onBack={close}
+        />
+      )}
+      {open && open !== 'resume' && !open.plan && (
+        <PlanForm
+          initial={open.form}
+          isChange={Boolean(plan)}
+          earliest={current ? today : undefined}
+          onReview={(newPlan, form) => setOpen({ form, plan: newPlan })}
+          onCancel={close}
+        />
+      )}
+      {open?.plan && (
+        <PlanReview
+          targets={planTargets(open.plan)}
+          current={current && open.plan.from > today ? current : undefined}
+          confirmLabel={TEXT.save}
+          backLabel={TEXT.back}
+          onConfirm={() => save((latest) => withPlan(latest.targets, open.plan, today))}
+          onBack={() => setOpen({ form: open.form })}
+        />
+      )}
+      {plan && !open && <TargetActual units={units} today={today} onLog={onLog} onDay={onDay} />}
       <Emergency />
-      {deleting && (
+      {isDeleting && (
         <Dialog
           show
           title={TEXT.deleteTitle}
           instruction={TEXT.deleteText}
           confirmLabel={TEXT.deleteConfirm}
           onConfirm={() => {
-            onTargets((all) => all.filter(({ id }) => id !== deleting))
-            setDeleting(null)
+            onPlan(() => ({ plan: null, targets: [] }))
+            setIsDeleting(false)
           }}
-          onCancel={() => setDeleting(null)}
+          onCancel={() => setIsDeleting(false)}
         />
       )}
     </>
@@ -204,18 +188,20 @@ const TaperPlan = ({ units, today, onAgree, onTargets, onLog, onDay }) => {
 
 Agree.propTypes = { onAgree: PropTypes.func.isRequired }
 
-TargetForm.propTypes = {
-  target: PropTypes.object,
-  taken: PropTypes.arrayOf(PropTypes.string).isRequired,
-  onSave: PropTypes.func.isRequired,
-  onCancel: PropTypes.func.isRequired,
+PlanSummary.propTypes = {
+  units: PropTypes.object.isRequired,
+  today: PropTypes.string.isRequired,
+  onPause: PropTypes.func.isRequired,
+  onResume: PropTypes.func.isRequired,
+  onChange: PropTypes.func.isRequired,
+  onDelete: PropTypes.func.isRequired,
 }
 
 TaperPlan.propTypes = {
   units: PropTypes.object.isRequired,
   today: PropTypes.string.isRequired,
   onAgree: PropTypes.func.isRequired,
-  onTargets: PropTypes.func.isRequired,
+  onPlan: PropTypes.func.isRequired,
   onLog: PropTypes.func.isRequired,
   onDay: PropTypes.func.isRequired,
 }

@@ -1,7 +1,7 @@
 // Text and drink measures for the Units Calculator, and its optional daily tracker and taper planner.
 //
 // The planner must never suggest an amount, a date or how often to cut down: no defaults, examples or
-// recommended rates. People enter every target themselves. Keep it that way when changing this text.
+// recommended rates. It works out targets only from what people enter. Keep it that way when changing this text.
 
 export const DRINK_PRESETS = [
   {
@@ -150,7 +150,7 @@ export const UNITS_STRINGS = {
     warningTitle: 'Cutting down fast is extremely dangerous',
     warning: [
       'Fast reduction is not advised. If your body is used to alcohol, cutting down fast or stopping suddenly can cause seizures, and it can kill.',
-      'Ummi does not give medical advice. This planner only keeps the targets you choose. It does not suggest how much to cut down or how often, and it cannot tell whether your plan is safe for you.',
+      'Ummi does not give medical advice. This planner only does the sums with the amounts you enter. It does not suggest how much to cut down or how often, and it cannot tell whether your plan is safe for you.',
       'If you need advice, talk to a doctor, a pharmacist or an alcohol service, before you change how much you drink.',
     ],
     agree: 'I understand that fast reduction is dangerous and that Ummi does not give medical advice.',
@@ -166,29 +166,68 @@ export const UNITS_STRINGS = {
     unwellTitle: 'Feeling unwell?',
     unwell:
       'Sweating, shaking, feeling sick or anxious can be signs of withdrawal. They can mean you are cutting down too fast. Talk to a doctor or an alcohol service.',
-    reminder: 'Cutting down fast is extremely dangerous. Ummi does not check whether a target is safe for you.',
-    targets: 'Your targets',
-    empty: 'You have no targets yet. Add one when you know what you want to aim for, ideally after talking to a doctor or an alcohol service.',
-    add: 'Add a target',
-    edit: 'Edit target',
-    amount: { '': 'Total Units', day: 'Total Daily Units', week: 'Total Weekly Units' }, // by day or week
-    per: 'For each',
+    reminder:
+      'Cutting down fast is extremely dangerous. Ummi does not check whether a plan is safe for you, and it does not suggest what to enter.',
+    empty:
+      'You have no plan yet. Make one when you know what you want to aim for, ideally after talking to a doctor or an alcohol service.',
+    create: 'Make a plan',
+    change: 'Change plan',
+    per: 'Count units for each',
     perDay: 'Day',
     perWeek: 'Week',
+    // "Total Units" becomes daily or weekly with the choice above.
+    amount: {
+      '': 'Starting amount (Total Units)',
+      day: 'Starting amount (Total Daily Units)',
+      week: 'Starting amount (Total Weekly Units)',
+    },
+    reduceBy: 'Reduce by (units each time)',
+    every: 'How often (number of days or weeks)',
+    everyWeeks: 'How often (number of weeks)',
+    unit: 'Days or weeks?',
+    days: 'Days',
+    weeks: 'Weeks',
+    goal: 'Goal amount (units)',
+    goalHint: 'The reductions stop when your target reaches this. It can be zero.',
     from: 'Starting on',
-    save: 'Save target',
+    review: 'See the targets',
     cancel: 'Cancel',
-    invalid: 'Enter the total units, choose day or week, and pick a start date.',
-    taken: 'You already have a target that starts on this date. Edit that one instead.',
+    errors: {
+      missing: 'Fill in every field to see the targets.',
+      tooHigh: 'One of the amounts is too high to use here.',
+      decimals: 'Use no more than one decimal place for the amounts.',
+      every: 'Enter how often as a whole number of days or weeks, from 1 to 365.',
+      reduceBy: 'Reduce by has to be more than zero.',
+      goal: 'The goal amount has to be lower than the starting amount.',
+      past: 'Your plan has already started, so a change can start today or later.',
+      tooLong: 'This plan has too many steps to show. Check the amounts.',
+    },
+
+    reviewTitle: 'Check every target before you save',
+    reviewWarning:
+      'Cutting down fast is extremely dangerous and not advised. It can cause seizures, and it can kill. Ummi cannot tell whether these targets are safe for you. If you need advice, talk to a doctor, a pharmacist or an alcohol service first.',
+    untilThen: (target) => `Your target stays at ${target} until the first date below.`,
+    reviewEnd: 'The last target stays until you change it. You can pause or change the plan at any time.',
+    save: 'Save plan',
+    back: 'Go back and edit',
+
+    yours: 'Your plan',
+    current: (target) => `Target now: ${target}`,
+    notStarted: 'Your plan has not started yet.',
+    next: (target, date) => `Next: ${target}, from ${date}.`,
+    finished: 'There are no more reductions in this plan. Your target stays as it is until you change it.',
+    paused: 'Paused. Your target stays as it is until you resume.',
+    rule: ({ reduceBy, every, unit, goal }) =>
+      `You chose: reduce by ${reduceBy} every ${every === 1 ? unit : `${every} ${unit}s`}, down to ${goal}.`,
+    pause: 'Pause plan',
+    resume: 'Resume plan',
+    delete: 'Delete plan',
+    all: 'All dates and targets',
     now: 'Now',
     eachDay: 'a day',
     eachWeek: 'a week',
-    fromDate: (date) => `From ${date}`,
-    editLabel: (date) => `Edit the target from ${date}`,
-    deleteLabel: (date) => `Delete the target from ${date}`,
-    deleteTitle: 'Delete target',
-    deleteText: 'Are you sure you want to delete this target?',
+    deleteTitle: 'Delete plan',
+    deleteText: 'Are you sure you want to delete your plan and all its targets? The drinks you logged stay.',
     deleteConfirm: 'Delete',
-    until: 'Each target lasts until the next one starts. You can change or delete them at any time.',
   },
 }

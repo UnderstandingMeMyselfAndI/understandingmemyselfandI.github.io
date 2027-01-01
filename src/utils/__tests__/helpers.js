@@ -20,7 +20,8 @@ export const COUNTERS = [
 export const UNITS = {
   days: { '2026-11-25': { drinks: [{ id: 'a', label: 'Zoë wine', type: 'custom', volume: 175, abv: 12.5, count: 2 }] } },
   custom: [{ id: 'b', label: 'Zoë wine', type: 'custom', volume: 175, abv: 12.5 }],
-  targets: [{ id: 'c', from: '2026-11-26', units: 41.5, per: 'week' }],
+  plan: { per: 'week', amount: 41.5, reduceBy: 1.5, every: 3, unit: 'week', goal: 40, from: '2026-11-26', paused: false },
+  targets: [{ from: '2026-11-26', units: 41.5, per: 'week' }],
   warningAgreedAt: '2026-11-25T10:00:00.000Z',
 }
 export const QUIZ = {

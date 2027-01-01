@@ -8,7 +8,8 @@ const UNITS_KEY = 'units'
 export const EMPTY_UNITS = {
   days: {}, // { 'YYYY-MM-DD': { drinks: [{ id, label, type, volume, abv, count }], none } }
   custom: [], // drinks the person described themselves, to add again
-  targets: [], // { id, from: 'YYYY-MM-DD', units, per: 'day' | 'week' }
+  plan: null, // what the person entered in the taper planner, see taper.js
+  targets: [], // worked out from the plan: { from: 'YYYY-MM-DD', units, per: 'day' | 'week' }
   warningAgreedAt: null,
 }
 

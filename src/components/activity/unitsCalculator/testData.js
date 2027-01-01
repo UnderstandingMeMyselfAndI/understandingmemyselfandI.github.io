@@ -2,6 +2,7 @@
 // UnitsCalculator.jsx loads this file only where hasTestData() allows it, which is never the live app.
 
 import { EMPTY_UNITS } from '@utils/unitsStorage'
+import { planTargets } from './taper'
 import { addDays, withDrink } from './units'
 
 const DRINKS = {
@@ -22,17 +23,17 @@ const LOG = [
   ...['ccs', 'cc', 'pg', '', 'cc', '0', 'cs'],
 ]
 
-// Days before today that each made-up target starts. The last one starts in the future.
+// An earlier plan by the week, as days before today that its targets started, and then the plan by the day.
 const TARGETS = [
   { daysAgo: 48, units: 48, per: 'week' },
   { daysAgo: 34, units: 35, per: 'week' },
-  { daysAgo: 20, units: 7, per: 'day' },
-  { daysAgo: 6, units: 6, per: 'day' },
-  { daysAgo: -8, units: 5, per: 'day' },
 ]
+const PLAN = { per: 'day', amount: 7, reduceBy: 1, every: 2, unit: 'week', goal: 4, paused: false }
+const PLAN_DAYS_AGO = 20
 
 export function testData(today) {
   const days = {}
+  const plan = { ...PLAN, from: addDays(today, -PLAN_DAYS_AGO) }
   LOG.forEach((entry, i) => {
     if (entry === '') return
     days[addDays(today, i - LOG.length + 1)] =
@@ -45,11 +46,10 @@ export function testData(today) {
     isTestData: true,
     days,
     custom: [{ ...DRINKS.c, id: 'test-cider' }],
-    targets: TARGETS.map(({ daysAgo, units, per }, i) => ({
-      id: `test-target-${i}`,
-      from: addDays(today, -daysAgo),
-      units,
-      per,
-    })),
+    plan,
+    targets: [
+      ...TARGETS.map(({ daysAgo, units, per }) => ({ from: addDays(today, -daysAgo), units, per })),
+      ...planTargets(plan),
+    ],
   }
 }

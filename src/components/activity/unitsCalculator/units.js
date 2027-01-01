@@ -1,6 +1,6 @@
-// The sums behind the Units Calculator, tracker and taper planner. It only adds up and compares with the person's own targets.
-// It must never work out or suggest a target.
+// The sums behind the Units Calculator and tracker, and comparing what was logged with the person's own targets.
 
+import { UNITS_STRINGS } from '@data/dataUnits'
 import { formatSmallWinDate, fromIsoDate, toIsoDate } from '@utils/formatSmallWinDate'
 
 /** UK units: volume in ml x ABV % / 1000. */
@@ -8,6 +8,10 @@ export const unitsIn = ({ volume, abv, count = 1 }) => (volume * abv * count) / 
 
 export const formatUnits = (units) => String(Number(units.toFixed(1)))
 export const inWords = (units) => `${formatUnits(units)} ${formatUnits(units) === '1' ? 'unit' : 'units'}`
+
+/** A target in words, such as "7 units a day". */
+export const perText = ({ units, per }) =>
+  `${inWords(units)} ${per === 'week' ? UNITS_STRINGS.plan.eachWeek : UNITS_STRINGS.plan.eachDay}`
 
 export function addDays(iso, days) {
   const date = fromIsoDate(iso)

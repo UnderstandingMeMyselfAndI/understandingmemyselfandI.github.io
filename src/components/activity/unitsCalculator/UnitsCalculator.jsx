@@ -169,8 +169,8 @@ const UnitsCalculator = () => {
                   onLog={startAdding}
                   onDay={openDay}
                   onAgree={() => update(() => ({ warningAgreedAt: new Date().toISOString() }))}
-                  onTargets={(change) => {
-                    update(({ targets }) => ({ targets: change(targets) }))
+                  onPlan={(change) => {
+                    update(change)
                     offerSecurity()
                   }}
                 />

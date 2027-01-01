@@ -69,79 +69,138 @@ test('the tracker keeps drinks for each day, and shows them in the history', asy
   await expect(page.getByText('You logged this as a day without alcohol.')).toBeVisible()
 })
 
-test('the taper planner warns first, suggests nothing and follows the targets someone sets', async ({ page }) => {
-  await openApp(page, '/units-calculator')
+const daysFromNow = (page, days) =>
+  page.evaluate((n) => {
+    const date = new Date()
+    date.setDate(date.getDate() + n)
+    return date.toLocaleDateString('sv-SE')
+  }, days)
+const openPlanner = async (page) => {
   await openTab(page, 'plan')
-  await expect(page.getByRole('heading', { name: 'Cutting down fast is extremely dangerous' })).toBeVisible()
-  await expect(page.getByText('Ummi does not give medical advice. This planner')).toBeVisible()
-  await expect(page.getByRole('link', { name: /Emergency numbers/ })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Add a target' })).toHaveCount(0)
-  await expect(page.getByRole('button', { name: 'Continue' })).toBeDisabled()
   await page.getByRole('checkbox').check()
   await andSave(page, () => page.getByRole('button', { name: 'Continue' }).click())
+}
+const fillPlan = async (page, { per, unit, from, ...numbers }) => {
+  if (per) await page.getByRole('radio', { name: per, exact: true }).check()
+  if (unit) await page.getByRole('radio', { name: unit, exact: true }).check()
+  for (const [name, value] of Object.entries(numbers)) await page.locator(`input[name=${name}]`).fill(value)
+  if (from) await page.getByLabel('Starting on').fill(from)
+}
+const review = (page) => page.getByRole('button', { name: 'See the targets' }).click()
+const savePlan = (page) => andSave(page, () => page.getByRole('button', { name: 'Save plan' }).click())
+const makePlan = async (page, plan) => {
+  await page.getByRole('button', { name: 'Make a plan' }).click()
+  await fillPlan(page, plan)
+  await review(page)
+  await savePlan(page)
+}
+const steps = (page) => page.locator('.units__schedule strong')
 
-  // No amount, period or date is filled in, and no number appears anywhere on the planner.
-  await page.getByRole('button', { name: 'Add a target' }).click()
-  await expect(page.getByLabel('Total Units', { exact: true })).toHaveValue('')
-  await expect(page.getByLabel('Starting on')).toHaveValue('')
+test('the taper planner warns first, suggests nothing and shows every target before saving', async ({ page }) => {
+  await openApp(page, '/units-calculator')
+  await openTab(page, 'plan')
+  const warning = page.getByRole('heading', { name: 'Cutting down fast is extremely dangerous' })
+  await expect(warning).toBeVisible()
+  await expect(page.getByText('Ummi does not give medical advice. This planner')).toBeVisible()
+  await expect(page.getByRole('link', { name: /Emergency numbers/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Make a plan' })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Continue' })).toBeDisabled()
+  await openPlanner(page)
+
+  // Nothing is filled in or chosen, and no number appears anywhere on the planner.
+  await page.getByRole('button', { name: 'Make a plan' }).click()
+  const fields = page.locator('.units__form input:not([type=radio])')
+  await expect(fields).toHaveCount(5)
+  for (const field of await fields.all()) {
+    await expect(field).toHaveValue('')
+    await expect(field).not.toHaveAttribute('placeholder')
+  }
   await expect(page.getByRole('radio', { checked: true })).toHaveCount(0)
   expect(await page.locator('#units-panel').innerText()).not.toMatch(/\d/)
-  await page.getByRole('button', { name: 'Save target' }).click()
-  await expect(page.getByText('Enter the total units, choose day or week')).toBeVisible()
+  await review(page)
+  await expect(page.getByText('Fill in every field')).toBeVisible()
 
-  const today = await page.evaluate(() => new Date().toLocaleDateString('sv-SE'))
-  await page.locator('input[name=units]').fill('2')
-  await page.getByRole('radio', { name: 'Week' }).check()
-  await expect(page.getByLabel('Total Weekly Units')).toHaveValue('2')
-  await page.getByRole('radio', { name: 'Day' }).check()
-  await expect(page.getByLabel('Total Daily Units')).toHaveValue('2')
-  await page.getByLabel('Starting on').fill(today)
-  await andSave(page, () => page.getByRole('button', { name: 'Save target' }).click())
-  await expect(page.locator('.units__targets')).toContainText('2 units a day')
-  // The warning stays once there are targets.
-  await expect(page.getByRole('heading', { name: 'Cutting down fast is extremely dangerous' })).toBeVisible()
+  await expect(page.getByLabel('Starting amount (Total Units)')).toBeVisible()
+  await fillPlan(page, { per: 'Week' })
+  await expect(page.getByLabel('Starting amount (Total Weekly Units)')).toBeVisible()
+  await expect(page.getByRole('radio', { name: 'Days' })).toHaveCount(0)
+  await fillPlan(page, { per: 'Day', unit: 'Days', amount: '3', reduceBy: '1', every: '2', goal: '0' })
+  await expect(page.getByLabel('Starting amount (Total Daily Units)')).toHaveValue('3')
+  await page.getByLabel('Starting on').fill(await daysFromNow(page, 0))
+  await review(page)
+
+  await expect(steps(page)).toHaveText(['3 units a day', '2 units a day', '1 unit a day', '0 units a day'])
+  await expect(page.locator('.units__review')).toContainText('extremely dangerous and not advised')
+  await page.getByRole('button', { name: 'Go back and edit' }).click()
+  await fillPlan(page, { goal: '1' })
+  await review(page)
+  await savePlan(page)
+  await expect(page.getByText('Target now: 3 units a day')).toBeVisible()
+  await expect(page.getByText('You chose: reduce by 1 every 2 days, down to 1.')).toBeVisible()
+  await expect(warning).toBeVisible() // stays once there is a plan
 
   await openTab(page, 'tracker')
-  await expect(page.getByText('Your target: 2 units for the day')).toBeVisible()
+  await expect(page.getByText('Your target: 3 units for the day')).toBeVisible()
   await logDrink(page, /^Double/)
   await expect(page.getByText('Within the target you set')).toBeVisible()
-  await logDrink(page, /^Single/)
+  await logDrink(page, /^Double/)
   await expect(page.getByText('Above the target you set')).toBeVisible()
+})
 
+test('a taper plan can be paused, resumed, changed and deleted', async ({ page }) => {
+  await openApp(page, '/units-calculator')
+  await openPlanner(page)
+  const plan = { per: 'Day', unit: 'Weeks', amount: '9', reduceBy: '2', every: '1', goal: '4' }
+  await makePlan(page, { ...plan, from: await daysFromNow(page, -8) })
+  await expect(page.getByText('Target now: 7 units a day')).toBeVisible()
+
+  await andSave(page, () => page.getByRole('button', { name: 'Pause plan' }).click())
   await page.reload()
   await openTab(page, 'plan')
-  await page.getByRole('button', { name: /^Delete the target/ }).click()
+  await expect(page.getByText('Paused. Your target stays as it is')).toBeVisible()
+  await expect(steps(page)).toHaveCount(2)
+  await page.getByRole('button', { name: 'Resume plan' }).click()
+  await expect(page.getByText('Your target stays at 7 units a day until')).toBeVisible()
+  await expect(steps(page)).toHaveText(['5 units a day', '4 units a day'])
+  await andSave(page, () => page.getByRole('button', { name: 'Resume plan' }).click())
+  await expect(page.getByText(/^Next: 5 units a day/)).toBeVisible()
+
+  // A change goes on from the target of today, and leaves the past alone.
+  await page.getByRole('button', { name: 'Change plan' }).click()
+  await expect(page.locator('input[name=amount]')).toHaveValue('7')
+  await expect(page.getByLabel('Starting on')).toHaveValue('')
+  await fillPlan(page, { amount: '8', from: await daysFromNow(page, -1) })
+  await review(page)
+  await expect(page.getByText('a change can start today or later')).toBeVisible()
+  await fillPlan(page, { from: await daysFromNow(page, 0) })
+  await review(page)
+  await savePlan(page)
+  await expect(page.getByText('Target now: 8 units a day')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Yesterday, not logged, target 7 units' })).toBeVisible()
+
+  await page.getByRole('button', { name: 'Delete plan' }).click()
   await andSave(page, () => page.locator('.dialog .confirm').click())
-  await expect(page.locator('.units__targets')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Make a plan' })).toBeVisible()
 })
 
 test('the taper plan logs what someone drank, and compares it with daily and weekly targets', async ({ page }) => {
   await openApp(page, '/units-calculator')
-  await openTab(page, 'plan')
-  await page.getByRole('checkbox').check()
-  await page.getByRole('button', { name: 'Continue' }).click()
-  const daysAgo = (days) =>
-    page.evaluate((n) => new Date(Date.now() - n * 86_400_000).toLocaleDateString('sv-SE'), days)
-  const addTarget = async (units, per, from) => {
-    await page.getByRole('button', { name: 'Add a target' }).click()
-    await page.locator('input[name=units]').fill(units)
-    await page.getByRole('radio', { name: per }).check()
-    await page.getByLabel('Starting on').fill(from)
-    await andSave(page, () => page.getByRole('button', { name: 'Save target' }).click())
-  }
+  await openPlanner(page)
   const row = (name) => page.locator('.units__table tbody tr').filter({ hasText: name })
 
-  await addTarget('9', 'Week', await daysAgo(9))
+  await makePlan(page, { per: 'Week', amount: '9', reduceBy: '3', every: '1', goal: '3', from: await daysFromNow(page, -9) })
   await expect(page.locator('.units__table tbody tr')).toHaveCount(2)
   await expect(page.locator('.units__table')).toContainText('Days: 0 logged, 0 missed')
-  await addTarget('3', 'Day', await daysAgo(1))
+  await page.getByRole('button', { name: 'Change plan' }).click()
+  await fillPlan(page, { per: 'Day', amount: '3', reduceBy: '1', goal: '1', from: await daysFromNow(page, 0) })
+  await review(page)
+  await savePlan(page)
   await page.getByRole('button', { name: '7 days', exact: true }).click()
   await expect(row('Today')).toHaveText(/3Not logged$/)
 
   await page.locator('#units-log-actual').click()
   await andSave(page, () => page.getByRole('button', { name: /^Double/ }).click())
   await expect(row('Today')).toHaveText(/32$/)
-  await expect(row('Yesterday')).toHaveText(/3Not logged$/)
   const bar = page.locator('.units__chart').getByRole('button', { name: 'Today, actual 2 units, target 3 units' })
   await expect(bar).toBeInViewport()
   await page.getByRole('button', { name: 'Weeks' }).click()
@@ -162,11 +221,11 @@ test('on a preview, an empty log can be filled with test data and cleared again'
   await openTab(page, 'plan')
   await page.getByRole('checkbox').check() // the warning still comes first
   await page.getByRole('button', { name: 'Continue' }).click()
-  await expect(page.locator('.units__targets > li')).toHaveCount(5)
+  await expect(steps(page)).toHaveCount(6)
   await page.getByRole('button', { name: 'Weeks' }).click()
   await expect(page.locator('.units__chart button')).toHaveCount(4)
   await andSave(page, () => page.getByRole('button', { name: 'Clear test data' }).click())
-  await expect(page.locator('.units__targets')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Make a plan' })).toBeVisible()
 
   // It is not offered once someone has a log of their own.
   await openTab(page, 'tracker')

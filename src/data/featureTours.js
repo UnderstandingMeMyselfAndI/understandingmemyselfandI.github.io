@@ -175,7 +175,7 @@ export const FEATURE_TOURS = {
     {
       target: "#units-tab-plan",
       title: "Targets you set yourself",
-      text: "The taper plan is optional too. You enter every target, and it shows them beside what you log. Cutting down fast is extremely dangerous, and Ummi does not give medical advice. Talk to a doctor if you need advice.",
+      text: "The taper plan is optional too. You enter the amounts and how often to reduce, and it works out your targets and shows them beside what you log. Cutting down fast is extremely dangerous, and Ummi does not give medical advice. Talk to a doctor if you need advice.",
     },
   ],
   13: [
