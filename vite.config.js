@@ -9,6 +9,7 @@ import { VitePWA } from "vite-plugin-pwa"
 import { cspProxyPlugin } from "vite-plugin-content-security-policy"
 import { getDynamicRoutes, getShortcuts } from "./getDynamicRoutes.js"
 import { cloudflare } from "@cloudflare/vite-plugin"
+import { contentSecurityPolicy } from "./csp.js"
 import { robots } from "vite-plugin-robots"
 
 import Sitemap from "vite-plugin-sitemap"
@@ -83,6 +84,7 @@ export default defineConfig(() => {
         // Optional: Use 'report' for report-only mode, 'strict' for enforcement (default)
         reportType: "report",
       }),
+      contentSecurityPolicy(),
       // nodePolyfills(),
       analyzer({
         analyzerMode: "static",
