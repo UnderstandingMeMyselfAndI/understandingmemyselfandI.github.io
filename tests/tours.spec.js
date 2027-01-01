@@ -13,6 +13,10 @@ const FEATURES = {
   24: '/peng-game',
   25: '/book-of-small-wins',
   27: '/sos',
+  29: '/ride-the-wave',
+  30: '/urge-log',
+  31: '/slip-plan',
+  32: '/future-me',
 }
 
 const openTour = (page) => page.getByRole('button', { name: 'Show me around' }).click()

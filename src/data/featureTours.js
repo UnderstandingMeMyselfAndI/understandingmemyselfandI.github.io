@@ -1,4 +1,4 @@
-import { DAYS_ID, SOS_ID, TOOLS_ID, WINS_ID } from "./screens"
+import { DAYS_ID, FUTURE_ME_ID, SLIP_PLAN_ID, SOS_ID, TOOLS_ID, URGE_LOG_ID, WAVE_ID, WINS_ID } from "./screens"
 
 // The tour behind the tour icon of each feature, by activity id. A feature without one shows no icon.
 // `target` is what a step points at. Leave it out to show the step in the middle, pointing at nothing. That
@@ -234,6 +234,82 @@ export const FEATURE_TOURS = {
       target: ".wallpaper-gallery .download-icon",
       title: "Save one",
       text: "Tap here to download the one you're looking at. It's free. Then set it as your background in your device's settings.",
+    },
+  ],
+  [WAVE_ID]: [
+    {
+      target: ".recovery__scale",
+      title: "Rate the urge",
+      text: "Tap how strong it is now, from 1 to 10. You'll rate it again at the end to see if it changed.",
+    },
+    {
+      target: ".wave__lengths",
+      title: "Choose how long",
+      text: "Start with whatever feels possible. You can finish early or ride again.",
+    },
+    {
+      target: "#wave-start",
+      title: "Ride it out",
+      text: "Follow the dot along the wave and read the words as they change. Nothing is saved unless you add the ride to your urge log.",
+    },
+  ],
+  [URGE_LOG_ID]: [
+    {
+      target: "#urge-add",
+      title: "Log an urge",
+      text: "Note how strong it was, what set it off and what you did. Only the strength and the time are needed.",
+    },
+    {
+      target: "#urge-ride",
+      title: "In the middle of one?",
+      text: "This opens Ride the Wave, a timer to sit through it with.",
+    },
+    {
+      title: "See your patterns",
+      text: "After three urges, you'll see what sets them off most and when they come.",
+    },
+    {
+      title: "Only for you",
+      text: "Your log is kept encrypted on this device and never sent to Ummi.",
+    },
+  ],
+  [SLIP_PLAN_ID]: [
+    {
+      target: "#slip-my-plan",
+      title: "Plan while it's calm",
+      text: "Write down who you'll reach, how you'll get safe and what you'll do in the first hour.",
+    },
+    {
+      target: "#slip-now",
+      title: "If you slip",
+      text: "Tap this to go through it one step at a time. Safety comes first, then your plan.",
+    },
+    {
+      title: "Look back without blame",
+      text: "When you're ready, note what led to it and what you'll change. You can skip this.",
+    },
+    {
+      title: "Only for you",
+      text: "Your plan is kept encrypted on this device and never sent to Ummi. Ummi does not give medical advice.",
+    },
+  ],
+  [FUTURE_ME_ID]: [
+    {
+      target: "#future-add",
+      title: "Set a target",
+      text: "Choose something good that could really happen, and describe what it's like once it's done.",
+    },
+    {
+      title: "Take small steps",
+      text: "Break it down and tick off each step. Plan what you'll do if something gets in the way.",
+    },
+    {
+      title: "Look at it when an urge hits",
+      text: "Spend a minute picturing it. To keep it one tap away, add Future Me to SOS.",
+    },
+    {
+      title: "Only for you",
+      text: "Your targets are kept encrypted on this device and never sent to Ummi.",
     },
   ],
 }

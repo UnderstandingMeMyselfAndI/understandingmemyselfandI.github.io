@@ -8,6 +8,10 @@ export const MORE_ID = 26
 export const SOS_ID = 27
 export const SHARE_ID = 14
 export const THEME_ID = 28
+export const WAVE_ID = 29
+export const URGE_LOG_ID = 30
+export const SLIP_PLAN_ID = 31
+export const FUTURE_ME_ID = 32
 
 // Home, introduction, tools and header.
 export const HOME_IDS = [-1, 0, TOOLS_ID, 19]

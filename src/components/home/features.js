@@ -2,6 +2,7 @@ import IconInvertColors from "@icons/IconInvertColors"
 import IconCognition from "@icons/IconCognition"
 import IconCounters from "@icons/IconCounters"
 import IconEditSquare from "@icons/IconEditSquare"
+import IconFutureMe from "@icons/IconFutureMe"
 import IconEventList from "@icons/IconEventList"
 import IconInformation from "@icons/IconInformation"
 import IconLiquor from "@icons/IconLiquor"
@@ -10,14 +11,21 @@ import IconPrivacyTip from "@icons/IconPrivacyTip"
 import IconQuiz from "@icons/IconQuiz"
 import IconRewards from "@icons/IconRewards"
 import IconSettings from "@icons/IconSettings"
+import IconSlipPlan from "@icons/IconSlipPlan"
+import IconUrgeLog from "@icons/IconUrgeLog"
 import IconWallpaper from "@icons/IconWallpaper"
+import IconWave from "@icons/IconWave"
 import IconWheel from "@icons/IconWheel"
 import { activities } from "@data/config"
-import { DAYS_ID, THEME_ID, WINS_ID } from "@data/screens"
+import { DAYS_ID, FUTURE_ME_ID, SLIP_PLAN_ID, THEME_ID, URGE_LOG_ID, WAVE_ID, WINS_ID } from "@data/screens"
 
 const withActivity = ([id, Icon]) => ({ ...activities.find((a) => a.id === id), Icon })
 
 const MAIN_FEATURES = [
+  [WAVE_ID, IconWave],
+  [URGE_LOG_ID, IconUrgeLog],
+  [SLIP_PLAN_ID, IconSlipPlan],
+  [FUTURE_ME_ID, IconFutureMe],
   [21, IconEventList],
   [22, IconWheel],
   [5, IconLiquor],

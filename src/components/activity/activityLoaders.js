@@ -24,6 +24,10 @@ export const ACTIVITY_LOADERS = {
   'recovery-quiz': () => import('./quiz/Quiz'),
   'peng-game': () => import('./games/peng/PengGameAI'),
   'book-of-small-wins': () => import('./smallWins/SmallWins'),
+  'ride-the-wave': () => import('./recovery/rideTheWave/RideTheWave'),
+  'urge-log': () => import('./recovery/urgeLog/UrgeLog'),
+  'slip-plan': () => import('./recovery/slipPlan/SlipPlan'),
+  'future-me': () => import('./recovery/futureMe/FutureMe'),
 }
 
 // Map of url → lazy component. Built once at module load.

@@ -1,0 +1,26 @@
+.urges__bars li {
+  display: grid;
+  grid-template-columns: 8rem 1fr 1.5rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.25rem 0;
+  font-size: 0.9375rem;
+
+  > :last-child {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.urges__bar {
+  height: 8px;
+  border-radius: 4px;
+  background: rgb(var(--overlay, 255 255 255) / 0.18);
+
+  span {
+    display: block;
+    height: 100%;
+    border-radius: 4px;
+    background: var(--accent);
+  }
+}
