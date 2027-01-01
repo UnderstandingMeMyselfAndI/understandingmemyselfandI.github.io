@@ -2,6 +2,7 @@ import PropTypes from "prop-types"
 import { activities } from "@data/config"
 import useAppStore from "@store/useAppStore"
 import CloseBtn from "@buttons/close/CloseBtn"
+import TourBtn from "@buttons/tour/TourBtn"
 import "./activityHeader.scss"
 
 // Titles longer than this take two lines on a phone.
@@ -24,6 +25,7 @@ const ActivityHeader = ({ id, onClose, headingId, children }) => {
       <h1 className='activity-header__title' id={headingId}>
         {title}
       </h1>
+      <TourBtn id={id} />
       {children}
       {quickExitEnabled && <span className='activity-header__quick-exit-space' />}
       <CloseBtn onClick={onClose} />

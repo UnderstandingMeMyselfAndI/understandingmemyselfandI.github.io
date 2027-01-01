@@ -77,6 +77,14 @@ export const EXAMPLE_WINS = [
   'Got to bed on time',
 ]
 
+// Shown by the tour to people who have no wins yet. Never saved.
+export const TOUR_WIN = {
+  id: 'tour-example',
+  title: 'Example: got out for a walk',
+  description: 'Ten minutes around the block. Felt better for it.',
+  whoWith: [],
+}
+
 export const WHY_SMALL_WINS = [
   {
     heading: 'Expert level self-critics',

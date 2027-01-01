@@ -5,6 +5,7 @@ import ActivityHeader from '@ui/activityHeader/ActivityHeader'
 import { onBeforeLock } from '@utils/sessionLock'
 import { useSmallWinsStore } from '@store/useSmallWinsStore'
 import { STRINGS } from '@data/dataSmallWins.js'
+import { WINS_ID } from '@data/screens'
 import SmallWinsOverview from './SmallWinsOverview'
 import SmallWinsEditor from './SmallWinsEditor'
 
@@ -22,6 +23,7 @@ function SmallWinsBody() {
   const status = useSmallWinsStore((s) => s.status)
   const error = useSmallWinsStore((s) => s.error)
   const view = useSmallWinsStore((s) => s.view)
+  const isTouring = useAppStore((s) => s.tour === WINS_ID)
 
   useEffect(() => {
     init()
@@ -47,7 +49,8 @@ function SmallWinsBody() {
     )
   }
 
-  return view === 'editor' ? <SmallWinsEditor /> : <SmallWinsOverview />
+  // The tour is about the list. An open win is kept, and is back when the tour ends.
+  return view === 'editor' && !isTouring ? <SmallWinsEditor /> : <SmallWinsOverview />
 }
 
 export default function SmallWins() {

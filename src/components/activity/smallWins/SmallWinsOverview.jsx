@@ -2,10 +2,12 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { filterEntries, sortEntries, useSmallWinsStore } from '@store/useSmallWinsStore'
-import { EXAMPLE_WINS, STRINGS, WHY_SMALL_WINS } from '@data/dataSmallWins.js'
+import useAppStore from '@store/useAppStore'
+import { WINS_ID } from '@data/screens'
+import { EXAMPLE_WINS, STRINGS, TOUR_WIN, WHY_SMALL_WINS } from '@data/dataSmallWins.js'
 import { formatBytes, storageAdvice } from '@utils/storageQuota.js'
 import { useStorageQuota } from '@utils/useStorageQuota.js'
-import { formatSmallWinDate } from '@utils/formatSmallWinDate.js'
+import { formatSmallWinDate, todayIso } from '@utils/formatSmallWinDate.js'
 import SmallWinCard from './components/SmallWinCard'
 import parse from 'html-react-parser'
 import './smallWinsOverview.scss'
@@ -118,14 +120,24 @@ function SearchWins({ query, hasQuery, setQuery }) {
 }
 
 export default function SmallWinsOverview() {
-  const entries = useSmallWinsStore((s) => s.entries)
-  const query = useSmallWinsStore((s) => s.query)
+  const savedEntries = useSmallWinsStore((s) => s.entries)
+  const savedQuery = useSmallWinsStore((s) => s.query)
   const setQuery = useSmallWinsStore((s) => s.setQuery)
-  const tab = useSmallWinsStore((s) => s.tab)
+  const savedTab = useSmallWinsStore((s) => s.tab)
   const setTab = useSmallWinsStore((s) => s.setTab)
   const openCreate = useSmallWinsStore((s) => s.openCreate)
   const openEntry = useSmallWinsStore((s) => s.openEntry)
   const busy = useSmallWinsStore((s) => s.busy)
+
+  // The tour shows the list, whatever was open, with an example in it when there are no wins yet.
+  const isTouring = useAppStore((s) => s.tour === WINS_ID)
+  const showsExample = useAppStore((s) => s.tourExample) && savedEntries.length === 0
+  const entries = useMemo(
+    () => (showsExample ? [{ ...TOUR_WIN, date: todayIso() }] : savedEntries),
+    [showsExample, savedEntries],
+  )
+  const query = isTouring ? '' : savedQuery
+  const tab = isTouring ? 'wins' : savedTab
 
   const storage = useStorageQuota()
 
@@ -251,7 +263,7 @@ export default function SmallWinsOverview() {
             </button>
           </>
         )}
-        {entries.length > 0 && <SearchWins query={query} hasQuery={hasQuery} setQuery={setQuery} />}
+        <SearchWins query={query} hasQuery={hasQuery} setQuery={setQuery} />
       </div>
 
       {isLow && (

@@ -252,6 +252,12 @@ const PengGameAI = () => {
     if (gameState.current.gameActive) setIsPaused((prev) => !prev)
   }
 
+  // The tour covers the game, so the ball should not keep moving behind it.
+  const tour = useAppStore((s) => s.tour)
+  useEffect(() => {
+    if (tour !== null && gameState.current.gameActive) setIsPaused(true)
+  }, [tour])
+
   // Open settings modal (updated with new temp values)
   const openSettings = () => {
     setTempBallSize(ballSize)
