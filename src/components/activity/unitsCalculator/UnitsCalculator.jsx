@@ -68,7 +68,11 @@ const UnitsCalculator = () => {
   }, [adding])
 
   const startAdding = () => {
-    scrolledTo.current = scroller.current.scrollTop
+    const { scrollTop } = scroller.current
+    // From the taper plan, come back to the graph that the drink changes.
+    const graph = scroller.current.querySelector('.units__compare')
+    const toGraph = graph ? graph.getBoundingClientRect().top - scroller.current.getBoundingClientRect().top : 0
+    scrolledTo.current = scrollTop + toGraph
     setAdding(true)
   }
 

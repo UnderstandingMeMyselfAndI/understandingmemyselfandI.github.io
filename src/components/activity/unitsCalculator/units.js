@@ -21,7 +21,7 @@ export const daysBetween = (from, to) => dayNumber(to) - dayNumber(from)
 
 /** A date that cannot be mistaken, without "Today" or "Mon". */
 export const plainDate = (iso) =>
-  fromIsoDate(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })
+  fromIsoDate(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })
 
 /** Such as Today, Yesterday, Mon or 11 Jan. */
 export const shortDate = (iso) => formatSmallWinDate(iso, new Date(), true)

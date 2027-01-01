@@ -80,7 +80,7 @@ body section#activity-units-calculator {
     }
 
     &:focus-visible {
-      outline: 2px solid var(--accent);
+      outline: 2px solid var(--accent) !important;
       outline-offset: 2px;
     }
   }
@@ -474,7 +474,8 @@ body section#activity-units-calculator {
       min-width: 0;
       height: 100%;
       padding: 0;
-      border: none !important; // the themes give every button a border
+      border: none;
+      outline: none;
       border-radius: 0;
       background: none;
       box-shadow: none;
@@ -484,6 +485,7 @@ body section#activity-units-calculator {
       }
 
       &:hover {
+        outline: none;
         background-color: rgb(var(--overlay, 255 255 255) / 0.1);
       }
     }
@@ -610,6 +612,7 @@ body section#activity-units-calculator {
     border: none;
     border-bottom: 1px solid var(--keyline);
     border-radius: 0;
+    outline: none;
     background: none;
     box-shadow: none;
   }
