@@ -75,6 +75,32 @@ body #root .activity .activity-header {
   }
 }
 
+// A title on two lines gets a taller bar, and starts as far down as a title on one line.
+@media (width < 430px) {
+  body #root .activity.activity--titled:has(> .activity-header--long) {
+    --activity-header-height: calc(5.75rem + env(safe-area-inset-top));
+  }
+
+  body #root .activity .activity-header--long {
+    align-items: flex-start;
+
+    > *,
+    .close-btn {
+      margin-top: 12px;
+    }
+
+    > .activity-header__title {
+      margin-top: 1.25rem;
+    }
+  }
+}
+
+@media (width < 360px) {
+  body #root .activity .activity-header--long .activity-header__title {
+    font-size: 1.5rem;
+  }
+}
+
 body.light #root .activity .activity-header__title {
   color: var(--text-primary);
 }

@@ -60,3 +60,33 @@ test('closing a quiz goes back to its start, and closing that leaves it', async 
   await page.locator('.activity .close-btn').click()
   await expect(page).toHaveURL('/')
 })
+
+test('a title on two lines keeps its space above, clear of the content', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 740 })
+  await openApp(page, '/days-counter')
+  const title = page.locator('.activity-header__title')
+  const close = page.locator('.activity-header .close-btn')
+  await expect(title).toHaveText('Days Counter')
+  const oneLine = await title.boundingBox()
+  const closeTop = (await close.boundingBox()).y
+
+  for (const path of ['/book-of-small-wins', '/recovery-quiz', '/recovery-timeline']) {
+    await page.goto(path)
+    await expect(title).not.toHaveText('Days Counter')
+    const box = await title.boundingBox()
+    expect(box.height, path).toBeGreaterThan(oneLine.height * 1.5)
+    expect(Math.abs(box.y - oneLine.y), path).toBeLessThan(1)
+    expect((await close.boundingBox()).y, path).toBe(closeTop)
+    const bar = await page.locator('.activity-header').boundingBox()
+    expect(box.y + box.height, path).toBeLessThan(bar.y + bar.height)
+  }
+})
+
+test('an empty Days Counter says what it is for', async ({ page }) => {
+  await openApp(page, '/days-counter')
+  const title = page.getByRole('heading', { name: "See how far you've come" })
+  await expect(title).toBeVisible()
+  await page.getByRole('button', { name: '(0/10)' }).click()
+  await expect(page.locator('.days-counter__title-input')).toBeVisible()
+  await expect(title).toBeHidden()
+})

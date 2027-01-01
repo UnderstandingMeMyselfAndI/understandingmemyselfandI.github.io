@@ -5,6 +5,9 @@ import CloseBtn from "@buttons/close/CloseBtn"
 import TourBtn from "@buttons/tour/TourBtn"
 import "./activityHeader.scss"
 
+// Titles longer than this take two lines on a phone.
+const ONE_LINE_CHARS = 14
+
 /**
  * The title bar of every main feature: title on the left, close button on the right.
  * Make it a direct child of the feature's `.activity` element, and give that element the
@@ -14,10 +17,13 @@ import "./activityHeader.scss"
 const ActivityHeader = ({ id, onClose, headingId, children }) => {
   const quickExitEnabled = useAppStore((s) => s.quickExitEnabled)
 
+  const title = activities.find((activity) => activity.id === id)?.title
+  const isLong = title?.length > ONE_LINE_CHARS
+
   return (
-    <header className='activity-header'>
+    <header className={"activity-header" + (isLong ? " activity-header--long" : "")}>
       <h1 className='activity-header__title' id={headingId}>
-        {activities.find((activity) => activity.id === id)?.title}
+        {title}
       </h1>
       <TourBtn id={id} />
       {children}

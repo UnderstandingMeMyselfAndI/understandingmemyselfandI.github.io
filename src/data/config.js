@@ -210,6 +210,14 @@ const strings = {
           year: "Per Year",
         },
         add: "Add Counter",
+        empty: {
+          title: "See how far you've come",
+          text: [
+            "Pick the day you stopped, or any day that matters to you. Ummi keeps count from there.",
+            "Add what it was costing you each day, and watch the money you've saved add up too.",
+            "It doesn't have to be a big number. Day one counts.",
+          ],
+        },
         load_error: "Couldn't load your counters. Close this and try again.",
         delete: {
           confirm_delete: {
