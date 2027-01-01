@@ -45,14 +45,14 @@ test('the optional tour can be followed to the end', async ({ page }) => {
   await page.getByRole('button', { name: 'Take a quick tour' }).click()
   const tour = page.getByRole('dialog')
   const titles = [
-    'The tools', 'Why the odd names?', 'Your own tools', 'Book of Small Wins', 'SOS', 'Days Counter', 'More',
+    'Getting around', 'The tools', 'A tour of each feature', 'Book of Small Wins', 'SOS', 'Days Counter', 'More',
     'Recovery Timeline', 'Wheel of Life', 'Units Calculator', 'Lingo & Phrases', 'Take your mind off it',
     'Passcode', 'Quick exit',
   ]
   for (const title of titles) {
     await expect(tour.getByRole('heading', { name: title, exact: true })).toBeVisible()
     // The card must not cover what it is talking about, except the list of tools, which fills the screen.
-    if (!['The tools', 'Why the odd names?'].includes(title)) {
+    if (title !== 'The tools') {
       await expect(async () => {
         const card = await page.locator('.tour__card').boundingBox()
         const lit = await page.locator('.tour__spotlight').boundingBox()

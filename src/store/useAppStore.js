@@ -64,7 +64,7 @@ const EPHEMERAL = {
   activity: -1,
   cameFromMore: false,
   cameFromSos: false,
-  tourOpen: false,
+  tour: null, // QUICK_TOUR, or the id of the feature being shown
   childRoute: [],
   accData: [],
   showToolsOnly: false,
@@ -186,7 +186,7 @@ export const useAppStore = create((set, get) => {
         return { activity: v, cameFromMore: MORE_IDS.includes(v), cameFromSos: v === SOS_ID }
       }),
     goHome: () => set({ activity: -1, cameFromMore: false, cameFromSos: false }),
-    setTourOpen: (v) => set({ tourOpen: v }),
+    setTour: (v) => set({ tour: v }),
     setChildRoute: (v) => set({ childRoute: v }),
     setAccData: (v) => set({ accData: v }),
     setShowToolsOnly: (v) => set({ showToolsOnly: v }),

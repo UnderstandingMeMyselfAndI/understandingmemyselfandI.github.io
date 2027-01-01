@@ -34,7 +34,7 @@ window.__APP_LOADED = true
 
 function App() {
   const activity = useAppStore((s) => s.activity)
-  const tourOpen = useAppStore((s) => s.tourOpen)
+  const tour = useAppStore((s) => s.tour)
   const quickExitEnabled = useAppStore((s) => s.quickExitEnabled)
   const ageVerified = useAppStore((s) => s.ageVerified)
   const savedConsent = localStorage.getItem('cookieConsent')
@@ -87,7 +87,7 @@ function App() {
           {HOME_IDS.includes(activity) && <HomeScreen />}
           {MORE_IDS.includes(activity) && <MoreScreen />}
           {activity === SOS_ID && <SosScreen />}
-          {tourOpen && <Tour />}
+          {tour !== null && <Tour key={tour} id={tour} />}
 
           <SnackBars />
           <PasscodeDialogController />

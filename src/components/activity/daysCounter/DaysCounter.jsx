@@ -366,7 +366,10 @@ const DaysCounter = () => {
                       className='days-counter__carousel-track'
                       style={{ transform: `translateX(-${currentIndex * 100}%)` }}>
                       {dates.map((date, index) => (
-                        <div key={date.id} className='days-counter__carousel-slide'>
+                        <div
+                          key={date.id}
+                          className='days-counter__carousel-slide'
+                          data-current={index === currentIndex || undefined}>
                           <div className='days-counter__card'>
                             
                             <LiveTime start={date.selectedDate} ticking={index === currentIndex} />

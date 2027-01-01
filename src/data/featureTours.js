@@ -1,0 +1,230 @@
+import { DAYS_ID, SOS_ID, TOOLS_ID, WINS_ID } from "./screens"
+
+// The tour behind the tour icon of each feature, by activity id. A feature without one shows no icon.
+// `target` is what a step points at. A step whose target is not on screen, such as the savings before
+// there is a counter, is still shown, in the middle and pointing at nothing. Leave `target` out for the same.
+export const FEATURE_TOURS = {
+  [TOOLS_ID]: [
+    {
+      target: ".tools-wrapper",
+      title: "Find a tool",
+      text: "Short exercises for cravings, tough feelings and big decisions. Swipe up and down, then tap one to open it.",
+    },
+    {
+      target: ".tools-wrapper",
+      title: "Why the odd names?",
+      text: "Many tools are named with letters. Each letter stands for a word, so the name helps you remember what to do. Take H.A.L.T.:",
+      letters: ["Hungry", "Angry", "Lonely", "Tired"],
+      after: "When an urge hits, check those four first.",
+    },
+    {
+      title: "Inside a tool",
+      text: "Each tool is explained in plain language, step by step. Some have videos too.",
+    },
+    {
+      target: ".tools__views",
+      title: "Your own tools",
+      text: "Tap Add inside a tool to save it. You can make your saved tools the first thing you see.",
+    },
+  ],
+  [WINS_ID]: [
+    {
+      target: ".small-wins-empty .small-wins__button, .small-wins-overview__fab",
+      title: "Record a win",
+      text: "Write down something that went well. It can be tiny. You can add more detail, the date and who was with you.",
+    },
+    {
+      target: ".small-wins-overview__list",
+      title: "Look back",
+      text: "Your wins are listed by date. Tap one to read or change it.",
+    },
+    {
+      target: ".small-wins-overview__search",
+      title: "Find a win",
+      text: "Once you have a few wins, search for a word to find one again.",
+    },
+    {
+      target: ".small-wins-overview__tab:nth-of-type(2)",
+      title: "Why Small Wins",
+      text: "Read why writing down the little things helps.",
+    },
+    {
+      title: "Only for you",
+      text: "Your wins are kept encrypted on this device and never sent to Ummi.",
+    },
+  ],
+  [SOS_ID]: [
+    {
+      target: '[aria-labelledby="sos-shortcuts"]',
+      title: "What helps me",
+      text: "Choose the tools and features that help you most, so they're one tap away in a hard moment.",
+    },
+    {
+      target: '[aria-labelledby="sos-urgent"]',
+      title: "Get help now",
+      text: "Find a helpline, or the emergency number for your country.",
+    },
+    {
+      target: '[aria-labelledby="sos-contacts"]',
+      title: "My people",
+      text: "Add people you trust, then call or text them from here. Their details stay on this device.",
+    },
+    {
+      target: '[aria-labelledby="sos-more"]',
+      title: "Help around the world",
+      text: "More places to find support. These open in your browser and need the internet.",
+    },
+  ],
+  [DAYS_ID]: [
+    {
+      target: ".days-counter__add-another-btn",
+      title: "Add a counter",
+      text: "Tap the button to start one. You can have up to 10, and swipe between them.",
+    },
+    {
+      target: "[data-current] .days-counter__card-date",
+      title: "Name it and set the date",
+      text: "Say what you're counting and when you started. Tap the date to change it later.",
+    },
+    {
+      target: "[data-current] .days-counter__cost",
+      title: "What it cost you",
+      text: "Enter what you used to spend each day and choose your currency.",
+    },
+    {
+      target: "[data-current] .days-counter__savings-rates",
+      title: "What you've saved",
+      text: "See your total so far, and how much you save each week, month and year.",
+    },
+    {
+      title: "Only for you",
+      text: "Your counters are kept encrypted on this device and never sent to Ummi.",
+    },
+  ],
+  21: [
+    {
+      title: "What it shows",
+      text: "How your body and mind can change as time goes on. Everybody is different, so yours may not match it.",
+    },
+    {
+      title: "Move through time",
+      text: "Scroll down to go forward. Each part starts with the time it covers.",
+    },
+    {
+      target: ".minimap-track",
+      title: "Jump ahead",
+      text: "The bar at the side shows where you are. Tap anywhere on it to jump to that part.",
+    },
+    {
+      title: "Support, not medical advice",
+      text: "If you feel unwell, or plan to stop drinking or using suddenly, talk to a doctor first.",
+    },
+  ],
+  22: [
+    {
+      target: ".wol__canvas",
+      title: "Score your life",
+      text: "Tap each part of the wheel to score that area. The middle is the lowest and the outer edge is the best it can be.",
+    },
+    {
+      target: ".wol__canvas",
+      title: "See your balance",
+      text: "Once every area has a score, a line joins them up. Dips show what may need some care.",
+    },
+    {
+      target: ".wol__control-label",
+      title: "Remember your wheels",
+      text: "Tick this if you want to save wheels and see how things change.",
+    },
+    {
+      target: ".wol__controls",
+      title: "The buttons",
+      text: "From left to right: compare your saved wheels, delete them all, save this wheel, and start again.",
+    },
+    {
+      target: ".wol__btn-instructions",
+      title: "Full instructions",
+      text: "Tap the question mark to read more about the wheel.",
+    },
+  ],
+  5: [
+    {
+      target: ".ummi-uc__button-measures",
+      title: "Pick a drink",
+      text: "Choose from common drinks, such as a pint or a large glass of wine.",
+    },
+    {
+      target: ".ummi-uc__custom-drink-form",
+      title: "Or add your own",
+      text: "Enter how many, the size in ml and the strength in %. You'll find both on the label.",
+    },
+    {
+      target: ".ummi-uc__selected-measures",
+      title: "Your list",
+      text: "Every drink you add shows here with its units. Tap one to take it off.",
+    },
+    {
+      target: ".ummi-uc__drinks-total-wrap",
+      title: "Your total",
+      text: "This adds up the units in all your drinks.",
+    },
+  ],
+  13: [
+    {
+      target: "#lingo .search-input-field",
+      title: "Search",
+      text: "Type a word or saying you've heard in a recovery group.",
+    },
+    {
+      target: "#lingo .search-list",
+      title: "Find out what it means",
+      text: "Or scroll through the list. Tap any entry to read what it means.",
+    },
+  ],
+  23: [
+    {
+      target: ".quiz-start .level-selection",
+      title: "Choose a level",
+      text: "Start with easy, or try medium or hard.",
+    },
+    {
+      target: ".quiz-start .opt-in-section",
+      title: "Track your progress",
+      text: "Tick the box to record your scores. Stats then shows how you've done.",
+    },
+    {
+      target: ".quiz-start .start-button",
+      title: "Play",
+      text: "Pick an answer to each question and find out more about it. Close a quiz at any time to come back to the start.",
+    },
+  ],
+  24: [
+    {
+      target: ".peng-canvas",
+      title: "How to play",
+      text: "Keep the ball out of your side and get it past the other paddle. On a phone, touch and hold your half to move. On a computer, use W and S.",
+    },
+    {
+      target: ".activity-peng-game .button-group",
+      title: "Start and pause",
+      text: "Start a game here. You can pause or stop whenever you like.",
+    },
+    {
+      target: ".activity-peng-game .settings-button",
+      title: "Make it yours",
+      text: "Change the ball, the paddles and which side you play on.",
+    },
+  ],
+  6: [
+    {
+      target: ".wallpaper-gallery .carousel-container",
+      title: "Look through them",
+      text: "Swipe left and right, or use the arrows, to see every wallpaper.",
+    },
+    {
+      target: ".wallpaper-gallery .download-icon",
+      title: "Save one",
+      text: "Tap here to download the one you're looking at. It's free. Then set it as your background in your device's settings.",
+    },
+  ],
+}

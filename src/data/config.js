@@ -953,25 +953,25 @@ const strings = {
       back: "Back",
       done: "Done",
       skip: "Skip",
+      open: "Show me around",
+      // The quick tour. Each feature's own tour is in featureTours.js.
       // `target` is what a step points at. `feature` is an activity id: the step is left out when that
       // feature is turned off. `on: "more"` opens More first. The rest show on the tools.
       steps: [
+        {
+          target: ".toolbar",
+          title: "Getting around",
+          text: "These buttons stay at the bottom of the main screens. Tap one to go there.",
+        },
         {
           target: ".tools-wrapper",
           title: "The tools",
           text: "Short exercises for cravings, tough feelings and big decisions. Swipe up and down, then tap one to open it.",
         },
         {
-          target: ".tools-wrapper",
-          title: "Why the odd names?",
-          text: "Many tools are named with letters. Each letter stands for a word, so the name helps you remember what to do. Take H.A.L.T.:",
-          letters: ["Hungry", "Angry", "Lonely", "Tired"],
-          after: "When an urge hits, check those four first.",
-        },
-        {
-          target: ".tools__views",
-          title: "Your own tools",
-          text: "Tap Add inside a tool to save it. You can make your saved tools the first thing you see.",
+          target: ".tools .tour-btn",
+          title: "A tour of each feature",
+          text: "Look for this icon at the top of a feature. Tap it and we'll show you how that feature works.",
         },
         {
           target: '.toolbar [data-activity="25"]',
@@ -1043,7 +1043,7 @@ const strings = {
           on: "more",
           target: '.more [data-activity="tour"]',
           title: "That's it",
-          text: "You can take this tour again from here at any time.",
+          text: "Take this tour again from here at any time. For more on one feature, open it and tap the same icon at the top.",
         },
       ],
     },

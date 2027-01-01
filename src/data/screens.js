@@ -17,5 +17,8 @@ export const MORE_IDS = [MORE_ID, 13, SHARE_ID, 15, 16, 18, 20, THEME_ID]
 
 export const TAB_BAR_IDS = [...HOME_IDS, ...MORE_IDS, DAYS_ID, WINS_ID, SOS_ID]
 
+// The tour of the whole app. The other tours are named by the id of their feature.
+export const QUICK_TOUR = "quick"
+
 // Page loads that still get the full welcome.
 export const EARLY_VISITS = 3
