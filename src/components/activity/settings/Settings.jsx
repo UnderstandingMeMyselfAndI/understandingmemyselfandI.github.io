@@ -29,13 +29,20 @@ function SettingRow({ setting }) {
   }
 
   const extraClasses = Array.isArray(setting.classnames) ? setting.classnames.join(' ') : ''
-  const rowClasses = ['settings__group-row', extraClasses, value ? 'feature-active' : 'feature-inactive']
+  const isOffFeature = !value && !setting.isConsent
+  const rowClasses = ['settings__group-row', extraClasses, value ? 'feature-active' : 'feature-inactive', isOffFeature && 'feature-off']
     .filter(Boolean)
     .join(' ')
 
   return (
     <div className={rowClasses}>
       <div className='settings__group-check-box-row'>
+        {/* The checkbox already tells screen readers. */}
+        {isOffFeature && (
+          <span className='settings__off' aria-hidden='true'>
+            {strings.settingOff}
+          </span>
+        )}
         <label htmlFor={setting.name} className={value ? 'checked' : ''}>
           {parse(DOMPurify.sanitize(setting.label))}
         </label>

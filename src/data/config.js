@@ -1125,6 +1125,7 @@ const strings = {
     notNow: "Not now",
     close: "Close",
   },
+  settingOff: "Off",
   // Shown when someone sets up or changes their passcode.
   lockExplained:
     "The passcode screen looks like a calculator and never mentions Ummi. Press = to unlock. Press ? for helplines, or if you forget your passcode.",

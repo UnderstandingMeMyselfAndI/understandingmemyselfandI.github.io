@@ -106,6 +106,7 @@ const settingsData = [
     settings: [
       {
         name: 'UsageConsent',
+        isConsent: true, // a free choice, so it is never highlighted when it is off
         stateSelector: (state) => state.usageConsent === true,
         setStateAction: (state) => state.setUsageConsent,
         label: 'Share how you use Ummi',

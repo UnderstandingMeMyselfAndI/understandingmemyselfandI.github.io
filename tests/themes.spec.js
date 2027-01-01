@@ -128,6 +128,37 @@ test('the snackbar is orange with dark text in every theme, and clear of quick e
   }
 })
 
+test('features that are off stand out in settings in every theme, with a label and not only colour', async ({ page }) => {
+  await openApp(page, '/settings')
+  const row = (name) => page.locator('.settings__group-row').filter({ has: page.getByRole('checkbox', { name, exact: true }) })
+  const quiz = row('Enable Quiz')
+  await expect(page.locator('.settings__off')).toHaveCount(0)
+  // Sharing how you use the app is a free choice, so nothing nudges people to turn it on.
+  await expect(row('Share how you use Ummi').getByRole('checkbox')).not.toBeChecked()
+
+  const height = (await quiz.boundingBox()).height
+  await quiz.getByRole('checkbox').uncheck()
+  await expect(page.locator('.settings__off')).toHaveCount(1)
+  await expect(quiz.getByText('Off', { exact: true })).toBeVisible()
+  expect((await quiz.boundingBox()).height).toBeCloseTo(height, 0)
+
+  for (const theme of ['light', 'dark', 'full-colour']) {
+    await page.evaluate((name) => {
+      document.documentElement.dataset.theme = name
+      document.body.classList.toggle('light', name === 'light')
+      document.body.classList.toggle('dark', name !== 'light')
+    }, theme)
+    await quiz.scrollIntoViewIfNeeded()
+    const look = (locator) => locator.evaluate((el) => getComputedStyle(el).borderTopColor + getComputedStyle(el).backgroundColor)
+    expect(await look(quiz), theme).not.toBe(await look(row('Enable Wheel of Life')))
+    const faint = (await faintText(page)).filter(({ where, text }) => /^Off$|Quiz/.test(text) && !where.includes('title'))
+    if (theme !== 'full-colour') expect(faint, theme).toEqual([])
+  }
+
+  await quiz.getByRole('checkbox').check()
+  await expect(page.locator('.settings__off')).toHaveCount(0)
+})
+
 test('the light theme uses grey, not blue, for its buttons and blocks', async ({ page }) => {
   await useTheme(page, 'light')
   await openApp(page, '/sos')
