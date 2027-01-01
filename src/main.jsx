@@ -9,6 +9,7 @@ import { usePrivateStore } from "@store/usePrivateStore"
 import { migrateIfNeeded, watchForUnlockAndMigrate } from "@utils/migrateKeyvalToSettings"
 import { hasPasscode, subscribeLockState } from "@utils/securityGate"
 import { migrateDaysCounter } from "@utils/daysCounterStorage"
+import { migrateQuiz } from "@utils/quizStorage"
 import { initSessionLock, onBeforeLock } from "@utils/sessionLock"
 
 if (import.meta.env.DEV) {
@@ -52,6 +53,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
     subscribeLockState(async ({ unlocked }) => {
       if (unlocked) {
         migrateDaysCounter().catch((err) => console.error("[days-counter] migration will retry:", err))
+        migrateQuiz().catch((err) => console.error("[quiz] migration will retry:", err))
         // Finish any import first, or the store could save defaults over it.
         await migrateIfNeeded().catch(() => {}) // logged by watchForUnlockAndMigrate
         await usePrivateStore.getState().hydrate()
@@ -62,7 +64,9 @@ ReactDOM.createRoot(document.getElementById("root")).render(
       usePrivateStore.getState().reset()
       const { useSmallWinsStore } = await import("@store/useSmallWinsStore")
       useSmallWinsStore.getState().reset()
-      // Days Counter and the Units Tracker keep their data in component state, which the lock screen unmounts.
+      const { default: useQuizStore } = await import("@activity/quiz/useQuizStore")
+      useQuizStore.getState().reset()
+      // Days Counter and the Units Calculator keep their data in component state, which the lock screen unmounts.
       // Add more PII stores here as features migrate.
     })
 
@@ -86,6 +90,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
     // 6. If no passcode, private store hydrates immediately from device key.
     if (!hasPasscode()) {
       migrateDaysCounter().catch((err) => console.error("[days-counter] migration will retry:", err))
+      migrateQuiz().catch((err) => console.error("[quiz] migration will retry:", err))
       await usePrivateStore.getState().hydrate()
     }
 

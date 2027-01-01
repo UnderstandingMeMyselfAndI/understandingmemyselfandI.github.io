@@ -133,6 +133,7 @@ it('resetting a forgotten passcode wipes the data and allows a fresh start', asy
     settings: null,
     counters: [],
     units: app.units.EMPTY_UNITS,
+    quiz: app.quiz.EMPTY_QUIZ,
   })
   await addPersonalData(app)
   expect((await readPersonalData(app)).titles).toEqual([WIN.title])
