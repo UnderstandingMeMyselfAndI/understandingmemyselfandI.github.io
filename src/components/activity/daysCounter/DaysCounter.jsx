@@ -13,6 +13,7 @@ import { prefetchActivity } from "@activity/activityLoaders"
 import { strings } from '@data/config.js'
 import { flushCounters, loadCounters, saveCounters } from '@utils/daysCounterStorage'
 import { onBeforeLock } from '@utils/sessionLock'
+import { offerSecurity } from '@utils/securityOffer'
 import { weekPercentageProgress, monthPercentageProgress, yearPercentageProgress } from '@js/utils.js'
 import LiveTime from './LiveTime'
 import { elapsedSince } from './elapsed'
@@ -179,6 +180,7 @@ const DaysCounter = () => {
       ...(dailyCostValue !== null && { dailyCost: dailyCostValue }),
     }
     setDates(newDates)
+    if (dateValue || labelValue.trim()) offerSecurity()
     if (isDateChange) setEditingDateIndex(-1)
   }
 

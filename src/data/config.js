@@ -317,7 +317,7 @@ const strings = {
       content: [
         "Any personal data you provide to us is stored <strong><u>only on your device.</u></strong>",
         "You can remove the data at anytime.",
-        "Any data sent externally of your device is encrypted and anonymised so it cannot be used to identify you. This data is for analytics and is used to improve the app.",
+        "If you agree, we count which parts of Ummi are used, to improve the app. Your name, your entries and your dates are never included. You can change this in Settings.",
         "<strong><u>We will never sell your data.</u></strong>",
       ],
       btnLabel: "",
@@ -934,7 +934,7 @@ const strings = {
   },
   home: {
     seeTools: "See the tools",
-    passcode: "Passcode",
+    secure: "Secure",
     takeTour: "Take a quick tour",
     hintNone: "Save the tools that work for you and you can make them your home screen.",
     hintSaved: "Open My tools and you can make them your home screen.",
@@ -1037,8 +1037,8 @@ const strings = {
         },
         {
           on: "more",
-          target: '.more [data-activity="passcode"]',
-          title: "Passcode",
+          target: '.more [data-activity="secure"]',
+          title: "Secure",
           text: "Lock Ummi behind a screen that looks like a calculator.",
         },
         {
@@ -1057,9 +1057,29 @@ const strings = {
     },
   },
   quickExit: { label: "Quick exit" },
+  usageConsent: {
+    title: "Can we count how Ummi is used?",
+    summary:
+      "It shows us which tools help, so we can improve them. We never see your name, anything you write, or your dates. Ummi works the same if you say no.",
+    detailsTitle: "What is counted",
+    details: [
+      "The screens you open and when, such as a tool or the quiz. Because Ummi is about recovery, this can say something about your health, so we only do it if you agree.",
+      "Your type of device, browser, screen size and language, and your approximate location, worked out from your internet address.",
+      "The website or short link, such as one on a leaflet, that brought you here.",
+      "A service called Umami counts this for us. It sets no cookies, and we do not use it for advertising.",
+    ],
+    change: "You can change your mind at any time in Settings.",
+    refuse: "No thanks",
+    agree: "Yes, I agree",
+  },
   unsupported: {
     title: "Browser not supported",
     text: "This app needs Web Crypto to encrypt your data. Please update your browser.",
+  },
+  biometrics: {
+    enable: "Enter your current passcode to enable biometric unlock. Your device may ask for your fingerprint or face twice: to save a passkey, then to check it.",
+    noSecureKey: "Your passkey app does not give Ummi the secure key it needs. Use your passcode instead, or try again and save the passkey in a different app, such as Google Password Manager.",
+    notFinished: "Biometric unlock is not on yet. Please try again and approve both requests from your device.",
   },
   // Shown while locked. Never name the app, a feature or recovery here.
   lock: {
@@ -1092,6 +1112,18 @@ const strings = {
       back: "Back",
       failed: "That didn't work. Please try again.",
     },
+  },
+  security: {
+    title: "Secure",
+    intro: "Choose how to lock Ummi, so only you can open it on this device.",
+    offer: "You've added something personal. Would you like to lock Ummi, so only you can open it on this device?",
+    passcode: "Passcode",
+    passcodeHint: "Unlock with a number only you know.",
+    biometrics: "Biometrics",
+    biometricsHint: "Unlock with your fingerprint or face. You'll set a passcode first, as a backup.",
+    unsupported: "Not supported on this device.",
+    notNow: "Not now",
+    close: "Close",
   },
   // Shown when someone sets up or changes their passcode.
   lockExplained:

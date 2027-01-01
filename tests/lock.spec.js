@@ -1,4 +1,4 @@
-import { test, expect, andSave, openApp, moreTile, tab } from './app.js'
+import { test, expect, andSave, choosePasscode, openApp, moreTile, tab } from './app.js'
 
 const PASSCODE = '482915'
 const heading = (page) => page.getByRole('heading', { name: 'Enter passcode' })
@@ -9,10 +9,8 @@ const press = async (page, keys) => {
 
 async function setPasscode(page) {
   await page.goto('/more')
-  await moreTile(page, 'Passcode').click()
-  await page.getByLabel(/^Passcode/).fill(PASSCODE)
-  await page.getByLabel('Confirm Passcode', { exact: true }).fill(PASSCODE)
-  await page.locator('.pc-form').getByRole('button', { name: 'Secure' }).click()
+  await moreTile(page, 'Secure').click()
+  await choosePasscode(page, PASSCODE)
   await page.locator('.pc-dialog__actions').getByRole('button', { name: 'Close' }).click()
 }
 
@@ -27,11 +25,12 @@ const givesAway = (page) =>
     return all.filter((text) => /ummi|recover|addict|sober|small win|counter|tool|lingo|wheel|understanding|sos\b|\/bgs\//i.test(text))
   })
 
-test('More has a Passcode button, for setting one up and then for its options', async ({ page }) => {
+test('More has a Secure button, which offers a passcode and then its options', async ({ page }) => {
   await openApp(page, '/more')
   await setPasscode(page)
-  await moreTile(page, 'Passcode').click()
-  await expect(page.getByRole('heading', { name: 'Passcode Settings' })).toBeVisible()
+  await moreTile(page, 'Secure').click()
+  await expect(page.getByRole('heading', { name: 'Secure', exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: /^Change passcode/ })).toBeVisible()
   await expect(page.getByText('looks like a calculator')).toBeVisible()
 })
 
@@ -59,7 +58,7 @@ test('Lock now hides the screen that was open, and Back does not show its addres
   await press(page, [...PASSCODE, 'Unlock'])
   await tab(page, 'Days').click()
   await tab(page, 'More').click()
-  await moreTile(page, 'Passcode').click()
+  await moreTile(page, 'Secure').click()
   await page.getByRole('button', { name: /^Lock now/ }).click()
   await expect(heading(page)).toBeVisible()
   await expect(page).toHaveURL('/')
@@ -127,11 +126,12 @@ test('a forgotten passcode can be reset, which deletes everything', async ({ pag
 
 test('the browser is never given a passcode to save or fill in', async ({ page }) => {
   await openApp(page, '/more')
-  await moreTile(page, 'Passcode').click()
+  await moreTile(page, 'Secure').click()
+  await page.getByRole('button', { name: /^Passcode/ }).click()
   const field = page.getByLabel(/^Passcode/)
   await expect(field).toHaveCSS('-webkit-text-security', 'disc')
   await expect(page.locator('input[type="password"]')).toHaveCount(0)
-  await page.locator('.pc-dialog__actions').getByRole('button', { name: 'Cancel' }).click()
+  await page.locator('.pc-dialog__actions').getByRole('button', { name: 'Back' }).click()
   await setPasscode(page)
 
   // Changing it, turning it off and turning on biometrics ask for it too.
@@ -141,7 +141,7 @@ test('the browser is never given a passcode to save or fill in', async ({ page }
     await expect(page.locator('input, form')).toHaveCount(0)
     await press(page, [...PASSCODE, 'Unlock'])
     await tab(page, 'More').click()
-    await moreTile(page, 'Passcode').click()
+    await moreTile(page, 'Secure').click()
     await page.getByRole('button', { name: option }).click()
     await expect(page.locator('.pc-form input').first()).toHaveCSS('-webkit-text-security', 'disc')
     await expect(page.locator('input[type="password"]')).toHaveCount(0)
@@ -215,4 +215,113 @@ test('the Ummi logo plays after the right passcode and never before, and a tap s
   })).toBe(true)
   await splash.click()
   await expect(splash).toHaveCount(0, { timeout: 300 }) // long before it would end
+})
+
+/** A phone with a fingerprint reader. `atSetup` is what it says about secure keys when the passkey is made. */
+async function addFingerprintReader(page, { hasPrf = true, atSetup } = {}) {
+  const cdp = await page.context().newCDPSession(page)
+  await cdp.send('WebAuthn.enable')
+  const { authenticatorId } = await cdp.send('WebAuthn.addVirtualAuthenticator', {
+    options: {
+      protocol: 'ctap2',
+      ctap2Version: 'ctap2_1',
+      transport: 'internal',
+      hasResidentKey: true,
+      hasUserVerification: true,
+      hasPrf,
+      isUserVerified: true,
+      automaticPresenceSimulation: true,
+    },
+  })
+  if (atSetup) {
+    await page.addInitScript((answer) => {
+      const real = PublicKeyCredential.prototype.getClientExtensionResults
+      PublicKeyCredential.prototype.getClientExtensionResults = function () {
+        return this.response instanceof AuthenticatorAttestationResponse ? answer : real.call(this)
+      }
+    }, atSetup)
+  }
+  return {
+    passkeys: async () => (await cdp.send('WebAuthn.getCredentials', { authenticatorId })).credentials,
+    forget: () => cdp.send('WebAuthn.clearCredentials', { authenticatorId }),
+    refuse: () => cdp.send('WebAuthn.setUserVerified', { authenticatorId, isUserVerified: false }),
+  }
+}
+
+async function turnOnBiometrics(page) {
+  await moreTile(page, 'Secure').click()
+  await page.getByRole('button', { name: /^Biometrics/ }).click()
+  await page.getByLabel('Current passcode', { exact: true }).fill(PASSCODE)
+  await page.getByRole('button', { name: 'Enable', exact: true }).click()
+}
+
+// Samsung Pass says nothing about secure keys when the passkey is made, then gives one when it is used.
+for (const [phone, atSetup] of [['says so at setup', undefined], ['says nothing at setup', {}], ['says no at setup', { prf: { enabled: false } }]]) {
+  test(`biometrics unlock the app on a phone that has secure keys and ${phone}`, async ({ page }) => {
+    const reader = await addFingerprintReader(page, { atSetup })
+    await openApp(page, '/more')
+    await setPasscode(page)
+    await turnOnBiometrics(page)
+    await expect(page.getByText('Biometric unlock is enabled.')).toBeVisible()
+    expect((await reader.passkeys()).map((key) => key.isResidentCredential)).toEqual([true])
+
+    await page.reload()
+    await expect(page.locator('.more__grid')).toBeVisible() // the lock screen asks for the fingerprint by itself
+    await expect(heading(page)).toHaveCount(0)
+  })
+}
+
+test('a phone without secure keys says so, and the passcode still works', async ({ page }) => {
+  await addFingerprintReader(page, { hasPrf: false })
+  await openApp(page, '/more')
+  await setPasscode(page)
+  await turnOnBiometrics(page)
+  await expect(page.getByRole('alert')).toContainText('does not give Ummi the secure key')
+  await page.reload()
+  await press(page, [...PASSCODE, 'Unlock'])
+  await expect(page.locator('.more__grid')).toBeVisible()
+})
+
+test('a fingerprint that is cancelled or not recognised is not called an unsupported phone', async ({ page }) => {
+  const reader = await addFingerprintReader(page)
+  await openApp(page, '/more')
+  await setPasscode(page)
+  await reader.refuse()
+  await turnOnBiometrics(page)
+  await expect(page.getByRole('alert')).toContainText('Please try again')
+})
+
+test('turning biometrics on again uses the passkey the phone has, or makes one if it was deleted', async ({ page }) => {
+  const reader = await addFingerprintReader(page, { atSetup: {} })
+  const enabled = page.getByText('Biometric unlock is enabled.')
+  const close = () => page.locator('.pc-dialog__actions').getByRole('button', { name: 'Close' }).click()
+  const turnOff = async () => {
+    await moreTile(page, 'Secure').click()
+    await page.getByRole('button', { name: /^Disable biometrics/ }).click()
+    await page.getByLabel('Current passcode', { exact: true }).fill(PASSCODE)
+    await page.getByRole('button', { name: 'Disable', exact: true }).click()
+    await expect(page.getByText('Biometric unlock is disabled.')).toBeVisible()
+    await close()
+  }
+  await openApp(page, '/more')
+  await setPasscode(page)
+  await turnOnBiometrics(page)
+  await expect(enabled).toBeVisible()
+  await close()
+  const [first] = await reader.passkeys()
+
+  await turnOff()
+  await turnOnBiometrics(page)
+  await expect(enabled).toBeVisible()
+  await close()
+  expect((await reader.passkeys()).map((key) => key.credentialId)).toEqual([first.credentialId])
+
+  await turnOff()
+  await reader.forget()
+  await turnOnBiometrics(page)
+  await expect(page.getByRole('alert')).toContainText('Please try again')
+  await page.getByRole('button', { name: 'Enable', exact: true }).click()
+  await expect(enabled).toBeVisible()
+  await page.reload()
+  await expect(page.locator('.more__grid')).toBeVisible()
 })

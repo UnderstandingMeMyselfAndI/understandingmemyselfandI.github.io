@@ -1,6 +1,7 @@
 import useAppStore from '@store/useAppStore'
 import { useState, useEffect } from 'react'
 import { trackEvent } from '@js/analytics/analytics'
+import { offerSecurity } from '@utils/securityOffer'
 import './styles.scss'
 
 const NewsletterSignUp = () => {
@@ -11,7 +12,6 @@ const NewsletterSignUp = () => {
   const setNss = useAppStore((s) => s.setNSS)
   const setIsModal = useAppStore((s) => s.setIsModal)
   const isModal = useAppStore((s) => s.isModal)
-  const gae = useAppStore((s) => s.gae) // Google Analytics Enabled
   // TODO #22 [ ]: Ensure that Newsletter menu item is removed after user sign up. Should also be recorded in the store
   // TODO #23 : Check form validation and UX
   const [open, setOpen] = useState(true)
@@ -45,13 +45,10 @@ const NewsletterSignUp = () => {
 
   const onSuccess = () => {
     setNss(true)
-    trackEvent('NLTR_sub_success', {}, gae)
+    offerSecurity()
+    trackEvent('newsletter_signup')
   }
-  const onError = (msg) => {
-    // Extract code if possible or just log generic
-    const code = 'generic' // We might parse msg if it has a standardized format
-    trackEvent(`NLTR_Brevo_Fail_${code}`, { message: msg }, gae)
-  }
+  const onError = () => trackEvent('newsletter_error')
 
   const [formData, setFormData] = useState({
     email: '',
@@ -79,17 +76,14 @@ const NewsletterSignUp = () => {
 
     if (!formData.email) {
       newErrors.email = 'Email address is required.'
-      trackEvent('NLTR_sub_email_fail', { reason: 'empty' }, gae)
       isValid = false
     } else if (!emailRegex.test(formData.email)) {
       newErrors.email = 'Please enter a valid email address.'
-      trackEvent('NLTR_sub_email_fail', { reason: 'invalid_format' }, gae)
       isValid = false
     }
 
     if (!checked) {
       newErrors.checkbox = 'You must agree to the terms.'
-      trackEvent('NLTR_sub_terms_fail', {}, gae)
       isValid = false
     }
 

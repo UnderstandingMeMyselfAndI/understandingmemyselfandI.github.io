@@ -4,6 +4,7 @@
 import { create } from 'zustand'
 import data from '@data/tools'
 import { loadApp, saveApp } from '@utils/settingsStorage'
+import { offerSecurity } from '@utils/securityOffer'
 
 const DEFAULTS = {
   // Tools
@@ -116,6 +117,7 @@ export const usePrivateStore = create((set, get) => {
       update({
         wheelHistory: [...get().wheelHistory, { ...entry, date: new Date().toISOString() }],
       })
+      offerSecurity()
     },
     removeWheelEntry: (index) => {
       update({ wheelHistory: get().wheelHistory.filter((_, i) => i !== index) })
@@ -131,6 +133,7 @@ export const usePrivateStore = create((set, get) => {
       update({
         sosContacts: exists ? contacts.map((c) => (c.id === contact.id ? contact : c)) : [...contacts, contact],
       })
+      offerSecurity()
     },
     removeSosContact: (id) => update({ sosContacts: get().sosContacts.filter((c) => c.id !== id) }),
 

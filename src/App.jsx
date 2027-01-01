@@ -8,7 +8,7 @@ import Backdrop from '@components/backdrop/Backdrop'
 
 import SnackBars from '@ui/snackbars/SnackBars.jsx'
 import PasscodeDialogController from './components/security/PasscodeDialogController'
-import CookieConsent from '@activity/cookieConsent/CookieConsent'
+import UsageConsent from '@components/usageConsent/UsageConsent'
 import UmmiAgeGate from '@components/ageGate/UmmiAgeGate'
 import AppLoading from '@ui/loading/AppLoading'
 import Exit from '@ui/exit/Exit'
@@ -37,7 +37,7 @@ function App() {
   const tour = useAppStore((s) => s.tour)
   const quickExitEnabled = useAppStore((s) => s.quickExitEnabled)
   const ageVerified = useAppStore((s) => s.ageVerified)
-  const savedConsent = localStorage.getItem('cookieConsent')
+  const usageConsent = useAppStore((s) => s.usageConsent)
   const hasHydrated = useAppStore((s) => s._hasHydrated)
   const locked = useLocked()
   const [wasLocked, setWasLocked] = useState(locked)
@@ -99,7 +99,7 @@ function App() {
       <Backdrop initialImageId={2} initialDelay={3000} interval={6000} parallaxStrength={0} className='backdrop' />
       <Routing />
       <Vcn />
-      {!savedConsent && <CookieConsent />}
+      {usageConsent === null && <UsageConsent />}
     </div>
   )
 }

@@ -16,7 +16,8 @@ const DEFAULTS = {
   quickExitMessageEnabled: true,
 
   // Consent / onboarding
-  allowCookies: true,
+  // May we count which screens are opened? null means not asked yet.
+  usageConsent: null,
   allowThirdPartyCookies: true,
   showQuickExitOnboarding: true,
 
@@ -39,7 +40,6 @@ const DEFAULTS = {
 
   // Misc
   spv: false,
-  gae: true,
   currency: "USD",
 
   // Quick exit
@@ -61,6 +61,7 @@ const EPHEMERAL = {
   snackbarAction: null,
   showSnackbar: false,
   passcodeDialogRequest: 0,
+  isSecurityOffer: false, // whether that request came from securityOffer.js
   activity: -1,
   cameFromMore: false,
   cameFromSos: false,
@@ -125,7 +126,7 @@ export const useAppStore = create((set, get) => {
     enableQuickExit: (v) => update({ quickExitEnabled: v }),
     enableQuickExitMessage: (v) => update({ quickExitMessageEnabled: v }),
 
-    setAllowCookies: (v) => update({ allowCookies: v }),
+    setUsageConsent: (v) => update({ usageConsent: v }),
     setAllowThirdPartyCookies: (v) => update({ allowThirdPartyCookies: v }),
     setShowQuickExitOnboarding: (v) => update({ showQuickExitOnboarding: v }),
 
@@ -146,7 +147,6 @@ export const useAppStore = create((set, get) => {
     },
 
     setSpv: (v) => update({ spv: v }),
-    setGAE: (v) => update({ gae: v }),
     setCurrency: (v) => update({ currency: v }),
 
     setQuickExitURL: (v) => update({ quickExitURL: v }),
@@ -160,7 +160,6 @@ export const useAppStore = create((set, get) => {
     setQeu: (v) => get().setQuickExitURL(v),
     setQe: (v) => get().enableQuickExit(v),
     setQem: (v) => get().enableQuickExitMessage(v),
-    setC: (v) => get().setAllowCookies(v),
     setTPC: (v) => get().setAllowThirdPartyCookies(v),
     setIns: (v) => get().setIsInstallable(v),
     setIsISN: (v) => get().setIsInstalled(v),
@@ -175,7 +174,10 @@ export const useAppStore = create((set, get) => {
     clearSnackbar: () => set({ message: "", snackbarAction: null }),
     setShowSnackbar: (v) => set({ showSnackbar: v }),
     setSnackbarAction: (v) => set({ snackbarAction: v }),
-    requestPasscodeDialog: () => set((s) => ({ passcodeDialogRequest: s.passcodeDialogRequest + 1 })),
+    requestPasscodeDialog: () =>
+      set((s) => ({ passcodeDialogRequest: s.passcodeDialogRequest + 1, isSecurityOffer: false })),
+    requestSecurityOffer: () =>
+      set((s) => ({ passcodeDialogRequest: s.passcodeDialogRequest + 1, isSecurityOffer: true })),
     // Activities close by going to -1. One opened from More or SOS goes back there instead.
     setActivity: (v) =>
       set((s) => {

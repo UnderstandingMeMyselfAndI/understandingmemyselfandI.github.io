@@ -3,6 +3,7 @@ import PropTypes from "prop-types"
 import ButtonSimple from "../buttons/ButtonSimple"
 import parse from "html-react-parser"
 import DOMPurify from "dompurify"
+import { useRegisterModal } from "@utils/modalDepth"
 import "./confirm.scss"
 
 const Confirm = ({
@@ -18,6 +19,7 @@ const Confirm = ({
   fitContent = false,
   isfullscreen = true,
 }) => {
+  useRegisterModal()
   const [show, setShow] = useState(false)
   const handleConfirm = () => {
     setShow(false)

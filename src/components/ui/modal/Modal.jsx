@@ -1,5 +1,6 @@
 import PropTypes from "prop-types"
 import ButtonSimple from "@buttons/ButtonSimple"
+import { useRegisterModal } from "@utils/modalDepth"
 import "./modal.scss"
 
 const Modal = ({
@@ -15,6 +16,7 @@ const Modal = ({
   showCancel = false,
   showConfirm = Boolean(onConfirm), // without it, a dialog with one button could not be closed
 }) => {
+  useRegisterModal()
   const handleCancel = () => {
     if (!onCancel) { console.warn("No cancel handler passed to modal"); return }
     onCancel()

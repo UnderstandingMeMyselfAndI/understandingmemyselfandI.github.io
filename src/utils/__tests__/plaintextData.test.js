@@ -233,15 +233,17 @@ describe.each(WAYS)('%s', (_, erase) => {
     await expectErased()
   })
 
-  it('stops the open quiz from writing its history back', async () => {
+  it('stops an open quiz from bringing its history back', async () => {
     const app = await open()
     await addPlaintext(app)
     const { default: quiz } = await import('@activity/quiz/useQuizStore')
+    await quiz.getState().hydrate()
     expect(quiz.getState().playCount).toBe(4)
     await erase(app)
+    expect(quiz.getState()).toMatchObject({ playCount: 0, history: [], scores: {} })
+    await quiz.getState().setOptIn(true) // any later change saves the whole record
     expect(readLocalStorage()).not.toHaveProperty('ummi-quiz')
-    quiz.getState().setOptIn(true) // any later change saves the whole store
-    expect(JSON.parse(localStorage.getItem('ummi-quiz')).state).toMatchObject({ playCount: 0, history: [], scores: {} })
+    expect(await app.quiz.loadQuiz()).toEqual({ playCount: 0, history: [], scores: {}, optIn: true })
   })
 
   it('can be finished by erasing again if the browser dies part way', async () => {
@@ -263,11 +265,10 @@ describe.each(WAYS)('%s', (_, erase) => {
 // If this fails, you added a place that writes to localStorage. If the data is personal, encrypt it
 // (see AGENTS.md) or add its key to plaintextData.js. Then add it to the right list here.
 describe('every place that writes to localStorage', () => {
-  const PERSONAL_WRITERS = ['components/activity/quiz/useQuizStore.js: ummi-quiz']
+  const PERSONAL_WRITERS = []
   const OTHER_WRITERS = [
-    "components/activity/cookieConsent/CookieConsent.jsx: 'cookieConsent'",
-    "components/activity/cookieConsent/CookieConsent.jsx: 'cookieConsentDate'",
     'store/useThemeStore.js: THEME_KEY',
+    'utils/passkeys.js: MADE_BEFORE', // a random passkey id
     'store/useGameStore.js: ummi-game-store', // game settings, in idb-keyval
     'utils/securityGate.js: key', // passcode bookkeeping, removed by resetPasscode()
   ]

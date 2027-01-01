@@ -23,7 +23,6 @@ export default function AppMenu() {
   const setIsModal = useAppStore((s) => s.setIsModal)
   const isInstalled = useAppStore((s) => s.isInstalled)
   const isInstallable = useAppStore((s) => s.isInstallable)
-  const gae = useAppStore((s) => s.gae)
   const nss = useAppStore((s) => s.nss)
 
   // Derived, not stored.
@@ -52,7 +51,6 @@ export default function AppMenu() {
     toolsEnabled,
     isInstalled,
     isInstallable,
-    gae,
     nss,
   }
 
