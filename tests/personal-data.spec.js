@@ -1,4 +1,4 @@
-import { test, expect, andSave, openApp, tab } from './app.js'
+import { test, expect, andSave, choosePasscode, moreTile, openApp, tab } from './app.js'
 
 const PASSCODE = '482915'
 const heading = (page) => page.getByRole('heading', { name: 'Enter passcode' })
@@ -43,12 +43,11 @@ test('an unfinished win is kept when switching tab', async ({ page }) => {
 })
 
 test('a passcode locks the wins, refuses a wrong code and opens with the right one', async ({ page }) => {
-  await openApp(page, '/book-of-small-wins')
-  await page.getByRole('button', { name: 'Secure', exact: true }).click()
-  await page.getByLabel(/^Passcode/).fill(PASSCODE)
-  await page.getByLabel('Confirm Passcode', { exact: true }).fill(PASSCODE)
-  await page.locator('.pc-form').getByRole('button', { name: 'Secure' }).click()
+  await openApp(page, '/more')
+  await moreTile(page, 'Secure').click()
+  await choosePasscode(page, PASSCODE)
   await page.locator('.pc-dialog__actions').getByRole('button', { name: 'Close' }).click()
+  await tab(page, 'Wins').click()
   await recordWin(page, 'Made my bed')
 
   await page.reload()
@@ -165,12 +164,8 @@ for (const width of [320, 360, 390, 1280]) {
     const controls = [
       row.getByRole('tab', { name: 'Wins', exact: true }),
       row.getByRole('tab', { name: 'Why Small Wins' }),
-      row.getByRole('button', { name: 'Secure' }),
       row.getByLabel('Search wins'),
     ]
-    // The longer name it has once a passcode is set.
-    await controls[2].evaluate((button) => (button.querySelector('span').textContent = 'Security'))
-    controls[2] = row.getByRole('button', { name: 'Security' })
     const boxes = []
     for (const control of controls) boxes.push(await control.boundingBox())
     const list = await page.locator('.small-wins-overview__list').boundingBox()
@@ -182,17 +177,17 @@ for (const width of [320, 360, 390, 1280]) {
     expect(new Set(boxes.map((box) => Math.round(box.y))).size).toBe(1)
     if (width < 350) {
       // Only a symbol, until it is tapped.
-      await controls[3].click()
+      await controls[2].click()
       await expect(controls[0]).toBeHidden()
-      expect((await controls[3].boundingBox()).width).toBeGreaterThan(200)
-      await controls[3].fill('bed')
+      expect((await controls[2].boundingBox()).width).toBeGreaterThan(200)
+      await controls[2].fill('bed')
       await expect(page.getByRole('button', { name: 'Made my bed, Today' })).toBeVisible()
-      await controls[3].fill('')
-      await controls[3].blur()
+      await controls[2].fill('')
+      await controls[2].blur()
       await expect(controls[0]).toBeVisible()
       return
     }
-    const cut = await controls[3].evaluate((input) => {
+    const cut = await controls[2].evaluate((input) => {
       const probe = Object.assign(document.createElement('span'), { textContent: input.placeholder })
       probe.style.cssText = `position:absolute;font:${getComputedStyle(input).font}`
       document.body.append(probe)

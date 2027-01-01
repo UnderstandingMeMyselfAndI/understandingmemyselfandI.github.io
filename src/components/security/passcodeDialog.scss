@@ -2,49 +2,6 @@
 @import "@scss/globals.css";
 
 
-.pc-button {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.5rem;
-
-    border: none;
-    text-align: left;
-    box-shadow: var(--box-shadow);
-
-    &:hover {
-        border-color: var(--secondary);
-        color: var(--blue);
-    }
-
-    &:focus-visible {
-        outline: 2px solid var(--blue);
-        outline-offset: 1px;
-    }
-
-    &--ghost {
-        border-color: transparent;
-        background: transparent;
-        color: var(--btn-dull-bg);
-    }
-
-    &--compact {
-        padding: 0.25rem 10px;
-        font-size: 12.5px;
-    }
-
-    &__badge {
-        display: block;
-        width: 0.75rem;
-        height: 0.75rem;
-        aspect-ratio: 1;
-        border-radius: 50%;
-        background: var(--keyline);
-        box-shadow: var(--box-shadow);
-    }
-}
-
 form.pc-form {
     display: flex;
     flex-flow: column nowrap;
@@ -157,7 +114,12 @@ form.pc-form {
             height: 30px;
         }
 
-        &:hover {
+        &:disabled {
+            opacity: 0.6;
+            cursor: default;
+        }
+
+        &:hover:not(:disabled) {
             border-color: var(--secondary);
         }
 

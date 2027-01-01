@@ -8,7 +8,6 @@ import { useStorageQuota } from '@utils/useStorageQuota.js'
 import { formatSmallWinDate } from '@utils/formatSmallWinDate.js'
 import SmallWinCard from './components/SmallWinCard'
 import parse from 'html-react-parser'
-import PasscodeButton from '../../security/PasscodeButton'
 import './smallWinsOverview.scss'
 
 const PAGE_SIZE = 40
@@ -249,8 +248,7 @@ export default function SmallWinsOverview() {
               className={`small-wins-overview__tab${tab === 'why' ? ' is-active' : ''}`}
               onClick={() => setTab('why')}>
               {STRINGS.tabWhy}
-            </button>{' '}
-            <PasscodeButton />
+            </button>
           </>
         )}
         {entries.length > 0 && <SearchWins query={query} hasQuery={hasQuery} setQuery={setQuery} />}

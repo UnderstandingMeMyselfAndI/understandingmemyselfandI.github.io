@@ -47,7 +47,7 @@ test('the optional tour can be followed to the end', async ({ page }) => {
   const titles = [
     'The tools', 'Why the odd names?', 'Your own tools', 'Book of Small Wins', 'SOS', 'Days Counter', 'More',
     'Recovery Timeline', 'Wheel of Life', 'Units Calculator', 'Lingo & Phrases', 'Take your mind off it',
-    'Passcode', 'Quick exit',
+    'Secure', 'Quick exit',
   ]
   for (const title of titles) {
     await expect(tour.getByRole('heading', { name: title, exact: true })).toBeVisible()

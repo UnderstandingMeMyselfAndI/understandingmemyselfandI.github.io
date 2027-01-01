@@ -5,7 +5,7 @@ import * as storage from '@utils/smallWinsStorage'
 import { debounce } from '@utils/debounce'
 import { AUTOSAVE_DEBOUNCE_MS, AUTO_PRUNE_EMPTY_DRAFT, LIMITS } from '@data/dataSmallWins.js'
 import { todayIso } from '@utils/formatSmallWinDate'
-import { schedulePasscodeReminder, cancelPasscodeReminder } from '@utils/passcodeReminder'
+import { offerSecurity } from '@utils/securityOffer'
 function mergeEntry(list, entry) {
   const idx = list.findIndex((e) => e.id === entry.id)
   if (idx === -1) return [entry, ...list]
@@ -64,10 +64,8 @@ const INITIAL = {
   editorMode: null, // 'create' | 'edit' | null
 }
 
-// Nudge the user to set a passcode, once per day, only after a
-// genuinely meaningful write.
-function remindAboutPasscode(saved) {
-  if (!isEmptyDraft(saved)) schedulePasscodeReminder()
+function offerSecurityFor(saved) {
+  if (!isEmptyDraft(saved)) offerSecurity()
 }
 
 export const useSmallWinsStore = create((set, get) => {
@@ -90,7 +88,7 @@ export const useSmallWinsStore = create((set, get) => {
           error: null,
         }
       })
-      remindAboutPasscode(saved)
+      offerSecurityFor(saved)
     } catch (err) {
       set({ saveStatus: 'error', error: String(err?.message || err) })
     }
@@ -178,7 +176,6 @@ export const useSmallWinsStore = create((set, get) => {
         entries: sortEntries(mergeEntry(state.entries, next)),
         saveStatus: 'saving',
       }))
-      cancelPasscodeReminder()
       scheduleSave()
     },
 
@@ -253,7 +250,7 @@ export const useSmallWinsStore = create((set, get) => {
         try {
           const saved = await storage.saveEntry(draft)
           set((state) => ({ entries: sortEntries(mergeEntry(state.entries, saved)) }))
-          remindAboutPasscode(saved)
+          offerSecurityFor(saved)
         } catch (err) {
           set({ error: String(err?.message || err), saveStatus: 'error' })
           return false
