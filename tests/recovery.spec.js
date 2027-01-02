@@ -207,6 +207,35 @@ test('a puzzle can be played with a keyboard', async ({ page }) => {
   await expect(shape).toBeVisible()
 })
 
+test('the content starts and ends in line with the title on a phone', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'The content is centred on wide screens')
+  await openApp(page, '/more')
+  const check = async (content, name) => {
+    const title = await page.locator('.activity.open h1').boundingBox()
+    const { x, width } = await page.locator(content).first().boundingBox()
+    expect(x, name).toBeCloseTo(title.x, 0)
+    expect(page.viewportSize().width - x - width, name).toBeCloseTo(title.x, 0)
+  }
+  const button = '.recovery button.recovery__button'
+  for (const [path, open] of [
+    ['/ride-the-wave', 'Start'],
+    ['/urge-log', 'Log an urge'],
+    ['/slip-plan', 'Write a plan'],
+    ['/future-me', 'Set a target'],
+    ['/good-things-to-do', 'Plan something good'],
+    ['/good-things-to-do', 'Give me ideas'],
+    ['/three-good-things', 'Write today’s'],
+    ['/puzzle-break', 'Start'],
+  ]) {
+    await page.goto(path)
+    await check('.recovery__button--main', path)
+    await press(page, open)
+    await check(open === 'Give me ideas' ? '.recovery__item' : `${button}:not(.recovery__row *, .recovery__card *)`, open)
+  }
+  await page.goto('/units-calculator')
+  await check('.units [role=tablist]', 'Units')
+})
+
 test('nothing written in these tools is sent to Umami', async ({ page, baseURL }) => {
   const sent = await openLive(page, baseURL, '/urge-log')
   await page.getByRole('button', { name: 'Yes, I agree' }).click()
