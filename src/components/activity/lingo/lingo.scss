@@ -1,0 +1,129 @@
+@use '@scss/variables';
+@import '@scss/globals.css';
+
+#lingo {
+  margin: 0 auto;
+  padding-block: 1.5rem 3rem;
+  position: relative;
+}
+
+
+div.lingo-list-wrapper {
+  width: 100%;
+
+  .search-field {
+    width: 100%;
+  }
+}
+
+body .search-list>div:not(.no-results) {
+  background: none;
+  border: none;
+  border-radius: 0;
+  border: none;
+  outline: none;
+
+  &::after {
+    display: none;
+  }
+}
+
+div.search-lingo-wrap {
+  max-width: var(--max-width);
+  margin: 0 auto;
+
+  div.search-field {
+    min-width: fit-contnet;
+    padding: 0 3px;
+
+    input[type='text'] {
+      max-width: 300px;
+      min-width: 300px;
+      margin: 2rem;
+      margin: 6px;
+    }
+  }
+
+  .search-list {
+    min-width: 100%;
+  }
+
+  div.SearchItem {
+    background: none;
+    border: none;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--keyline);
+    outline: none;
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+
+    &.viewed {
+      border: 1px solid var(--keyline-visited);
+    }
+
+    &::after {
+      display: none;
+    }
+  }
+
+  div.lingo-list-wrapper.expanded {
+    mask-image: none;
+    mask-mode: unset;
+    transition: height 1.35s var(--transition-ease);
+
+    div.lingo-list-btn {
+      margin-top: -60px;
+    }
+  }
+
+  div.lingo-list-wrapper.collapse {
+    mask-image: linear-gradient(to bottom, black 20%, transparent 100%);
+    mask-mode: alpha;
+    position: relative;
+    transition: height 1.05s var(--transition-ease);
+
+    div.lingo-list-btn {
+      margin-top: -50px;
+    }
+  }
+
+  div.lingo-list-btn {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    width: fit-content;
+    height: 50px;
+    margin: 0 auto;
+    background: var(--blue);
+    padding: 1rem 1.25rem;
+    border-radius: var(--border-radius-sml);
+  }
+}
+
+@media screen and (width < 768) {
+  .lingo-dialog-fullscreen {
+    width: 100dvw;
+    height: 100dvh;
+
+    .dialog {
+      width: 100%;
+      height: 100dvh;
+      min-height: 100dvh;
+      max-width: 100dvh;
+      z-index: 86000;
+
+      .dialog-inner {
+        padding: 1.5rem 0;
+        max-height: 200px;
+        height: 100%;
+        min-height: 100%;
+
+        .dialog-instruction {
+          width: 90%;
+        }
+      }
+    }
+  }
+}

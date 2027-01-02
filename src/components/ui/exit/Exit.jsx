@@ -1,117 +1,27 @@
-import { useState, useEffect } from 'react'
+import ExitToAppOutlinedIcon from '@mui/icons-material/ExitToAppOutlined'
 import useAppStore from '@store/useAppStore'
-import ExitButton from '@buttons/exit/ExitButton'
-import Dialog from '@components/ui/dialog/Dialog'
-import parse from 'html-react-parser'
-import DOMPurify from 'dompurify'
+import { strings } from '@data/config'
+import { HOME_IDS, MORE_ID, SOS_ID } from '@data/screens'
+import { leaveNow } from '@utils/quickExit'
+import './quickExit.scss'
 
-import PropTypes from 'prop-types'
-import './styles.scss'
+// Screens with nothing in the top right corner. The others have their close button there.
+const FREE_CORNER_IDS = [...HOME_IDS, MORE_ID, SOS_ID]
 
+/** Always at the top right. One tap leaves Ummi. */
 const Exit = () => {
-  const quickExitMessageEnabled = useAppStore((state) => state.quickExitMessageEnabled)
-  const [showDialog, setShowDialog] = useState(false)
-  const [show, setShow] = useState(false)
-  const showAfterMillis = quickExitMessageEnabled ? 0 : 10000
-  const enableQuickExitMessage = useAppStore((state) => state.enableQuickExitMessage)
+  const activity = useAppStore((state) => state.activity)
 
-  const message = [
-    'Your privacy matters.',
-    'This button lets you leave the app immediately and open google.com if you need to.',
-    'Use it whenever that feels helpful.',
-    'This message can be turned off below and also controlled in settings.',
-  ]
-
-  const checkBoxInstruction = '<p>Show this message again</p>'
-  useEffect(() => {
-    const interval = setTimeout(() => {
-      setShow(true)
-      clearInterval(interval)
-    }, showAfterMillis)
-  })
-
-  const handleClick = () => {
-    if (quickExitMessageEnabled || quickExitMessageEnabled === undefined) {
-      setShowDialog(true)
-    } else {
-      doExit()
-    }
-  }
-  const exitFullscreen = async () => {
-    if (document.fullscreenElement) {
-      try {
-        await document.exitFullscreen()
-      } catch (e) {
-        console.error(e)
-      }
-    } else if (document.webkitExitFullscreen) {
-      try {
-        await document.webkitExitFullscreen()
-      } catch (e) {
-        console.error(e)
-      }
-    } else if (document.mozCancelFullScreen) {
-      try {
-        await document.mozCancelFullScreen()
-      } catch (e) {
-        console.error(e)
-      }
-    } else if (document.msExitFullscreen) {
-      try {
-        await document.msExitFullscreen()
-      } catch (e) {
-        console.error(e)
-      }
-    }
-  }
-  const doExit = () => {
-    const url = 'https://google.com'
-    window.location.replace(url)
-    window.location = url
-    exitFullscreen()
-  }
-  const handleDialogueCancel = () => {
-    setShowDialog(false)
-  }
-  const handleDialogueConfirm = () => {
-    setShowDialog(false)
-    enableQuickExitMessage(false)
-    doExit()
-  }
-  const handleCheckboxChange = (e) => {
-    setShowDialog(e.target.checked)
-    enableQuickExitMessage(e.target.checked)
-  }
-
-  return show ? (
-    <div className={'quick-exit ' + (showDialog ? ' exit-dialog-open' : ' ')}>
-      {showDialog && (
-        <Dialog
-          show={showDialog}
-          title='Quick Exit'
-          instruction={message}
-          onConfirm={handleDialogueConfirm}
-          onCancel={handleDialogueCancel}
-          confirmLabel='Continue'
-          cancelLabel='Back'
-          classes={['exit-dialog']}>
-          <div className='checkBox-row'>
-            <input
-              type='checkbox'
-              id='showAgain'
-              value='showAgain'
-              checked={showDialog}
-              onChange={handleCheckboxChange}
-            />
-            <label htmlFor='showAgain'>{parse(DOMPurify.sanitize(checkBoxInstruction))}</label>
-          </div>
-        </Dialog>
-      )}
-
-      <ExitButton handleClick={handleClick} />
-    </div>
-  ) : null
+  return (
+    <button
+      type='button'
+      className={'quick-exit' + (FREE_CORNER_IDS.includes(activity) ? '' : ' quick-exit--beside-close')}
+      aria-label={strings.quickExit.label}
+      title={strings.quickExit.label}
+      onClick={leaveNow}>
+      <ExitToAppOutlinedIcon />
+    </button>
+  )
 }
-Exit.propTypes = {}
-Exit.displayName = 'Exit'
+
 export default Exit

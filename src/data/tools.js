@@ -1173,17 +1173,17 @@ export const data = {
             {
               title: "",
               description:
-                "<p>H.A.L.T is a must have self-check tool. When these four basic needs are out of whack, your judgment isn't on-point, and you're an easy target for old habits. 90% of daft decisions start with one of these four gremlins.</p>",
+                "<p>H.A.L.T is a must have self-check tool. When these four basic needs are out of whack, your judgment isn't on-point, and you're an easy target for old habits. A lot of daft decisions start with one of these four gremlins.</p>",
             },
             {
               title: "",
               description:
-                "<p>Run a self-check with them and fix the basic stuff first — then see if the craving is still there. 9 times out of 10 it will have done one. If not you can often find H.A.L.T. hanging with the jerks of B.A.D.S so check that tool too.</p>",
+                "<p>Run a self-check with them and fix the basic stuff first — then see if the craving is still there. Often it will have done one. If not you can often find H.A.L.T. hanging with the jerks of B.A.D.S so check that tool too.</p>",
             },
             {
               title: "",
               description:
-                "<p>From SMART Recovery. It's not a fancy technique. It's not a long exercise. It's just four questions you ask yourself when you feel off, when the urge is stirring, when you're about to do something you'll regret.</p>",
+                "<p>Passed around recovery groups for years. It's not a fancy technique. It's not a long exercise. It's just four questions you ask yourself when you feel off, when the urge is stirring, when you're about to do something you'll regret.</p>",
             },
             {
               title: "Why this one's a keeper",
@@ -1246,7 +1246,7 @@ export const data = {
         },
         toolFieldGroup: {
           description:
-            "<div><div>H.A.L.T is a must have self-check tool. When these four basic needs are out of whack, your judgment isn't on-point, and you're an easy target for old habits. 90% of daft decisions start with one of these four gremlins.</div><div></div><div>Run a self-check with them and fix the basic stuff first — then see if the craving is still there. 9 times out of 10 it will have done one. If not you can often find H.A.L.T. hanging with the jerks of B.A.D.S so check that tool too.</div><div></div></div><div>From SMART Recovery. It's not a fancy technique. It's not a long exercise. It's just four questions you ask yourself when you feel off, when the urge is stirring, when you're about to do something you'll regret.</div><div></div><div><p><strong>Why this one's a keeper</strong></p><p>Because it's so simple you'll want to skip it. &quot;That's too basic. My situation is more complicated than that.&quot;</p><p>But it's not. Not at the root. The complicated stuff is real, but you can't touch it when you're hungry, angry, lonely, or tired. You're trying to solve complex problems with an empty tank and a flat battery.</p><p>Sort the basics. Then see what's left. Usually, it's less than you thought.</p><p><strong>When to pull it out:</strong></p><ul><li><p>When the urge comes out of nowhere</p></li><li><p>When you're irritable and don't know why</p></li><li><p>When everything feels too much</p></li><li><p>When you're about to make a decision you might regret</p></li><li><p>When you just feel&#8230; off</p></li></ul><p><strong>The street-level truth</strong></p><p>HALT isn't therapy. It's not going to fix your childhood or sort your relationships. It's a ten-second check-in that stops you making things worse.</p><p>Am I hungry? Angry? Lonely? Tired?</p><p>If yes, deal with that first. Eat. Vent. Connect. Rest. Then see where you're at.</p><p>Half the battles you won't have to fight. The gremlin moves on. Finds someone who hasn't eaten today.</p><p>Don't let it be you.</p></div><p><strong>Here's how it breaks down:</strong></p>",
+            "<div><div>H.A.L.T is a must have self-check tool. When these four basic needs are out of whack, your judgment isn't on-point, and you're an easy target for old habits. A lot of daft decisions start with one of these four gremlins.</div><div></div><div>Run a self-check with them and fix the basic stuff first — then see if the craving is still there. Often it will have done one. If not you can often find H.A.L.T. hanging with the jerks of B.A.D.S so check that tool too.</div><div></div></div><div>Passed around recovery groups for years. It's not a fancy technique. It's not a long exercise. It's just four questions you ask yourself when you feel off, when the urge is stirring, when you're about to do something you'll regret.</div><div></div><div><p><strong>Why this one's a keeper</strong></p><p>Because it's so simple you'll want to skip it. &quot;That's too basic. My situation is more complicated than that.&quot;</p><p>But it's not. Not at the root. The complicated stuff is real, but you can't touch it when you're hungry, angry, lonely, or tired. You're trying to solve complex problems with an empty tank and a flat battery.</p><p>Sort the basics. Then see what's left. Usually, it's less than you thought.</p><p><strong>When to pull it out:</strong></p><ul><li><p>When the urge comes out of nowhere</p></li><li><p>When you're irritable and don't know why</p></li><li><p>When everything feels too much</p></li><li><p>When you're about to make a decision you might regret</p></li><li><p>When you just feel&#8230; off</p></li></ul><p><strong>The street-level truth</strong></p><p>HALT isn't therapy. It's not going to fix your childhood or sort your relationships. It's a ten-second check-in that stops you making things worse.</p><p>Am I hungry? Angry? Lonely? Tired?</p><p>If yes, deal with that first. Eat. Vent. Connect. Rest. Then see where you're at.</p><p>Half the battles you won't have to fight. The gremlin moves on. Finds someone who hasn't eaten today.</p><p>Don't let it be you.</p></div><p><strong>Here's how it breaks down:</strong></p>",
           isAcronym: true,
           letters: [
             {
@@ -1505,34 +1505,37 @@ export const data = {
             {
               title: "",
               description:
-                "<p>Levelling up your toolbox for dealing with life's annoying moments without needing to style it out, losing your cool or your progress.</p>",
+                "<p>L.F.T. is the voice that says &quot;I can't stand this&quot;. It turns up when something is slow, unfair or uncomfortable, and it wants a way out right now. Spot it and you can answer it back.</p>",
             },
           ],
         },
         toolFieldGroup: {
           description:
-            "<div><div>Levelling up your toolbox for dealing with life's annoying moments without needing to style it out, losing your cool or your progress.</div></div>",
+            "<p>L.F.T. is the voice that says &quot;I can't stand this&quot;. It turns up when something is slow, unfair or uncomfortable, and it wants a way out right now. Spot it and you can answer it back.</p>",
           isAcronym: true,
           letters: [
             {
               letter: "L",
               meaning: "Low",
               definition:
-                "<div><div>Notice when your patience is running thin &#8211; this is when those crappy decisions happen &#8211; be a buddy to yourself and do a quick self check-in.</div></div>",
+                "<p>Notice when your patience is running thin. Short answers, a tight jaw or a sudden need to leave are all clues.</p>",
             },
             {
               letter: "F",
               meaning: "Frustration",
               definition:
-                "<div><div>That feeling when things aren't going your way &#8211; totally normal, but you've got to get a game plan together to manage it.</div></div>",
+                "<p>Things aren't going your way. That's a normal feeling, and it isn't an emergency.</p>",
             },
             {
               letter: "T",
               meaning: "Tolerance",
               definition:
-                "<div><div>Build your ability to sit with uncomfortable thoughts and feelings without needing to escape immediately.</div><div></div><div>You're stronger than you think but if sitting with it gets too much, take a swerve and distract yourself for a bit. You'll get better over time so don't sweat it.</div></div>",
+                "<p>This is the part you can build. Each time you sit with the feeling a little longer, the next time gets easier.</p>",
             },
           ],
+          // Shown under the letters.
+          more:
+            "<p><strong>Try it now</strong></p><ol><li><p>Say what's bugging you in one sentence.</p></li><li><p>Listen for &quot;I can't stand it&quot; or &quot;it shouldn't be like this&quot;.</p></li><li><p>Swap it for &quot;I don't like this, but I can handle it&quot;.</p></li><li><p>Give it five more minutes before you do anything about it.</p></li><li><p>Still too much? Do something else for a while. A break counts as handling it.</p></li></ol><p><strong>When to use it</strong></p><ul><li><p>You're stuck in a queue, in traffic or on hold.</p></li><li><p>Someone lets you down.</p></li><li><p>An urge shows up and you want it gone now.</p></li><li><p>Recovery feels too slow.</p></li></ul><p><strong>Why it helps</strong></p><p>&quot;I can't stand it&quot; makes a hard moment feel impossible. &quot;I don't like it, but I can handle it&quot; is closer to the truth, and it leaves you with choices.</p><p><strong>Good to know</strong></p><p>Low frustration tolerance is an idea used in SMART Recovery and in REBT, a type of talking therapy. If what's bugging you keeps going round in your head, try A.B.C.D.E next.</p>",
           scenariosField: {
             nodes: [
               {
@@ -1553,34 +1556,37 @@ export const data = {
             {
               title: "",
               description:
-                "<p>Your personal growth tracker &#8211; because recovery is about so much more than just not using.</p>",
+                "<p>P.I.E. is a quick way to see how far you've come. Recovery is about more than not using, and the other changes are easy to miss.</p>",
             },
           ],
         },
         toolFieldGroup: {
           description:
-            "<div><div>Your personal growth tracker &#8211; because recovery is about so much more than just not using.</div></div>",
+            "<p>P.I.E. is a quick way to see how far you've come. Recovery is about more than not using, and the other changes are easy to miss.</p>",
           isAcronym: true,
           letters: [
             {
               letter: "P",
               meaning: "Progress",
               definition:
-                "<div><div>Celebrate the wins, big and small &#8211; you're moving forward even if it doesn't always feel like it.</div></div>",
+                "<p>What's better than it was, even slightly? Small counts.</p>",
             },
             {
               letter: "I",
               meaning: "Insight",
               definition:
-                "<div><div>Those &quot;aha!&quot; moments when you finally get why you do what you do.</div></div>",
+                "<p>What have you worked out about yourself, such as a trigger, a pattern or something you need?</p>",
             },
             {
               letter: "E",
               meaning: "Empowerment",
               definition:
-                "<div><div>That growing sense that you're the one in charge of your life &#8211; and you're getting better at it.</div></div>",
+                "<p>Where did you make the choice, instead of the habit making it for you?</p>",
             },
           ],
+          // Shown under the letters.
+          more:
+            "<p><strong>Try it now</strong></p><ol><li><p>Think back over the last seven days.</p></li><li><p>Name one bit of progress.</p></li><li><p>Name one thing you learned about yourself.</p></li><li><p>Name one choice you're glad you made.</p></li><li><p>Save the best one in your Book of Small Wins.</p></li></ol><p><strong>When to use it</strong></p><ul><li><p>At the end of the week.</p></li><li><p>When it feels like nothing is changing.</p></li><li><p>After a slip, to see what you still have.</p></li><li><p>Before a meeting or a session with your key worker.</p></li></ul><p><strong>Why it helps</strong></p><p>A bad day is loud and progress is quiet. Writing it down gives you something to look at when your head says you're getting nowhere.</p><p><strong>Good to know</strong></p><p>You won't always fill in all three, and one is enough. For the bigger picture, try the Wheel of Life.</p>",
           scenariosField: {
             nodes: [
               {
@@ -1601,34 +1607,37 @@ export const data = {
             {
               title: "",
               description:
-                "<p>The three P's that make the difference between trying recovery and actually succeeding at it.</p>",
+                "<p>Practice, Patience, Persistence. No single tool fixes everything on the first go. These three are what make the other tools work.</p>",
             },
           ],
         },
         toolFieldGroup: {
           description:
-            "<div><div>The three P's that make the difference between trying recovery and actually succeeding at it.</div></div>",
+            "<p>Practice, Patience, Persistence. No single tool fixes everything on the first go. These three are what make the other tools work.</p>",
           isAcronym: true,
           letters: [
             {
               letter: "P",
               meaning: "Practice",
               definition:
-                "<div><div>Use your recovery tools regularly, not just when things get rough &#8211; like going to the gym for your brain.</div></div>",
+                "<p>Use your tools on ordinary days, so you know them when a hard one comes.</p>",
             },
             {
               letter: "P",
               meaning: "Patience",
               definition:
-                "<div><div>This stuff takes time, and that's totally normal &#8211; be kind to yourself while you figure it out.</div></div>",
+                "<p>Change takes time. Be as kind to yourself as you'd be to a friend.</p>",
             },
             {
               letter: "P",
               meaning: "Persistence",
               definition:
-                "<div><div>Keep going even when it sucks, especially when it sucks &#8211; that's when the real growth happens.</div></div>",
+                "<p>Keep going, especially after a slip. Starting again is part of it.</p>",
             },
           ],
+          // Shown under the letters.
+          more:
+            "<p><strong>Try it now</strong></p><ol><li><p>Pick one tool you've already used.</p></li><li><p>Choose a time to practise it every day this week, such as while the kettle boils.</p></li><li><p>Keep it to two minutes.</p></li><li><p>Miss a day? Do it the next day. Don't double up and don't beat yourself up.</p></li></ol><p><strong>When to use it</strong></p><ul><li><p>You tried a tool once and it didn't work.</p></li><li><p>You're fed up with how long it's taking.</p></li><li><p>You've had a slip and want to give up.</p></li><li><p>Things are going well and you've stopped practising.</p></li></ul><p><strong>Why it helps</strong></p><p>It's hard to learn something new in the middle of a craving. What you practise on a calm day is easier to reach for on a bad one.</p><p><strong>Good to know</strong></p><p>&quot;Patience, Practice and Persistence&quot; is a well-known SMART Recovery saying. Box Breathing is a good one to practise first.</p>",
           scenariosField: {
             nodes: [
               {
@@ -1731,145 +1740,6 @@ export const data = {
           isAcronym: false,
           letters: null,
           scenariosField: null,
-          videosField: null,
-          podcastsField: null,
-        },
-      },
-      {
-        id: "cG9zdDoxMTY=",
-        databaseId: 116,
-        title: "R.A.I.N.",
-        content: {
-          descriptions: [
-            {
-              title: "",
-              description:
-                "<p>The R.A.I.N. mindfulness tool is a chilled superpower, a no-frills way to handle tough emotions, urges, or stress bombs without letting them take over—especially in recovery when cravings or old patterns try to creep back in.</p>",
-            },
-            {
-              title: "",
-              description:
-                "<p>It's like a mental reset button, drawn from mindfulness and created by Tara Brach. It turns &quot;I can’t handle this feeling&quot; into &quot;I can be with this feeling until it passes.. &quot;</p>",
-            },
-            {
-              title: "",
-              description:
-                "<p>Use it to pause, process, and move through the mess so you don't react on autopilot or slip up. Think of it as your inner coach helping you ride the wave instead of getting drowned by it.</p>",
-            },
-          ],
-        },
-        toolFieldGroup: {
-          description:
-            "<div>The R.A.I.N. mindfulness tool is a chilled superpower, a no-frills way to handle tough emotions, urges, or stress bombs without letting them take over—especially in recovery when cravings or old patterns try to creep back in.</div><div><p>It's like a mental reset button, drawn from mindfulness and created by Tara Brach. It turns &quot;I can’t handle this feeling&quot; into &quot;I can be with this feeling until it passes.. &quot;</p><p>Use it to pause, process, and move through the mess so you don't react on autopilot or slip up. Think of it as your inner coach helping you ride the wave instead of getting drowned by it.</p></div>",
-          isAcronym: true,
-          letters: [
-            {
-              letter: "R",
-              meaning: "Recognize",
-              definition:
-                "<div>Spot what's up right now. Name what’s happening without any BS: Like &quot;This is anxiety,&quot; &quot;This is shame&quot;, &quot;This is a craving.&quot;, &quot;I'm feeling pissed off&quot; or &quot;This craving's hitting me hard.&quot;</div><div><p>Just acknowledge it, don't judge, just notice so it doesn't blindside you.</p></div><p>The point? R.A.I.N. helps you surf through heavy feels or triggers in recovery without crashing—turns reactivity into smart responses, reducing relapse risks and building resilience.</p><p>Practice it daily on small stuff so it's ready when big waves hit. Pair it with tools like TIPP for the body or DEADS for urges. If it's overwhelming, link up with a therapist or group for extra backup.</p><p>Keep breathing easy, &#8211; you're built tough.</p>",
-            },
-            {
-              letter: "A",
-              meaning: "Allow",
-              definition:
-                "<div>Let it be there without fighting or feeding it. It’s already here.</div><div></div><div>Tell yourself, &quot;This isn't great, but it's cool—it's just a thing passing through.&quot;</div><div></div><div>Don't try to shove it down or fix it quick; giving it space stops it from building up like pressure in a bottle.</div>",
-            },
-            {
-              letter: "I",
-              meaning: "Investigate",
-              definition:
-                "<p>Dig a little, and get curious.</p><p>Ask yourself, &quot;Where's this coming from? What's it doing to my body—tight chest, racing thoughts?&quot;</p><p>Or, &quot;What's the story my brain's spinning?&quot;</p><p>Keep it light, like scanning the car park to see where you parked without getting stuck in the loop.</p>",
-            },
-            {
-              letter: "N",
-              meaning: "Nurture",
-              definition:
-                "<div></div><div>Show yourself some real kindness —like you would a good friend or a scared kid.</div><div></div><div>Talk to yourself like you'd would your best friend when they need it: &quot;You got this, it's rough but you're handling it.&quot; Or do a quick self-care move—deep breath, stretch, and remind yourself of your wins.</div><div></div><div>It's about building that inner strength so the emotion don't own you.</div>",
-            },
-          ],
-          scenariosField: {
-            nodes: [
-              {
-                id: "cG9zdDox",
-              },
-            ],
-          },
-          videosField: {
-            nodes: [
-              {
-                id: "cG9zdDoxMzg=",
-              },
-              {
-                id: "cG9zdDoxMzk=",
-              },
-              {
-                id: "cG9zdDoxNDA=",
-              },
-              {
-                id: "cG9zdDoxNDE=",
-              },
-              {
-                id: "cG9zdDoxNDI=",
-              },
-              {
-                id: "cG9zdDoxNDM=",
-              },
-            ],
-          },
-          podcastsField: null,
-        },
-      },
-      {
-        id: "cG9zdDoxMTc=",
-        databaseId: 117,
-        title: "R.A.V.E.",
-        content: {
-          descriptions: [
-            {
-              title: "",
-              description:
-                "<p>Your long-term success strategy &#8211; staying strong and aware without making recovery feel like a prison.</p>",
-            },
-          ],
-        },
-        toolFieldGroup: {
-          description:
-            "<div><div>Your long-term success strategy &#8211; staying strong and aware without making recovery feel like a prison.</div></div>",
-          isAcronym: true,
-          letters: [
-            {
-              letter: "R",
-              meaning: "Recovery",
-              definition:
-                "<div><div>Remember this is an ongoing journey, not a destination you arrive at and forget about.</div></div>",
-            },
-            {
-              letter: "A",
-              meaning: "Awareness",
-              definition:
-                "<div><div>Stay tuned into your thoughts, feelings, and triggers &#8211; don't go on autopilot.</div></div>",
-            },
-            {
-              letter: "V",
-              meaning: "Vigilance",
-              definition:
-                "<div><div>Keep your eyes open for warning signs without becoming paranoid about them.</div></div>",
-            },
-            {
-              letter: "E",
-              meaning: "Empowerment",
-              definition:
-                "<div><div>Trust yourself to handle whatever comes up &#8211; you've got the tools and the strength. You can do this.</div></div>",
-            },
-          ],
-          scenariosField: {
-            nodes: [
-              {
-                id: "cG9zdDox",
-              },
-            ],
-          },
           videosField: null,
           podcastsField: null,
         },

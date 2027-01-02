@@ -129,6 +129,7 @@ body div#wallpaper-gallery.activity-wallpaper-gallery {
 
           &:hover {
             background: #2563eb;
+            color: var(--keyline);
           }
         }
       }
@@ -203,9 +204,10 @@ body div#wallpaper-gallery.activity-wallpaper-gallery {
 
   section.wallpaper-gallery {
     position: absolute;
+    top: var(--activity-header-height);
     padding: 0;
-    height: 100dvh;
-    width: 100dvw;
+    height: calc(100dvh - var(--activity-header-height));
+    width: 100%;
     max-width: var(--max-width);
     margin: 0 auto;
     overflow: hidden;
@@ -244,7 +246,7 @@ body div#wallpaper-gallery.activity-wallpaper-gallery {
       margin: 0.25rem 0 0 0;
       line-height: 1.5;
       align-items: center;
-      border-bottom: 1px solid var(--greyLight);
+      border-bottom: 1px solid var(--grey-light);
       display: flex;
       text-shadow: none;
       color: #fff;
@@ -448,7 +450,7 @@ body div#wallpaper-gallery.activity-wallpaper-gallery {
       padding: 0.25rem;
       margin: 0 auto 0.4rem auto;
       text-shadow: none;
-      background: var(--background-gray-trans-40);
+      background: var(--surface-primary);
       color: var(--primary);
     }
 

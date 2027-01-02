@@ -1,0 +1,116 @@
+.tour {
+  position: fixed;
+  inset: 0;
+  z-index: 10000000; // above every feature, Peng included, and below the quick exit button, so that always works
+  overflow: hidden;
+
+  &__spotlight {
+    position: absolute;
+    border-radius: var(--border-radius);
+    outline: 2px solid var(--accent);
+    box-shadow: 0 0 0 200vmax var(--tour-shade, rgba(10, 8, 25, 0.75));
+    transition: all 0.25s ease;
+
+    // Nothing to point at, so the whole screen is shaded.
+    &--none {
+      top: 50%;
+      left: 50%;
+      outline: none;
+      transition: none;
+    }
+  }
+
+  &__card {
+    position: absolute;
+    left: 50%;
+    bottom: calc(var(--tab-bar-height) + 1rem);
+    transform: translateX(-50%);
+    box-sizing: border-box;
+    width: calc(100% - 2rem);
+    max-width: 420px;
+    padding: 1.25rem;
+    border-radius: var(--border-radius-lrg);
+    background: var(--solid-surface-deep, #2e2a5c);
+    color: #fff;
+    text-align: left;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+
+    &--top {
+      top: calc(4.5rem + env(safe-area-inset-top)); // below the quick exit button
+      bottom: auto;
+    }
+
+    &--middle {
+      top: 50%;
+      bottom: auto;
+      transform: translate(-50%, -50%);
+    }
+
+    h2 {
+      margin: 0.25rem 0 0.5rem;
+      font-size: 1.35rem;
+      line-height: 1.25;
+      color: #f5a623;
+    }
+
+    p {
+      margin: 0 0 1rem;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+  }
+
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    margin-top: -0.5rem;
+    font-size: 0.9rem;
+  }
+
+  &__letters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+
+    strong {
+      font-size: 1.5rem;
+      color: #f5a623;
+    }
+  }
+
+  &__buttons {
+    display: flex;
+    justify-content: space-between;
+
+    button {
+      margin-left: auto; // Next stays on the right when there is no Back
+      padding: 0.75rem 1.5rem;
+    }
+  }
+
+  &__top,
+  &__buttons {
+    button.tour__quiet {
+      margin: 0;
+      padding-inline: 0.5rem;
+      background: none;
+      outline: none;
+      color: #fff;
+    }
+
+    button:focus-visible {
+      outline: 2px solid #f5a623;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tour__spotlight {
+    transition: none;
+  }
+}

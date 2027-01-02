@@ -1,0 +1,175 @@
+// The same in every theme, on purpose: it should look like a phone's calculator, not like the app.
+.lock {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  padding: calc(1rem + env(safe-area-inset-top)) 1rem calc(1rem + env(safe-area-inset-bottom));
+  background: #000;
+  color: #fff;
+  overflow-y: auto;
+  text-shadow: none;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+.lock__body {
+  // As wide as the screen allows, a little less tall than wide, and low enough for every key to fit.
+  --gap: 0.6rem;
+  --key-width: min(96px, (100vw - 2rem - 3 * var(--gap)) / 4);
+  --key: max(44px, min(var(--key-width) * 0.78, (100dvh - 16.5rem) / 5));
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1rem;
+  width: calc(4 * var(--key-width) + 3 * var(--gap));
+  min-height: min-content;
+  margin: 0 auto;
+
+  @media (min-width: 600px) {
+    justify-content: center;
+  }
+}
+
+.lock__digits {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  height: 4rem;
+  font-size: 2.6rem;
+  font-weight: 300;
+  line-height: 1;
+  outline: none;
+
+  i {
+    width: 0.8rem;
+    height: 0.8rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #fff;
+  }
+}
+
+.lock__display h1 {
+  margin: 0;
+  color: #b0b0b0;
+  font-size: 1rem;
+  font-weight: 400;
+  font-variation-settings: "wght" 400;
+  line-height: 1.4;
+  text-align: right;
+}
+
+// The row of small symbols above the keys.
+.lock__tools {
+  display: flex;
+  margin: 0 -8px;
+}
+
+body #root .lock button.lock__tool {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  box-shadow: none;
+  color: #b0b0b0;
+  font: 500 1.5rem / 1 "Plus Jakarta Sans", system-ui, sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+
+  svg {
+    width: 24px;
+    height: 24px;
+    fill: #b0b0b0;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+  }
+
+  &.lock__tool--back {
+    margin-left: auto;
+  }
+}
+
+.lock__message {
+  min-height: 1.4em;
+  margin: 0;
+  color: #ffb340;
+  font-size: 1rem;
+  line-height: 1.4;
+  text-align: right;
+}
+
+.lock__keys {
+  display: grid;
+  grid-template-columns: repeat(4, var(--key-width));
+  grid-auto-rows: var(--key);
+  gap: var(--gap);
+}
+
+// `body #root` and `button` beat the app's own button styles, which must not show here.
+body #root .lock .lock__key {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  outline: none;
+  box-shadow: none;
+  background: #333;
+  color: #fff;
+  font: 500 calc(var(--key) * 0.45) / 1 "Plus Jakarta Sans", system-ui, sans-serif;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+
+  &:active {
+    filter: brightness(1.4);
+  }
+
+  &:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+  }
+
+  &.lock__key--light {
+    background: #a5a5a5;
+    color: #000;
+  }
+
+  &.lock__key--equals {
+    font-size: calc(var(--key) * 0.55);
+    background: #ff9f0a;
+    color: #000;
+  }
+}
+
+.lock__confirm {
+  display: block;
+  line-height: 1.5;
+
+  input {
+    display: block;
+    width: 100%;
+    margin-top: 0.75rem;
+    padding: 0.75rem;
+    border: 1px solid var(--input-border);
+    border-radius: var(--border-radius-sml);
+    background: var(--input-background);
+    color: #fff;
+    font: inherit;
+  }
+}

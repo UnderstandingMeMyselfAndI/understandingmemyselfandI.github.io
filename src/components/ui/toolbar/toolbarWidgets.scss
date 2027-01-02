@@ -1,0 +1,26 @@
+@use "@scss/variables";
+@import "@scss/globals.css";
+
+.toolbar-widgets {
+    width: 100%;
+    height: fit-content;
+    background: transparent;
+
+    position: fixed;
+    bottom: 98px;
+    left: 50%;
+    z-index: 99999;
+    display: flex;
+    flex-flow: column wrap;
+    justify-content: center;
+    transform: translate(-50%, 50%);
+
+    &__inner {
+        // width: fit-content;
+        max-width: var(--max-inner-width);
+        display: flex;
+        // flex-flow: column wrap;
+        justify-content: center;
+        // gap: 1rem;
+    }
+}

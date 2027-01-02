@@ -1,40 +1,14 @@
-import { useState, useEffect } from 'react'
-import { activities } from '@data/config'
 import useAppStore from '@store/useAppStore'
-import CloseBtn from '@buttons/close/CloseBtn'
+import ActivityHeader from '@ui/activityHeader/ActivityHeader'
 import Backdrop from '@components/backdrop/Backdrop'
-const activitiesById = activities.reduce((acc, activity) => {
-  acc[activity.id] = activity
-  return acc
-}, {})
-import './styles.scss'
+
+import './privacyPolicy.scss'
 // TODO: #13 Add in newsletter supplier privacy
 const PrivacyPolicy = () => {
   const name = 'privacy-policy'
-  const id = 10
-
-  const [open, setOpen] = useState(false)
-  const activity = useAppStore((s) => s.activity)
   const setActivity = useAppStore((s) => s.setActivity)
-  const setIsModal = useAppStore((s) => s.setIsModal)
-  const isModal = useAppStore((s) => s.isModal)
-  const activityObj = activities.find((activity) => (activity.url === name ? activity.id : null))
-  const el = document.getElementById('privacy')
 
-  useEffect(() => {
-    open && setIsModal(activitiesById[id]?.modal)
-  }, [open, setIsModal, activitiesById, id])
-
-  useEffect(() => {
-    setOpen(activity === id)
-  }, [activity, id, setOpen])
-
-  // const handleCCPAClick = () => {
-  // 	setActivity(12)
-  // }
   const handleClose = () => {
-    handleScrollTop()
-    setOpen(false)
     setActivity(-1)
   }
 
@@ -43,13 +17,12 @@ const PrivacyPolicy = () => {
     el.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
-  return open ? (
-    <div id='privacy' className={'activity activity-privacy fixed' + (open ? ' show' : '')}>
-      <CloseBtn onClick={handleClose} className='close-btn' />
+  return (
+    <div id='privacy' className={`activity activity-${name} activity--titled activity--scrolls fixed show`}>
+      <ActivityHeader id={10} onClose={handleClose} />
       <div className='inner'>
-        <h1>Privacy Policy</h1>
         <h2>Your data and privacy</h2>
-        <div className='last-updated'>Last Updated: December 21, 2025</div>
+        <div className='last-updated'>Last Updated: January 1, 2027</div>
 
         <section>
           <h2>1. Introduction</h2>
@@ -129,12 +102,14 @@ const PrivacyPolicy = () => {
           <h3>B. Information Collected Automatically</h3>
           <ul>
             <li>
-              <strong>Usage Data:</strong> Anonymous data about your interactions with the App (e.g., features accessed,
-              time spent, tools viewed) is collected remotely if you consent to analytics via the consent banner.
+              <strong>Usage Data:</strong> Only if you agree when the App asks: which screens and tools you open and when,
+              a few actions such as starting the quiz, and the website or short link (for example, one printed on a
+              leaflet) that brought you to the App. It never includes your name, anything you write, or your dates.
             </li>
             <li>
-              <strong>Device & Technical Data:</strong> Information about your device, browser, operating system, and IP
-              address (anonymized where possible).
+              <strong>Device & Technical Data:</strong> With your agreement, your type of device, browser, operating
+              system, screen size and language. Your IP address is used to estimate your approximate location and to
+              tell one visit from another. It is not stored with the usage data.
             </li>
           </ul>
           <h3>C. Information Stored Locally (on Your Device)</h3>
@@ -147,6 +122,10 @@ const PrivacyPolicy = () => {
               <strong>Days Counter Settings:</strong> Your Days Counter date and notification preferences (e.g., daily,
               weekly, monthly, annual reminders) are stored locally on your device. We do not have remote access to this
               data unless you create an account and opt into notification services.
+            </li>
+            <li>
+              <strong>Urge Log, Slip Plan, Future Me, Good Things to Do and Three Good Things:</strong> What you write in
+              these is stored encrypted on your device. We do not have access to it.
             </li>
           </ul>
         </section>
@@ -162,7 +141,7 @@ const PrivacyPolicy = () => {
               and consent. You can revoke this consent at any time.
             </li>
             <li>
-              Improve the App&apos;s content and user experience based on anonymous, aggregated analytics (subject to
+              Improve the App&apos;s content and user experience based on usage data (subject to
               consent).
             </li>
             <li>
@@ -179,7 +158,7 @@ const PrivacyPolicy = () => {
           <p>For users in the European Economic Area (EEA) and United Kingdom:</p>
           <ul>
             <li>
-              <strong>Consent:</strong> We rely on your explicit consent for: (a) using Google Analytics cookies; (b)
+              <strong>Consent:</strong> We rely on your explicit consent for: (a) collecting usage data, which can suggest an interest in addiction recovery; (b)
               sending push notifications; (c) processing your optional onboarding responses (which may include sensitive
               data). You can withdraw consent at any time without affecting the lawfulness of prior processing.
             </li>
@@ -188,7 +167,7 @@ const PrivacyPolicy = () => {
               user features under our Terms of Service.
             </li>
             <li>
-              <strong>Legitimate Interests:</strong> We process anonymous usage data and certain technical data for our
+              <strong>Legitimate Interests:</strong> We process certain technical data for our
               legitimate interest in improving and securing the App, where such interests are not overridden by your
               data protection rights.
             </li>
@@ -205,9 +184,13 @@ const PrivacyPolicy = () => {
             </li>
 
             <li>
-              <strong>Remote Storage:</strong> Account information, consented analytics data, and encrypted onboarding
+              <strong>Remote Storage:</strong> Account information and encrypted onboarding
               responses are stored on secure cloud servers operated by third-party providers (e.g., Firebase/Google
               Cloud Platform) located in the United States.
+            </li>
+            <li>
+              <strong>Usage Data:</strong> Umami stores usage data in the European Union. Some of its supporting
+              services, such as delivery, security logs and support, may handle data elsewhere.
             </li>
             <li>
               <strong>Encryption:</strong> Onboarding response data is encrypted both in transit (using TLS/SSL) and at
@@ -230,7 +213,7 @@ const PrivacyPolicy = () => {
           <ul>
             <li>
               <strong>Service Providers:</strong> Trusted third parties for hosting and backups (e.g., Firebase/Google
-              Cloud), analytics (Google Analytics, with consent), and authentication (Email, Google, Facebook, Twitter
+              Cloud), analytics (Umami, with consent, without cookies or advertising), and authentication (Email, Google, Facebook, Twitter
               via Firebase). They are contractually obligated to handle data confidentially and only for our purposes.
             </li>
             <li>
@@ -238,7 +221,7 @@ const PrivacyPolicy = () => {
             </li>
             <li>
               <strong>International Transfers:</strong> Data may be processed outside your residence (e.g. in the USA
-              for all remote storage). We use safeguards like Standard Contractual Clauses or equivalent mechanisms to
+              for account and onboarding data). We use safeguards like Standard Contractual Clauses or equivalent mechanisms to
               protect transfers, particularly for EEA/UK users.
             </li>
           </ul>
@@ -253,7 +236,7 @@ const PrivacyPolicy = () => {
             <li>Object to processing based on legitimate interests.</li>
             <li>Request data portability.</li>
             <li>Opt-out of notifications via App settings or device/browser controls.</li>
-            <li>Manage cookies via the consent banner or browser settings.</li>
+            <li>Turn &quot;Share how you use Ummi&quot; off in Settings at any time. Collection stops at once.</li>
           </ul>
           <h3>Delete All Data:</h3>
           <p>You can:</p>
@@ -292,7 +275,7 @@ const PrivacyPolicy = () => {
               <strong>Onboarding Data:</strong> Until deletion request or account closure.
             </li>
             <li>
-              <strong>Analytics Data:</strong> Aggregated/anonymized data may be retained indefinitely.
+              <strong>Analytics Data:</strong> Up to 6 months.
             </li>
             <li>
               <strong>Local Data:</strong> Until you clear it.
@@ -352,6 +335,6 @@ const PrivacyPolicy = () => {
       </div>
       <Backdrop className='backdrop' />
     </div>
-  ) : null
+  )
 }
 export default PrivacyPolicy

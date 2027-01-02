@@ -1,0 +1,12 @@
+.unlock-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 99999998; // over everything except the quick exit button
+  display: grid;
+  place-items: center;
+  background: var(--background);
+
+  .img {
+    width: 96px;
+  }
+}

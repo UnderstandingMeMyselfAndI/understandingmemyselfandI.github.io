@@ -1,33 +1,34 @@
 // src/components/activity/smallWins/SmallWins.jsx
-import { useEffect, useState } from 'react'
-import { useShallow } from 'zustand/react/shallow'
+import { useEffect } from 'react'
 import useAppStore from '@store/useAppStore'
-import { activities } from '@data/config.js'
-import CloseBtn from '@components/ui/buttons/close/CloseBtn'
-
-import SecurityGate from '@security/SecurityGate'
-import { useSmallWinsStore } from '@store/smallWinsStore'
+import ActivityHeader from '@ui/activityHeader/ActivityHeader'
+import { onBeforeLock } from '@utils/sessionLock'
+import { useSmallWinsStore } from '@store/useSmallWinsStore'
 import { STRINGS } from '@data/dataSmallWins.js'
+import { WINS_ID } from '@data/screens'
 import SmallWinsOverview from './SmallWinsOverview'
 import SmallWinsEditor from './SmallWinsEditor'
 
-import './smallWins.scss'
+import '@activity/smallWins/smallWins.scss'
 
-const activitiesById = activities.reduce((acc, activity) => {
-  acc[activity.id] = activity
-  return acc
-}, {})
+const SMALL_WINS_NAME = 'book-of-small-wins'
+
+onBeforeLock(async () => {
+  const s = useSmallWinsStore.getState()
+  if (s.draft) await s.saveAndClose()
+})
 
 function SmallWinsBody() {
   const init = useSmallWinsStore((s) => s.init)
   const status = useSmallWinsStore((s) => s.status)
   const error = useSmallWinsStore((s) => s.error)
   const view = useSmallWinsStore((s) => s.view)
-  //-------------------------------------
+  const isTouring = useAppStore((s) => s.tour === WINS_ID)
+
   useEffect(() => {
     init()
   }, [init])
-  //-------------------------------------
+
   if (status === 'loading') {
     return (
       <p className='small-wins__status' role='status' aria-live='polite'>
@@ -48,50 +49,33 @@ function SmallWinsBody() {
     )
   }
 
-  return view === 'editor' ? <SmallWinsEditor /> : <SmallWinsOverview />
+  // The tour is about the list. An open win is kept, and is back when the tour ends.
+  return view === 'editor' && !isTouring ? <SmallWinsEditor /> : <SmallWinsOverview />
 }
 
 export default function SmallWins() {
-  const name = 'book-of-small-wins'
-  const id = 25
-  const activityID = activities.find((activity) => (activity.url === name ? activity.id : null))
   const setActivity = useAppStore((state) => state.setActivity)
-  const { activity } = useAppStore(useShallow((state) => ({ activity: state.activity })))
-  const setIsModal = useAppStore((s) => s.setIsModal)
-  const isModal = useAppStore((s) => s.isModal)
+  const closeSession = useSmallWinsStore((s) => s.closeSession)
 
-  const [open, setOpen] = useState(false)
-
-  const reset = useSmallWinsStore((s) => s.reset)
-
-  console.log('activity', activity)
-  console.log('activityID', activityID)
-  console.log('open', open)
-
-  useEffect(() => {
-    open && setIsModal(activitiesById[id]?.modal)
-  }, [open])
-
-  useEffect(() => {
-    setOpen(activity === id)
-  }, [activity, isModal, id])
-
-  const handleClose = () => {
-    setOpen(false)
+  const handleClose = async () => {
+    try {
+      await closeSession()
+    } catch (err) {
+      console.error('[SmallWins] closeSession failed:', err)
+      return
+    }
     setActivity(-1)
   }
 
-  return open ? (
+  return (
     <section
-      id={name}
-      className={'small-wins activity fixed ' + 'activity-' + name + (open ? ' show' : ' hide')}
+      id={SMALL_WINS_NAME}
+      className={`small-wins activity fixed activity-${SMALL_WINS_NAME} activity--titled show`}
       aria-labelledby='small-wins-heading'>
-      <CloseBtn onClick={handleClose} />
+      <ActivityHeader id={25} headingId='small-wins-heading' onClose={handleClose} />
       <div className='inner'>
-        <SecurityGate activityName={STRINGS.overviewTitle} onLocked={reset}>
-          <SmallWinsBody />
-        </SecurityGate>
+        <SmallWinsBody />
       </div>
     </section>
-  ) : null
+  )
 }

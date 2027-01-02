@@ -1,3 +1,6 @@
+@use '@scss/variables';
+@import '@scss/globals.css';
+
 button.close-btn {
   position: absolute;
   left: auto;
@@ -15,7 +18,11 @@ button.close-btn {
   border-radius: 0;
   outline: none;
   box-shadow: none;
-  transform: translate(3px, -2px);
+  transform: translate(2px, -2px);
+
+  &:hover {
+    background: none;
+  }
 
   .close-btn-wrap {
     position: relative;
@@ -37,7 +44,7 @@ button.close-btn {
     transform: rotate(45deg) scale(0.8);
 
     div {
-      background-color: var(--primary);
+      background-color: var(--text-primary);
       position: absolute;
       transform-origin: 50% 50%;
     }
@@ -46,14 +53,12 @@ button.close-btn {
       width: 100%;
       height: 2px;
       top: calc(50% - 2px);
-      // transform: translate(-0px, -0px);
     }
 
     div:last-child {
       width: 2px;
       height: 100%;
       left: calc(50% - 2px);
-      // transform: translate(-0px, -0px);
     }
   }
 
@@ -62,7 +67,7 @@ button.close-btn {
     height: 100%;
 
     path {
-      fill: var(--primary);
+      fill: var(--text-primary);
     }
   }
 }

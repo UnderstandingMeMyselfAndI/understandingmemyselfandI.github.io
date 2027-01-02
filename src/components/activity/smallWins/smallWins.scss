@@ -30,6 +30,7 @@ section#book-of-small-wins {
     .inner {
         max-width: var(--max-width);
         width: 100%;
+        height: 100%;
     }
 }
 
@@ -46,7 +47,7 @@ section#book-of-small-wins {
         bottom: 0;
         width: 100%;
         height: 100%;
-        background: var(--background-activity);
+        background: var(---surface-primary);
         z-index: -1;
     }
 
@@ -67,6 +68,8 @@ section#book-of-small-wins {
 
     &__button {
         cursor: pointer;
+        padding: 0.75rem 1rem;
+
 
         &:disabled {
             opacity: 0.6;
@@ -75,7 +78,7 @@ section#book-of-small-wins {
 
         &--ghost {
             background: transparent;
-            color: var(--blue-light);
+            color: var(--secondary);
             border: 1px solid var(--border);
         }
     }

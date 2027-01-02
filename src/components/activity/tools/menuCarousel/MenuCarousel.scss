@@ -1,9 +1,5 @@
-@use '@scss/variables';
-@import '@scss/globals.css';
-
-:root {
-  --transition: 0.2s cubic-bezier(0.53, 0, 0.54, 1);
-}
+@use "@scss/variables";
+@import "@scss/globals.css";
 
 div.AccordionRoot {
   position: relative;
@@ -38,7 +34,7 @@ div.AccordionRoot {
 
       .carousel-item {
         width: 90%;
-        max-width: 390px;
+        max-width: var(--max-width);
         min-width: 340px;
 
         padding: 0.5rem 0.25rem;
@@ -73,6 +69,7 @@ div.AccordionRoot {
             font-size: variables.$acc_title_size;
             line-height: variables.$acc_title_line_height;
             font-weight: variables.$acc_title_weight;
+            text-transform: uppercase;
             text-align: center;
             column-gap: 0.25rem;
             justify-content: center;
@@ -82,13 +79,14 @@ div.AccordionRoot {
 
             &.long {
               font-size: variables.$acc_title_size_sml;
+              line-height: 1.2;
             }
 
             div.letter {
               position: relative;
               height: fit-content;
               width: fit-content;
-              color: #fff;
+              color: var(--text-primary);
               margin-right: 2px;
               text-wrap-style: pretty;
               text-align: center;
@@ -100,11 +98,14 @@ div.AccordionRoot {
             opacity: 0;
             position: absolute;
             right: 0.3rem;
-            top: 0.3rem;
-            width: 20px;
-            height: 20px;
-            fill: var(--orange);
-            stroke: var(--orange);
+            top: 0rem;
+            width: 30px;
+            height: 30px;
+
+            svg {
+              fill: var(--accent);
+              // stroke: var(--blue);
+            }
 
             &.active {
               opacity: 1;
@@ -113,18 +114,27 @@ div.AccordionRoot {
         }
 
         &::after {
-          content: '';
+          content: "";
           width: 100%;
           height: 100%;
           position: absolute;
           top: 0;
           left: 0;
           z-index: -1;
-          opacity: 0.7;
-          background-color: var(--blue);
+          opacity: 0.95;
+          background-color: var(--surface-primary);
           border-radius: var(--border-radius);
-          outline: 1px solid rgba(126, 126, 126, 0.7);
+          outline: 2px solid var(--keyline);
+          border-right: 2px solid transparent;
+          border-left: 2px solid transparent;
           box-shadow: var(--box-shadow-wide);
+        }
+
+        &.active::after {
+
+          border-right: 2px solid var(--accent);
+          border-left: 2px solid var(--accent);
+
         }
       }
 
@@ -139,24 +149,20 @@ div.AccordionRoot {
     width: 100%;
 
     .content {
-      padding: 10vh 0 10vh 0;
+      padding: 10vh 0;
     }
 
     .tools-description {
       width: 90%;
-      max-width: 800px;
+      min-height: 50vh;
       margin: 0 auto;
-      padding: 2rem;
-      // background: var(--background-activity);
-      border-radius: var(--border-radius);
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      align-content: center;
 
       p {
-        color: var(--primary);
+        color: var(--text-primary);
         font-size: variables.$h3_size;
         font-weight: 600;
-        font-variation-settings: 'wght' 600;
-        font-variation-settings: 'wght' 600;
+        font-variation-settings: "wght" 600;
         line-height: 1.6;
         margin-bottom: 1.5rem;
 
@@ -178,10 +184,3 @@ div.AccordionRoot {
   }
 }
 
-.light {
-  .carousel-item {
-    &::after {
-      opacity: 0.85;
-    }
-  }
-}

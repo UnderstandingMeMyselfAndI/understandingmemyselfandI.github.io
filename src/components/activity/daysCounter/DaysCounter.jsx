@@ -1,24 +1,26 @@
-// DaysCounter.jsx (updated version)
-import { useState, useEffect, useRef } from 'react'
-import { useShallow } from 'zustand/react/shallow'
-
-// import AddIcon from '@mui/icons-material/Add'
-import CloseBtn from '@ui/buttons/close/CloseBtn'
-import DeleteForeverIcon from '@mui/icons-material/DeleteForever'
+import { useState, useEffect } from 'react'
+import { useSwipeable } from 'react-swipeable'
+import ActivityHeader from '@ui/activityHeader/ActivityHeader'
+import IconCloseSmallBold from '@icons/IconCloseSmallBold'
 import IconArrowChevronLeft from '@icons/IconArrowChevronLeft'
 import IconArrowChevronRight from '@icons/IconArrowChevronRight'
 import parse from 'html-react-parser'
 import DOMPurify from 'dompurify'
 import useAppStore from '@store/useAppStore'
+import Modal from '@ui/modal/Modal'
 import Dialog from '@ui/dialog/Dialog'
-import { activities } from '@data/config.js'
+import { prefetchActivity } from "@activity/activityLoaders"
+import { strings } from '@data/config.js'
+import { flushCounters, loadCounters, saveCounters } from '@utils/daysCounterStorage'
+import { onBeforeLock } from '@utils/sessionLock'
+import { offerSecurity } from '@utils/securityOffer'
 import { weekPercentageProgress, monthPercentageProgress, yearPercentageProgress } from '@js/utils.js'
+import LiveTime from './LiveTime'
+import { elapsedSince } from './elapsed'
 import './daysCounter.scss'
 
-const activitiesById = activities.reduce((acc, activity) => {
-  acc[activity.id] = activity
-  return acc
-}, {})
+const MAXIMUM_COUNTERS = 10
+const MAX_TITLE_LENGTH = 16
 
 // Common currency list for the dropdown
 const COMMON_CURRENCIES = [
@@ -35,55 +37,89 @@ const COMMON_CURRENCIES = [
   { code: 'BRL', symbol: 'R$', label: 'BRL R$' },
 ]
 
+onBeforeLock(flushCounters)
+
+const makeExample = () => {
+  const start = new Date()
+  start.setDate(start.getDate() - 30)
+  return [{ id: 'tour-example', selectedDate: start.toISOString().slice(0, 16), label: 'Example', dailyCost: 10 }]
+}
+
 const DaysCounter = () => {
-  const name = 'Days Counter'
-  const id = 2
+  const name = 'days-counter'
+  const url = 'days-counter'
+  const component_strings = strings.activity.find((string) => string.url == url)
   const setActivity = useAppStore((state) => state.setActivity)
-  const { activity } = useAppStore(useShallow((state) => ({ activity: state.activity })))
-  const setIsModal = useAppStore((s) => s.setIsModal)
-  const isModal = useAppStore((s) => s.isModal)
 
   // Currency from store
   const currency = useAppStore((s) => s.currency)
   const setCurrency = useAppStore((s) => s.setCurrency)
 
-  const [open, setOpen] = useState(false)
   const [showDialog, setShowDialog] = useState(false)
   const [dialogIndex, setDialogIndex] = useState(-1)
   const [editingDateIndex, setEditingDateIndex] = useState(-1)
   const [currentIndex, setCurrentIndex] = useState(0)
-  const maxNumDates = 6
+  const maxNumDates = MAXIMUM_COUNTERS
 
-  // Track visibility of savings details per date (by date id)
-  // const [visibleSavings, setVisibleSavings] = useState({})
-  const visibleSavings = true
+  const [showSettings, setShowSettings] = useState(false)
+  const [enableSavings, setEnableSavings] = useState(true)
+  const [savingsPeriods, setSavingsPeriods] = useState({week:true,month:true,year:true})
+  const [showDates, setShowDates] = useState({date:true,hours:true,mins:true})
+  const [status, setStatus] = useState('loading') // 'loading' | 'ready' | 'error'
+  const [savedDates, setDatesState] = useState([])
+
+  // The tour shows an example to people who have no counter yet. It is never saved.
+  const showsExample = useAppStore((s) => s.tourExample) && savedDates.length === 0
+  const [exampleDates] = useState(makeExample)
+  const dates = showsExample ? exampleDates : savedDates
+
+  useEffect(() => {
+    let cancelled = false
+    loadCounters()
+      .then((counters) => {
+        if (cancelled) return
+        setDatesState(counters)
+        setStatus('ready')
+      })
+      .catch((err) => {
+        console.error('[DaysCounter] load failed:', err)
+        if (!cancelled) setStatus('error')
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  const setDates = (counters) => {
+    setDatesState(counters)
+    saveCounters(counters).catch((err) => console.error('[DaysCounter] save failed:', err))
+  }
+
+    useEffect(() => {
+    // Prefetch it so the tap is instant.
+    prefetchActivity("Modal")
+  }, [])
 
   // Touch handling for swipe (unchanged)
-  const touchStartX = useRef(0)
-  const touchEndX = useRef(0)
-  const minSwipeDistance = 50
 
-  const handleTouchStart = (e) => {
-    touchStartX.current = e.touches[0].clientX
+  // const handleShowSettings = () =>{
+  //   setShowSettings(true)
+  // }
+  const handleCloseSettings = () =>{
+    setShowSettings(false)
   }
 
-  const handleTouchMove = (e) => {
-    touchEndX.current = e.touches[0].clientX
-  }
-
-  const handleTouchEnd = () => {
-    const distance = touchStartX.current - touchEndX.current
-    if (Math.abs(distance) > minSwipeDistance) {
-      if (distance > 0) {
-        goToNext()
-      } else {
-        goToPrev()
-      }
-    }
-    touchStartX.current = 0
-    touchEndX.current = 0
-  }
-
+  const handlers = useSwipeable({
+    onSwipedLeft: () => {
+      goToNext()
+    },
+    onSwipedRight: () => {
+      goToPrev()
+    },
+    swipeDuration: 500,
+    preventScrollOnSwipe: true,
+    trackMouse: false,
+  })
   const goToNext = () => {
     setCurrentIndex((prev) => Math.min(prev + 1, dates.length - 1))
   }
@@ -97,33 +133,12 @@ const DaysCounter = () => {
   }
 
   const handleClose = () => {
-    setOpen(false)
     setActivity(-1)
   }
 
   const handleCloseDialog = () => {
     setShowDialog(false)
   }
-
-  useEffect(() => {
-    open && setIsModal(activitiesById[id]?.modal)
-  }, [open])
-
-  useEffect(() => {
-    setOpen(activity === id)
-  }, [activity, isModal, id])
-
-  const getInitialDates = () => {
-    try {
-      const saved = localStorage.getItem('daysCounterDates')
-      return saved ? JSON.parse(saved) : []
-    } catch (e) {
-      return []
-    }
-  }
-
-  const [dates, setDates] = useState(getInitialDates())
-  const [currentTimes, setCurrentTimes] = useState({})
 
   const getTenYearsAgo = () => {
     const date = new Date()
@@ -134,36 +149,6 @@ const DaysCounter = () => {
   const getToday = () => {
     return new Date().toISOString().slice(0, 16)
   }
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('daysCounterDates', JSON.stringify(dates))
-    } catch (e) {
-      console.error('Failed to save to localStorage', e)
-    }
-  }, [dates])
-
-  useEffect(() => {
-    const now = Date.now()
-    const newTimes = {}
-    dates.forEach((date, index) => {
-      if (date.selectedDate) {
-        const diff = now - new Date(date.selectedDate).getTime()
-        newTimes[index] = {
-          days: Math.floor(diff / (1000 * 60 * 60 * 24)),
-          hours: Math.floor(diff / (1000 * 60 * 60)),
-          minutes: Math.floor(diff / (1000 * 60)),
-        }
-      }
-    })
-    setCurrentTimes(newTimes)
-  }, [dates])
-
-  useEffect(() => {
-    if (currentIndex >= dates.length) {
-      setCurrentIndex(Math.max(dates.length - 1, 0))
-    }
-  }, [dates, currentIndex])
 
   // Auto-detect currency only once on mount if no currency is set in store
   useEffect(() => {
@@ -179,7 +164,7 @@ const DaysCounter = () => {
     }
   }, [currency, setCurrency])
 
-  const addDate = () => {
+  const addCounter = () => {
     if (dates.length < maxNumDates) {
       setDates([
         ...dates,
@@ -190,7 +175,10 @@ const DaysCounter = () => {
           dailyCost: 0,
         },
       ])
-      setCurrentIndex(dates.length)
+      // setCurrentIndex(Math.min(dates.length, Math.max(dates.length - 1, 0)))
+      setTimeout(() => {
+        goToIndex(dates.length)
+      }, 200)
     }
   }
 
@@ -203,11 +191,15 @@ const DaysCounter = () => {
       ...(dailyCostValue !== null && { dailyCost: dailyCostValue }),
     }
     setDates(newDates)
+    if (dateValue || labelValue.trim()) offerSecurity()
     if (isDateChange) setEditingDateIndex(-1)
   }
 
   const deleteDate = (index) => {
+    // const dateId = dates[index].id
     setDates(dates.filter((_, i) => i !== index))
+    goToIndex(dates.length - 2)
+
     setShowDialog(false)
   }
 
@@ -244,110 +236,197 @@ const DaysCounter = () => {
   const handleCurrencyChange = (e) => {
     setCurrency(e.target.value)
   }
-
-  const getCurrencySymbol = (code) => {
-    return COMMON_CURRENCIES.find((curr) => curr.code === code)?.symbol ?? ''
+  const handleEnableSavings = () =>{
+    setEnableSavings(prev => !prev)
+    
   }
+  const handleChangeSavingsPeriods = (e) =>{
 
-  if (!open) return null
+    switch(e.target.id) {
+      case "savings-per-week": setSavingsPeriods(prev => ({...prev, week: !prev.week})); break
+      case "savings-per-month": setSavingsPeriods(prev => ({...prev, month: !prev.month})); break
+      case "savings-per-year": setSavingsPeriods(prev => ({...prev, year: !prev.year})); break
+    }
+    
+  }
+  const handleChangeShowDates = (e)=>{
+    
+    switch(e.target.id) {
+      case "show-start-date": setShowDates(prev => ({...prev, date: !prev.date})); break
+      case "show-hours": setShowDates(prev => ({...prev, hours: !prev.hours})); break
+      case "show-mins": setShowDates(prev => ({...prev, mins: !prev.mins})); break
+    }
+  }
+  // const getCurrencySymbol = (code) => {
+  //   return COMMON_CURRENCIES.find((curr) => curr.code === code)?.symbol ?? ''
+  // }
 
   return (
-    <section className={`activity days-counter-activity fixed ${open ? 'show' : ''}`}>
-      <div className={`days-counter-wrapper ${open ? 'open' : ''}`}>
-        <div className='days-counter-wrap'>
-          <div className='days-counter-inner'>
-            <CloseBtn classes='days-counter-close-btn' onClick={handleClose} />
+    <section className={`activity activity-${name} activity--titled`}>
+      
+      {showSettings && 
+      <Modal className={`${name}__dc-settings-modal `} onConfirm={handleCloseSettings} confirmLabel={"Close"} >
+        <div className={`${name}__dc-settings`} >
+          <div className={`${name}__dc-settings-inner`} >
+            <div className={`${name}__dc-settings-title`}>Settings</div>
 
-            {dates.length > 0 && (
-              <header className='days-counter-header'>
-                <h3>Days Counter</h3>
-              </header>
-            )}
+           
+            <div className={`${name}__dc-settings-cont`}>
+               <div className={`${name}__dc-parent-setting`} >              
+                <input type="checkbox" id="enable-savings" name="enable-savings" checked={enableSavings} onChange={handleEnableSavings}/>
+                <label htmlFor="">Enable Savings</label>
+              </div>
+              {enableSavings && (
+              <>
+              <div className={`${name}__dc-settings-group savings`}>
+                <div className={`${name}__dc-setting-group`}>
+                  <div className={`${name}__dc-settings-currency`} >
+                    <label htmlFor={`daily-cost-${1}`}>
+                      <div>Currency:</div>
+                    </label>
+                    <select
+                      className='days-counter__currency-selector'
+                      value={currency}
+                      onChange={handleCurrencyChange}
+                      aria-label='Select currency'>
+                      {COMMON_CURRENCIES.map((curr) => (
+                        <option key={curr.code} value={curr.code}>
+                          {parse(curr.label)}
+                        </option>
+                      ))}
+                    </select>                  
+                  </div>
+                </div>               
+                <div  className={`${name}__dc-setting-group`}>  
+                  <div className={`${name}__dc-settings-periods`} >    
+                    <div className={`${name}__dc-settings-subtitle`}>Show Savings:</div>   
+                   
+                    <div className={`${name}__dc-setting`} >     
+                      <label htmlFor="savings-per-week">
+                        <input type="checkbox" id="savings-per-week" name="savings-per-week" checked={savingsPeriods.week} onChange={handleChangeSavingsPeriods} />
+                        Per Week</label>
+                    </div> 
+                    <div className={`${name}__dc-setting`} >     
+                      <label htmlFor="savings-per-month">
+                        <input type="checkbox" id="savings-per-month" name="savings-per-month" checked={savingsPeriods.month} onChange={handleChangeSavingsPeriods}   />
+                        Per Month</label>
+                    </div> 
+                    <div className={`${name}__dc-setting`} >     
+                      <label htmlFor="savings-per-year">
+                        <input type="checkbox" id="savings-per-year" name="savings-per-year" checked={savingsPeriods.year}  onChange={handleChangeSavingsPeriods}  />
+                      Per Year</label>
+                    </div> 
+                  </div>
+                  <div className={`${name}__dc-settings-periods`} > 
+                    <div className={`${name}__dc-settings-subtitle`}>Show Dates &amp; Time:</div>  
+                 
+                    <div className={`${name}__dc-setting`} >              
+                      <label htmlFor="show-start-date">
+                        <input type="checkbox" id="show-start-date" name="show-start-date" checked={showDates.date} value={true} onChange={handleChangeShowDates} />
+                      Start date</label>
+                    </div>
+                    <div className={`${name}__dc-setting`} >              
+                      <label htmlFor="show-hours">
+                        <input type="checkbox" id="show-hours" name="show-hours" checked={showDates.hours} onChange={handleChangeShowDates} />
+                      Hours</label>
+                    </div>
+                    <div className={`${name}__dc-setting`} >              
+                       <label htmlFor="show-mins">
+                        <input type="checkbox" id="show-mins" name="show-mins" checked={showDates.mins} onChange={handleChangeShowDates} />
+                     Minutes</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              </>)}
+            </div>
+          </div>
+        </div>
+      </Modal>
+        }
+      <ActivityHeader id={2} onClose={handleClose} />
+      <div className={`days-counter`}>
+        <div className='days-counter__wrap'>
+          <div className='days-counter__inner'>
 
             {showDialog && (
               <Dialog
                 show={showDialog}
-                title='Delete Date'
-                instruction='Are you sure you want to delete this date?'
+                title={component_strings.counter.delete.confirm_delete.title} //'Delete Date'
+                instruction={component_strings.counter.delete.confirm_delete.msg} //'Are you sure you want to delete this date?'
                 onConfirm={() => deleteDate(dialogIndex)}
                 onCancel={handleCloseDialog}
               />
             )}
 
-            <div className='days-counter-container'>
-              {dates.length === 0 ? (
-                <div className='days-counter-empty-state'>
-                  <h3>Days Counter</h3>
-                  <div className='days-counter-empty-title'>Tap to add a date</div>
-                  <button onClick={addDate} className='days-counter-add-another-btn'>
-                    ({dates.length}/{maxNumDates})
-                  </button>
+            <div className='days-counter__container'>
+              {status === 'loading' ? null : status === 'error' ? (
+                <p role='alert'>{component_strings.counter.load_error}</p>
+              ) : dates.length === 0 ? (
+                <div className='days-counter__empty-state'>
+                  <div className='days-counter__empty-wrap'>
+                    <h2 className='days-counter__empty-title'>{component_strings.counter.empty.title}</h2>
+                    {component_strings.counter.empty.text.map((text) => (
+                      <p className='days-counter__empty-text' key={text}>
+                        {text}
+                      </p>
+                    ))}
+                    <div className='days-counter__empty-add' id='days-counter-add'>
+                      {component_strings.counter.add}
+                    </div>
+                    <button
+                      onClick={addCounter}
+                      className='days-counter__add-another-btn'
+                      aria-describedby='days-counter-add'>
+                      ({dates.length}/{maxNumDates})
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <>
                   {/* Carousel track */}
-                  <div
-                    className='days-counter-carousel'
-                    onTouchStart={handleTouchStart}
-                    onTouchMove={handleTouchMove}
-                    onTouchEnd={handleTouchEnd}>
+                  <div className='days-counter__carousel' {...handlers}>
                     <div
-                      className='days-counter-carousel-track'
+                      className='days-counter__carousel-track'
                       style={{ transform: `translateX(-${currentIndex * 100}%)` }}>
                       {dates.map((date, index) => (
-                        <div key={date.id} className='days-counter-carousel-slide'>
-                          <div className='days-counter-card'>
-                            <button
-                              onClick={() => {
-                                setDialogIndex(index)
-                                setShowDialog(true)
-                              }}
-                              className='days-counter-delete-btn'
-                              title='Delete'>
-                              <DeleteForeverIcon />
-                            </button>
+                        <div
+                          key={date.id}
+                          className='days-counter__carousel-slide'
+                          data-current={index === currentIndex || undefined}>
+                          <div className='days-counter__card'>
+                            
+                            <LiveTime start={date.selectedDate} ticking={index === currentIndex} />
 
-                            {date.selectedDate ? (
-                              <div className='days-counter-values'>
-                                <div className='days-counter-stat days-counter-stat-days'>
-                                  <span className='value'>{currentTimes[index]?.days?.toLocaleString() ?? 0}</span>
-                                  <span className='label days'>days</span>
-                                </div>
-                                <div className='days-counter-stat days-counter-stat-hours-mins'>
-                                  <div className='days-counter-stat-time'>
-                                    <span className='value'>{currentTimes[index]?.hours?.toLocaleString() ?? 0}</span>
-                                    <span className='label'>hrs</span>
-                                  </div>
-                                  <div className='days-counter-stat-time '>
-                                    <span className='value'>{currentTimes[index]?.minutes?.toLocaleString() ?? 0}</span>
-                                    <span className='label'>mins</span>
-                                  </div>
-                                </div>
-                              </div>
-                            ) : (
-                              <div className='days-counter-stat-group-new'>
-                                <div className='days-counter-stat'>
-                                  <span className='value'></span>
-                                </div>
-                              </div>
-                            )}
-
-                            <div className='days-counter-card-date'>
-                              <div className='days-counter-card-title'>
+                            <div className='days-counter__card-date'>
+                              <div className='days-counter__card-title'>
                                 <input
                                   id={`Days-Counter-Title-${index}`}
                                   type='text'
-                                  placeholder='Tap to set a title'
+                                  placeholder={component_strings.counter.placeholders.name}
                                   value={date.label}
-                                  maxLength='10'
+
+                                  maxLength={MAX_TITLE_LENGTH}
                                   onChange={(e) => updateDate(index, date.selectedDate, e.target.value, false)}
-                                  className='days-counter-title-input'
+                                  className='days-counter__title-input'
                                 />
                               </div>
-                              <div className='days-counter-selected-date'>
+                              <div className='days-counter__card-row'>
+                            
+                              <button
+                                onClick={() => {
+                                  setDialogIndex(index)
+                                  setShowDialog(true)
+                                }}
+                                className='days-counter__delete-btn'
+                                title='Delete'>
+                                <IconCloseSmallBold /> 
+                              </button>
+                            
+                              <div className='days-counter__selected-date'>
                                 {date.selectedDate && editingDateIndex !== index ? (
                                   <span
-                                    className='days-counter-date-display'
+                                    className='days-counter__date-display'
                                     onClick={() => handleDateClick(index)}
                                     style={{ cursor: 'pointer' }}>
                                     {parse(formatDate(DOMPurify.sanitize(date.selectedDate)))}
@@ -361,75 +440,117 @@ const DaysCounter = () => {
                                     onBlur={() => setEditingDateIndex(-1)}
                                     min={getTenYearsAgo()}
                                     max={getToday()}
-                                    className='days-counter-date-input'
+                                    className='days-counter__date-input'
                                     autoFocus={editingDateIndex === index}
                                   />
                                 )}
+                                </div>
                               </div>
                             </div>
-                            {/* Financial Savings */}
-                            <div className='days-counter-savings-container'>
-                              <div className='days-counter-cost-container'>
-                                <div className='days-counter-cost'>
-                                  <label htmlFor={`daily-cost-${index}`}>
-                                    <div>Daily cost</div>
-                                  </label>
-                                  <select
-                                    className='days-counter-currency-selector'
-                                    value={currency}
-                                    onChange={handleCurrencyChange}
-                                    aria-label='Select currency'>
-                                    {COMMON_CURRENCIES.map((curr) => (
-                                      <option key={curr.code} value={curr.code}>
-                                        {parse(curr.label)}
-                                      </option>
-                                    ))}
-                                  </select>
-                                  <input
-                                    id={`daily-cost-${index}`}
-                                    type='number'
-                                    min='0'
-                                    step='0.01'
-                                    value={date.dailyCost ?? 0}
-                                    onChange={(e) =>
-                                      updateDate(
-                                        index,
-                                        date.selectedDate,
-                                        date.label,
-                                        false,
-                                        parseFloat(e.target.value) || 0,
-                                      )
-                                    }
-                                  />
-                                </div>
+                           {/*   Financial Savings */}
+                           {/* <div className='days-counter__savings-container'>  */}
+                             <div className='days-counter__cost-container'>
+                               <button
+                                  className='days-counter__carousel-arrow left'
+                                  onClick={goToPrev}
+                                  disabled={currentIndex === 0}
+                                  aria-label='Previous date'>
+                                <IconArrowChevronLeft />
+                              </button>
+                              <div className='days-counter__cost'>
+                                <label htmlFor={`daily-cost-${index}`}>
+                                  <div>{component_strings.counter.labels.daily_amount}</div>
+                                </label>
+                                <select
+                                  className='days-counter__currency-selector'
+                                  value={currency}
+                                  onChange={handleCurrencyChange}
+                                  aria-label='Select currency'>
+                                  {COMMON_CURRENCIES.map((curr) => (
+                                    <option key={curr.code} value={curr.code}>
+                                      {parse(curr.label)}
+                                    </option>
+                                  ))}
+                                </select>
+                                <input
+                                  id={`daily-cost-${index}`}
+                                  className='days-counter__cost-input'
+                                  type='text'
+                                  inputMode='numeric'
+                                  min='0'
+                                  step='0.01'
+                                  value={date.dailyCost ?? 0}
+                                  onChange={(e) =>
+                                    updateDate(
+                                      index,
+                                      date.selectedDate,
+                                      date.label,
+                                      false,
+                                      parseFloat(e.target.value) || 0,
+                                    )
+                                  }
+                                />
                               </div>
-                              <div className='days-counter-savings-rates all'>
-                                <div className='savings-rate-all-time'>
-                                  <span className='total-value'>
-                                    {formatMoney(date.dailyCost * currentTimes[index]?.days, 0)}
-                                  </span>
-                                  <span className='total-label'>Saved</span>
-                                </div>
+                              <button
+                                className='days-counter__carousel-arrow right'
+                                onClick={goToNext}
+                                disabled={currentIndex === dates.length - 1}
+                                aria-label='Next date'>
+                                <IconArrowChevronRight />
+                            </button>
+                            </div>
+                            <div className='days-counter__savings-rates all'>
+                              <div className='days-counter__savings-rate-all-time'>
+                                <span className='days-counter__total-value'>
+                                  {date.dailyCost
+                                    ? formatMoney(date.dailyCost * (elapsedSince(date.selectedDate)?.days ?? 0), 0)
+                                    : '$00.00'}
+                                </span>
+                                <span className='days-counter__total-label'>
+                                  {' '}
+                                  {component_strings.counter.labels.total_saved}
+                                </span>
                               </div>
-                              <div className='days-counter-savings-rates'>
-                                <div className='savings-rate'>
-                                  <span className='rate-label'>Per week</span>
-                                  <span className='rate-value'>{formatMoney(date.dailyCost * 7)}</span>
-                                  <div className='rate-bg' style={{ width: `${weekPercentageProgress()}%` }}></div>
-                                </div>
-                                <div className='savings-rate'>
-                                  <span className='rate-label'>Per Month</span>
-                                  <span className='rate-value'>{formatMoney(date.dailyCost * 30.44)}</span>
-                                  <div className='rate-bg' style={{ width: `${monthPercentageProgress()}%` }}></div>
-                                </div>
+                            </div>
+                            <div className='days-counter__savings-rates'>
+                              <div className='days-counter__savings-rate'>
+                                <span className='days-counter__savings-rate-label'>
+                                  {component_strings.counter.labels.week}
+                                </span>
+                                <span className='days-counter__savings-rate-value'>
+                                  {formatMoney(date.dailyCost * 7)}
+                                </span>
+                                <div
+                                  className='days-counter__savings-rate-bg'
+                                  style={{ width: `${weekPercentageProgress()}%` }}></div>
+                              </div>
+                              <div className='days-counter__savings-rate'>
+                                <span className='days-counter__savings-rate-label'>
+                                  {' '}
+                                  {component_strings.counter.labels.month}
+                                </span>
+                                <span className='days-counter__savings-rate-value'>
+                                  {formatMoney(date.dailyCost * 30.44)}
+                                </span>
+                                <div
+                                  className='days-counter__savings-rate-bg'
+                                  style={{ width: `${monthPercentageProgress()}%` }}></div>
+                              </div>
 
-                                <div className='savings-rate'>
-                                  <span className='rate-label'>Per Year</span>
-                                  <span className='rate-value'>{formatMoney(date.dailyCost * 365.25)}</span>
-                                  <div className='rate-bg' style={{ width: `${yearPercentageProgress()}%` }}></div>
-                                </div>
+                              <div className='days-counter__savings-rate'>
+                                <span className='days-counter__savings-ate-label'>
+                                  {' '}
+                                  {component_strings.counter.labels.year}
+                                </span>
+                                <span className='days-counter__savings-rate-value'>
+                                  {formatMoney(date.dailyCost * 365.25)}
+                                </span>
+                                <div
+                                  className='days-counter__savings-rate-bg'
+                                  style={{ width: `${yearPercentageProgress()}%` }}></div>
                               </div>
                             </div>
+                            {/* </div> */}
                             {/* )} */}
                           </div>
                         </div>
@@ -437,53 +558,55 @@ const DaysCounter = () => {
                     </div>
 
                     {/* Navigation Arrows */}
-                    <button
-                      className='days-counter-carousel-arrow left'
+                    {/* <button
+                      className='days-counter__carousel-arrow left'
                       onClick={goToPrev}
                       disabled={currentIndex === 0}
                       aria-label='Previous date'>
                       <IconArrowChevronLeft />
                     </button>
                     <button
-                      className='days-counter-carousel-arrow right'
+                      className='days-counter__carousel-arrow right'
                       onClick={goToNext}
                       disabled={currentIndex === dates.length - 1}
                       aria-label='Next date'>
                       <IconArrowChevronRight />
-                    </button>
+                    </button> */}
                   </div>
 
-                  {/* Indicator Circles */}
-                  <div className='days-counter-indicators'>
+                  {/* Indicator Circle */}
+                  <div className='days-counter__indicators'>
                     {dates.map((_, index) => (
                       <button
                         key={index}
-                        className={`days-counter-indicator ${index === currentIndex ? 'active' : ''}`}
+                        className={`days-counter__indicator ${index === currentIndex ? 'active' : ''}`}
                         onClick={() => goToIndex(index)}
-                        aria-label={`Go to date ${index + 1}`}
+                        aria-label={`Go to counter ${index + 1}`}
                       />
                     ))}
                   </div>
 
-                  {/* Add another button */}
+                 
                   {dates.length < maxNumDates && (
-                    <div className='days-counter-button-container'>
-                      <button onClick={addDate} className='days-counter-add-another-btn'>
+                    <div className={`${name}__actions`}>
+
+                      
+                      {/* Add Date button */}
+                      <div className={`${name}__btn-wrap`}>
+                        <button onClick={addCounter} className={`${name}__add-another-btn`}>
                         ({dates.length}/{maxNumDates})
-                      </button>
+                        </button>
+                      </div>
+                      {/* <div className={`${name}__btn-wrap`}></div> */}
+                      {/* <div className={`${name}__btn-wrap ${name}__btn-settings`} onClick={handleShowSettings}>
+                        <IconSettings />
+                      </div> */}
+
                     </div>
                   )}
                 </>
               )}
             </div>
-
-            {/* <div className='days-counter-note-container'>
-              <div className='days-counter-note'>
-                <p>
-                  * All data is saved <u>only on your device</u>. Show and hide this feature in settings.
-                </p>
-              </div>
-            </div> */}
           </div>
         </div>
       </div>

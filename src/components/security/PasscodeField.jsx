@@ -3,52 +3,14 @@
 // PasscodeDialog. Owns its own visibility state.
 
 import { useRef, useState } from 'react'
+import IconView from '@icons/IconView'
+import IconViewOff from '@icons/IconViewOff'
+import './passcodeDialog.scss'
+import { digitsOnly, MAX_PASSCODE_LENGTH as MAX_LENGTH } from '@utils/securityGate'
 
-export const MAX_LENGTH = 12
-
-function digitsOnly(value) {
-  return String(value || '')
-    .replace(/\D+/g, '')
-    .slice(0, MAX_LENGTH)
-}
-
-function EyeIcon() {
-  return (
-    <svg
-      width='18'
-      height='18'
-      viewBox='0 0 24 24'
-      fill='none'
-      stroke='currentColor'
-      strokeWidth='2'
-      strokeLinecap='round'
-      strokeLinejoin='round'
-      aria-hidden='true'>
-      <path d='M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z' />
-      <circle cx='12' cy='12' r='3' />
-    </svg>
-  )
-}
-
-function EyeOffIcon() {
-  return (
-    <svg
-      width='18'
-      height='18'
-      viewBox='0 0 24 24'
-      fill='none'
-      stroke='currentColor'
-      strokeWidth='2'
-      strokeLinecap='round'
-      strokeLinejoin='round'
-      aria-hidden='true'>
-      <path d='M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94' />
-      <path d='M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19' />
-      <path d='M14.12 14.12a3 3 0 1 1-4.24-4.24' />
-      <line x1='1' y1='1' x2='23' y2='23' />
-    </svg>
-  )
-}
+// Browsers and password managers offer to save what is typed into a password input. A saved passcode opens the
+// app for anyone holding the phone, so where CSS can hide the digits this is a plain text input.
+const canMask = CSS.supports('-webkit-text-security', 'disc')
 
 export default function PasscodeField({ id, label, value, onChange, autoFocus = false, hint }) {
   const [visible, setVisible] = useState(false)
@@ -73,18 +35,33 @@ export default function PasscodeField({ id, label, value, onChange, autoFocus = 
 
   return (
     <>
-      <label className='pc-field__label' htmlFor={id}>
-        {label}
-      </label>
       <div className='pc-field__row'>
+        <div className='pc-field__field-title'>
+          <label className='pc-field__label' htmlFor={id}>
+            {label}
+            {hint && <span className='pc-field__hint'>{hint}</span>}
+          </label>
+          <button
+            type='button'
+            className={'pc-field__toggle' + (visible ? ' view' : '')}
+            onClick={toggle}
+            aria-label={visible ? `Hide ${label || 'passcode'}` : `Show ${label || 'passcode'}`}
+            aria-pressed={visible}
+            aria-controls={id}>
+            {visible ? <IconView /> : <IconViewOff />}
+          </button>
+        </div>
         <input
           id={id}
           ref={inputRef}
-          className='pc-field__input'
-          type={visible ? 'text' : 'password'}
+          className={'pc-field__input' + (visible ? '' : ' pc-field__input--hidden')}
+          type={canMask || visible ? 'text' : 'password'}
           inputMode='numeric'
           pattern='[0-9]*'
           autoComplete='off'
+          data-1p-ignore=''
+          data-bwignore=''
+          data-lpignore='true'
           value={value}
           onChange={handleChange}
           maxLength={MAX_LENGTH}
@@ -94,17 +71,7 @@ export default function PasscodeField({ id, label, value, onChange, autoFocus = 
           autoCapitalize='off'
           autoCorrect='off'
         />
-        <button
-          type='button'
-          className='pc-field__toggle'
-          onClick={toggle}
-          aria-label={visible ? `Hide ${label || 'passcode'}` : `Show ${label || 'passcode'}`}
-          aria-pressed={visible}
-          aria-controls={id}>
-          {visible ? <EyeOffIcon /> : <EyeIcon />}
-        </button>
       </div>
-      {hint && <p className='pc-field__hint'>{hint}</p>}
     </>
   )
 }

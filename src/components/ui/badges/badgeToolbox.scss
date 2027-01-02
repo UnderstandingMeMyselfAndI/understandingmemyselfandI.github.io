@@ -1,120 +1,101 @@
-@use '@scss/variables';
-@import '@scss/globals.css';
-@import '@scss/Animation.css';
+@use "@scss/variables";
+@import "@scss/globals.css";
+@import "@scss/Animation.css";
 
-span.MuiBadge-badge.MuiBadge-standard {
-  color: #fff;
-}
+// $width: 44px;
+$size: 42px;
 
-$width: 28px;
-
-.badge-cont {
-  position: fixed;
-  top: 6.5rem;
-  right: 1.5rem;
-  opacity: 1;
-  transition: all 0.25s cubic-bezier(0.3, 0, 0.74, 1);
-  z-index: 6010;
-  transform: translateX(0) scale(1);
-
-  &.stg-0,
-  &.stg-1,
-  &.stg-2,
-  &.stg-3,
-  &.hide {
-    opacity: 0;
-    transform: translateX(-30px) scale(0.7);
-    transition: all 0.25s cubic-bezier(0.3, 0, 0.74, 1);
-  }
-}
-
-span.tooltip {
-  font-size: 3rem;
-}
-
-.badge-toolbox {
-  user-select: none;
-  // visibility: hidden;
-
-  &.open {
-    visibility: visible;
-    user-select: auto;
-  }
-}
-
-.badge.toolbox {
-  text-shadow: var(--text-shadow-dark);
-  opacity: 0.5;
-  transition: all var(--transition-2);
-  // animation: bounce-out 0.25s ease-in-out;
+body div.badge.toolbox {
   position: relative;
-  z-index: 6001;
+  z-index: 6000;
+  margin-top: 0.5rem;
 
-  .MuiBadge-badge {
-    background: var(--grey-dark);
-  }
+  .badge-toolbox {
+    opacity: 0.7;
 
-  svg {
-    width: $width;
-    height: $width;
-    margin: 0.5rem;
+    &__count {
+      position: absolute;
+      top: 0;
+      right: 0;
+      transform: translate(35%, -35%);
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      font-size: variables.$micro_size;
+      letter-spacing: -0.035rem;
+      text-align: center;
+      background: var(--secondary);
+      line-height: 16px;
+      color: var(--blue-dark);
+      font-weight: 800;
+      font-variation-settings: "wght" 800;
+      transition:
+        color var(--transition-2),
+        background-color var(--transition-2);
+    }
 
-    fill: #fff;
-  }
+    &__icon {
+      position: relative;
+      width: $size;
+      height: $size;
 
-  .icon {
-    position: relative;
-    z-index: 4001;
-  }
+      >div {
+        width: 100%;
+        height: 100%;
+      }
 
-  &::after {
-    content: '';
-    position: absolute;
-    top: -12.5%;
-    left: -12.5%;
-    width: 125%;
-    height: 125%;
-    border-radius: 50%;
-    background-color: var(--blue-light);
+      svg {
+        width: 100%;
+        height: 100%;
+        fill: var(--secondary);
+        transition: all var(--transition-2);
+      }
+
+      &::after {
+        position: absolute;
+        width: 120%;
+        height: 120%;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        content: "";
+        z-index: -1;
+        border-radius: 9999px;
+        outline: 3px solid var(--secondary);
+        background: transparent;
+        transition:
+          outline-color var(--transition-2),
+          background-color var(--transition-2);
+      }
+    }
   }
 
   &.active {
-    transition: all var(--transition-2);
-    opacity: 1;
-    animation: bounce-in 0.25s ease-in-out;
-
-    &::after {
-      transition: all var(--transition-2);
-      background-color: var(--orange);
+    .badge-toolbox {
       opacity: 1;
+
+      &__count {
+        background: var(--keyline);
+        color: var(--blue);
+        transition:
+          color var(--transition-2),
+          background-color var(--transition-2);
+      }
+
+      &__icon {
+        svg {
+          fill: var(--keyline);
+          transition: fill var(--transition-2);
+        }
+
+        &::after {
+          background: var(--blue);
+          outline: 3px solid var(--secondary);
+          transition:
+            outline-color var(--transition-2),
+            background-color var(--transition-2);
+        }
+      }
     }
   }
 }
-
-// .snackBar.alert {
-// 	z-index: 4000;
-// 	height: fit-content;
-// 	div.MuiPaper-root {
-// 		height: fit-content;
-// 		max-height: fit-content;
-// 		margin: 0;
-// 		flex-direction: row;
-// 		position: relative;
-// 		// color: var(--secondary);
-// 		// &::after {
-// 		// 	content: "";
-// 		// 	width: 100%;
-// 		// 	height: 100%;
-// 		// 	position: absolute;
-// 		// 	top: 0;
-// 		// 	left: 0;
-// 		// 	z-index: -1;
-// 		// 	border-radius: 0;
-// 		// 	top: 0;
-// 		// 	left: 0;
-// 		// 	background: var(--background-main);
-// 		// 	opacity: 1;
-// 		// 	border-radius: 8px;
-// 		// }
-// 	}
-// }

@@ -1,7 +1,7 @@
 // src/components/activity/smallWins/components/SmallWinCard.jsx
 
 import { STRINGS } from '@data/dataSmallWins.js'
-import { formatSmallWinDate } from '@utils/formatSmallWinDate'
+import { formatSmallWinDate } from '../../../../utils/formatSmallWinDate'
 import './smallWinCard.scss'
 
 function preview(text, max = 60) {

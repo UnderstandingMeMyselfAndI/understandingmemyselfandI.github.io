@@ -1,46 +1,47 @@
 // Quiz.jsx (updated with stats)
-import { useState, useEffect } from 'react'
-import { useShallow } from 'zustand/react/shallow'
-import QuizProgress from './quizProgress/QuizProgress'
-import QuizQuestion from './quizQuestion/QuizQuestion'
-import QuizStart from './quizStart/QuizStart'
-import QuizStats from './quizStats/QuizStats'
-import questions from '@data/quiz.js'
-import CloseBtn from '@components/ui/buttons/close/CloseBtn'
-import useQuizStore from './useQuizStore'
-import { strings } from '@data/config'
-import useAppStore from '@store/useAppStore'
-import { trackEvent } from '@js/analytics/analytics'
-import { activities } from '@data/config'
+import { useState, useEffect } from "react"
+// import { useShallow } from 'zustand/react/shallow'
+// import QuizProgress from './quizProgress/QuizProgress'
+import QuizQuestion from "./quizQuestion/QuizQuestion"
+import QuizStart from "./quizStart/QuizStart"
+import QuizStats from "./quizStats/QuizStats"
+import questions from "@data/quiz.js"
+import ActivityHeader from '@ui/activityHeader/ActivityHeader'
+import useQuizStore from "./useQuizStore"
+// import { strings } from '@data/config'
+import useAppStore from "@store/useAppStore"
+import { trackEvent } from "@js/analytics/analytics"
+// import { activities } from '@data/config'
 
-const activitiesById = activities.reduce((acc, activity) => {
-  acc[activity.id] = activity
-  return acc
-}, {})
-const activityStringsByName = strings.activity.reduce((acc, activity) => {
-  acc[activity.name] = activity
-  return acc
-}, {})
+// const activitiesById = activities.reduce((acc, activity) => {
+//   acc[activity.id] = activity
+//   return acc
+// }, {})
+// const activityStringsByName = strings.activity.reduce((acc, activity) => {
+//   acc[activity.name] = activity
+//   return acc
+// }, {})
 
-import './styles.scss'
+import "./quiz.scss"
 
 const Quiz = () => {
-  const name = 'recovery-quiz'
-  const id = 23
-  const [open, setOpen] = useState(false)
+  const name = "quiz"
+  // const id = 23
   const [started, setStarted] = useState(false)
-  const [view, setView] = useState('start') // 'start', 'question', 'stats'
+  const [view, setView] = useState("start") // 'start', 'question', 'stats'
   const [currentLevel, setCurrentLevel] = useState(null)
-  const { incrementPlayCount, getPlayCount, saveScore, addToHistory, optIn } = useQuizStore()
+  const { hydrate, incrementPlayCount, recordGame, optIn } = useQuizStore()
   const [currentIndex, setCurrentIndex] = useState(0)
   const [score, setScore] = useState(0)
   const [totalAnswered, setTotalAnswered] = useState(0)
   const [activeQuestions, setActiveQuestions] = useState([])
   const setActivity = useAppStore((state) => state.setActivity)
-  const setIsModal = useAppStore((s) => s.setIsModal)
-  const isModal = useAppStore((s) => s.isModal)
-  const strings = activityStringsByName[name]
-  const { activity } = useAppStore(useShallow((state) => ({ activity: state.activity })))
+  // const setIsModal = useAppStore((s) => s.setIsModal)
+  // const isModal = useAppStore((s) => s.isModal)
+  // const strings = activityStringsByName[name]
+  // const { activity } = useAppStore(useShallow((state) => ({ activity: state.activity })))
+
+  useEffect(() => void hydrate(), [hydrate])
 
   const totalQuestions = activeQuestions.length
 
@@ -51,29 +52,29 @@ const Quiz = () => {
   }
 
   // Track when the quiz component is mounted (page view equivalent)
-  useEffect(() => {
-    open && setIsModal(activitiesById[id]?.modal)
-  }, [open])
+  // useEffect(() => {
+  //   open && setIsModal(activitiesById[id]?.modal)
+  // }, [open])
 
-  useEffect(() => {
-    setOpen(activity === id)
-  }, [activity, isModal, id, setOpen])
+  // useEffect(() => {
+  //   setOpen(activity === id)
+  // }, [activity, isModal, id, setOpen])
 
   const handleStart = (level, analyticsOptIn) => {
-    if (level === 'stats') {
-      setView('stats')
+    if (level === "stats") {
+      setView("stats")
       return
     }
     const subset = getRandomSubset(questions.levels[level], 15)
     setActiveQuestions(subset)
     setCurrentLevel(level)
     setStarted(true)
-    setView('question')
+    setView("question")
     setCurrentIndex(0)
     setScore(0)
     setTotalAnswered(0)
 
-    trackEvent('quiz_start', { level, question_count: subset.length }, optIn)
+    trackEvent("quiz_start")
   }
 
   const handleNext = (wasCorrect) => {
@@ -85,7 +86,6 @@ const Quiz = () => {
   }
 
   const resetQuiz = () => {
-    console.log('resetQuiz')
     setStarted(false)
     setCurrentLevel(null)
     setCurrentIndex(0)
@@ -93,14 +93,14 @@ const Quiz = () => {
     setTotalAnswered(0)
     setTotalAnswered(0)
     setActiveQuestions([])
-    setView('start')
+    setView("start")
   }
 
   const handleRestart = () => {
     // Increment play count (both in store and analytics)
     incrementPlayCount()
 
-    trackEvent('quiz_restart', { level: currentLevel }, optIn)
+    trackEvent("quiz_restart")
 
     // Reset quiz
     resetQuiz()
@@ -120,23 +120,12 @@ const Quiz = () => {
   // Immediate save on completion
   useEffect(() => {
     if (isComplete && currentLevel) {
-      // Record completion event
-      trackEvent(
-        'quiz_complete',
-        {
-          level: currentLevel,
-          score,
-          total_questions: totalQuestions,
-          accuracy: totalQuestions > 0 ? Math.round((score / totalQuestions) * 100) : 0,
-          play_number: getPlayCount() + 1,
-        },
-        optIn,
-      )
+      // Scores are personal, so they never go to analytics.
+      trackEvent("quiz_complete")
 
       // Save to history/scores if opted in
       if (optIn) {
-        saveScore(currentLevel, score)
-        addToHistory({
+        recordGame({
           level: currentLevel,
           score,
           total: totalQuestions,
@@ -144,27 +133,26 @@ const Quiz = () => {
         })
       }
     }
-  }, [isComplete])
+  }, [isComplete, currentLevel, optIn, recordGame, score, totalQuestions])
 
   const handleClose = () => {
     resetQuiz()
-    setOpen(false)
+    // setOpen(false)
     setActivity(-1)
   }
 
-  return open ? (
-    <section id={name} className={'activity activity-quiz fixed' + (open ? ' show' : ' hide')}>
+  return (
+    <section id={name} className={`activity activity-${name} activity--titled fixed show`}>
+      {/* Closing the results or a quiz goes back to the start of the quiz. Closing that leaves it. */}
+      <ActivityHeader
+        id={23}
+        onClose={view === "stats" ? () => setView("start") : started ? resetQuiz : handleClose}
+      />
       <div className='inner'>
-        <CloseBtn className='close-btn' onClick={view === 'stats' ? () => setView('start') : handleClose} />
-        {started && (
-          <button className='cancel-btn' onClick={resetQuiz}>
-            Quit
-          </button>
-        )}
-        {view === 'start' ? (
+        {view === "start" ? (
           <QuizStart onStart={handleStart} levels={questions.levels} />
-        ) : view === 'stats' ? (
-          <QuizStats onBack={() => setView('start')} />
+        ) : view === "stats" ? (
+          <QuizStats onBack={() => setView("start")} />
         ) : isComplete ? (
           <div className='quiz-complete'>
             {status && (
@@ -206,7 +194,7 @@ const Quiz = () => {
         )}
       </div>
     </section>
-  ) : null
+  )
 }
 
 export default Quiz

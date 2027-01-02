@@ -1,0 +1,30 @@
+.toolbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  // Above the screens it switches between, below dialogs and the lock screen.
+  z-index: 8000;
+  display: flex;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--tab-bar-height);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--btn-surface, #3c426d);
+
+  &__inner {
+    display: flex;
+    width: 100%;
+    max-width: var(--max-inner-width);
+  }
+}
+
+// The two full-screen activities that have a tab end above the bar.
+.main:has(.toolbar) {
+  .activity-days-counter,
+  section#book-of-small-wins {
+    bottom: auto;
+    height: var(--screen-height);
+    min-height: 0;
+  }
+}

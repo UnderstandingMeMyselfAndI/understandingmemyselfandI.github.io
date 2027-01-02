@@ -3,7 +3,7 @@
 // Lives here (not in the component file) so Fast Refresh keeps working.
 
 import { LIMITS } from '@data/dataSmallWins.js'
-import { normaliseName, nameKey } from './smallWinsStorage.js'
+import { normaliseName, nameKey } from './smallWinsStorage'
 
 export function rankSuggestions(suggestions, query, selected) {
   const selectedKeys = new Set((selected || []).map(nameKey))

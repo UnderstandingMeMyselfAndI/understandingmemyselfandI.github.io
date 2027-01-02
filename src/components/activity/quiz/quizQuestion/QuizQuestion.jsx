@@ -1,9 +1,9 @@
 // QuizQuestion.jsx
-import React, { useState, useEffect, useMemo, memo } from 'react'
+import React, { useState, useEffect, useMemo, memo } from "react"
 
-import QuizProgress from '../quizProgress/QuizProgress'
-import PropTypes from 'prop-types'
-import './styles.scss'
+import QuizProgress from "../quizProgress/QuizProgress"
+import PropTypes from "prop-types"
+import "./quizQuestion.scss"
 
 const answerShape = PropTypes.shape({
   text: PropTypes.string.isRequired,
@@ -17,18 +17,19 @@ const questionShape = PropTypes.shape({
   answers: PropTypes.arrayOf(answerShape).isRequired,
 })
 
-const QuizQuestion = memo(({ data, onNext, currentIndex, totalQuestions, score, totalAnswered }) => {
-  if (!data) return null
+const shuffle = (list) => {
+  const shuffled = [...list]
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
+  }
+  return shuffled
+}
+
+const QuestionForm = ({ data, onNext, currentIndex, totalQuestions, score, totalAnswered }) => {
   const { question, correctMessage, incorrectMessage, answers } = data
 
-  const shuffledAnswers = useMemo(() => {
-    const shuffled = [...answers]
-    for (let i = shuffled.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1))
-      ;[shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
-    }
-    return shuffled
-  }, [answers])
+  const shuffledAnswers = useMemo(() => shuffle(answers), [answers])
 
   // Reset state whenever the question (data) changes
   const [selected, setSelected] = useState(null)
@@ -63,9 +64,7 @@ const QuizQuestion = memo(({ data, onNext, currentIndex, totalQuestions, score, 
   }
 
   const renderTextWithSpans = (text) => {
-    return text.split(' ').map((word, index) => (
-      <span key={index}>{word} </span>
-    ))
+    return text.split(" ").map((word, index) => <span key={index}>{word} </span>)
   }
 
   const handleNext = () => {
@@ -78,10 +77,12 @@ const QuizQuestion = memo(({ data, onNext, currentIndex, totalQuestions, score, 
 
   return (
     <div className='quiz-container'>
-      <div className={'question-container'}>
-        {!submitted && <div className={'question' + (isNew ? ' in' : ' ')}>{isNew && question}</div>}
-        <div className={'feedback-message' + (submitted ? ' show' : '')}>
-          {submitted && <p>{isCorrect ? renderTextWithSpans(correctMessage) : renderTextWithSpans(incorrectMessage)}</p>}
+      <div className={"question-container"}>
+        {!submitted && <div className={"question" + (isNew ? " in" : " ")}>{isNew && question}</div>}
+        <div className={"feedback-message" + (submitted ? " show" : "")}>
+          {submitted && (
+            <p>{isCorrect ? renderTextWithSpans(correctMessage) : renderTextWithSpans(incorrectMessage)}</p>
+          )}
         </div>
       </div>
       <QuizProgress current={currentIndex + 1} total={totalQuestions} score={score} totalAnswered={totalAnswered} />
@@ -90,14 +91,14 @@ const QuizQuestion = memo(({ data, onNext, currentIndex, totalQuestions, score, 
           const isSelected = selected === index
           const isThisCorrect = answer.isCorrect
 
-          let optionClass = 'option'
+          let optionClass = "option"
           if (submitted) {
-            if (isThisCorrect) optionClass += ' correct-answer'
+            if (isThisCorrect) optionClass += " correct-answer"
             if (isSelected) {
-              optionClass += isCorrect ? ' selected-correct' : ' selected-incorrect'
+              optionClass += isCorrect ? " selected-correct" : " selected-incorrect"
             }
           } else if (isSelected) {
-            optionClass += ' selected-pending'
+            optionClass += " selected-pending"
           }
 
           return (
@@ -125,17 +126,24 @@ const QuizQuestion = memo(({ data, onNext, currentIndex, totalQuestions, score, 
       </div>
     </div>
   )
-})
+}
 
-QuizQuestion.displayName = 'QuizQuestion'
+// The check for a missing question is out here so that QuestionForm always runs the same hooks.
+const QuizQuestion = memo((props) => (props.data ? <QuestionForm {...props} /> : null))
 
-QuizQuestion.propTypes = {
+QuizQuestion.displayName = "QuizQuestion"
+
+QuestionForm.propTypes = {
   data: questionShape.isRequired,
   onNext: PropTypes.func.isRequired,
   currentIndex: PropTypes.number.isRequired,
   totalQuestions: PropTypes.number.isRequired,
   score: PropTypes.number.isRequired,
   totalAnswered: PropTypes.number.isRequired,
+}
+
+QuizQuestion.propTypes = {
+  data: questionShape,
 }
 
 export default QuizQuestion

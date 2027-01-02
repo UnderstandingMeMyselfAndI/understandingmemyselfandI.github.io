@@ -1,0 +1,244 @@
+// The light and dark themes. Full colour is the app's original look, and its colours are the
+// .dark block in globals.css.
+//
+// globals.css is imported by many component stylesheets, so its blocks are repeated through the
+// build. The selectors here are more specific, so they win wherever they load.
+//
+// applyTheme() sets data-theme on <html>. In light, <body> also has the class "light".
+
+// The variables that globals.css does not have, such as --highlight, are for places where full
+// colour has a fixed colour of its own. Those are written var(--highlight, <the original>).
+@mixin dark-colours {
+  color-scheme: dark;
+
+  --background: #121316;
+  --surface-primary: #1f2126;
+  --surface-secondary: #33363f;
+  --surface-tertiary: #3d414b;
+  --surface-menu: #1f2126;
+  --surface-warning: #8a4b00;
+
+  --primary: #ececf1;
+  --secondary: #a9adb9;
+  --on-primary: #121316;
+  --on-secondary: #ececf1;
+  --on-surface: #ececf1;
+  --on-muted: #ececf1;
+  --text-primary: #ececf1;
+  --text-secondary: #b4b7c2;
+  --text-muted: #a2a6b2;
+  --text-hint: #a2a6b2;
+  --text-visited: #b4b7c2;
+  --muted: #a2a6b2;
+  --placeholder: #a2a6b2;
+
+  --accent: #f0a52b;
+  --highlight: #7d5000;
+  --highlight-alt: #a3214c;
+  --highlight-soft: #4a4e5a;
+  --btn-reject-surface-solid: #33363f;
+  --ummi-blue: #9d92ff;
+
+  --text-strong: #ffffff;
+  --quiet-opacity: 1;
+  --overlay: 255 255 255;
+  --field-surface: #17181c;
+  --field-placeholder: #a2a6b2;
+  --input-outline: #6b707e;
+  --input-background: #17181c;
+  --input-border: #6b707e;
+  --input-focus: #24262d;
+  --input-focus-outline: #8f95a5;
+
+  --keyline: #4a4e5a;
+  --keyline-hover: #6b707e;
+  --keyline-active: #6b707e;
+  --keyline-visited: #6b707e;
+
+  --btn: #f4f4f7;
+  --btn-hover: #ffffff;
+  --btn-outline: #3f434e;
+  --btn-outline-hover: #6b707e;
+  --btn-surface: #2b2e36;
+  --btn-surface-hover: #3a3e49;
+  --btn-reject: #c3c6d0;
+  --btn-reject-hover: #ffffff;
+  --btn-reject-surface: #1f2126;
+  --btn-reject-surface-hover: #2b2e36;
+
+  --text-shadow: none;
+  --text-shadow-dark: none;
+  --text-shadow-dark-strong: none;
+  --text-shadow-light: none;
+  --text-shadow-heavy: none;
+}
+
+@mixin light-colours {
+  color-scheme: light;
+  accent-color: #333333;
+
+  --background: #f5f5f5;
+  --surface-primary: #ffffff;
+  --surface-secondary: #e5e5e5;
+  --surface-tertiary: #dadada;
+  --surface-menu: #ffffff;
+  --surface-warning: #ffe3b8;
+
+  --primary: #212121;
+  --secondary: #545454;
+  --on-primary: #ffffff;
+  --on-secondary: #212121;
+  --on-surface: #212121;
+  --on-muted: #212121;
+  --text-primary: #212121;
+  --text-secondary: #565656;
+  --text-muted: #616161;
+  --text-hint: #616161;
+  --text-visited: #565656;
+  --muted: #616161;
+  --placeholder: #616161;
+
+  --accent: #9a5200;
+  --accent-alt: #c2184f;
+  --highlight: #ffd98a;
+  --highlight-alt: #ffc2d3;
+  --highlight-soft: #d3d3d3;
+  --btn-reject-surface-solid: #e5e5e5;
+  --timeline-accent: #00695c;
+  --warning: #b0380f;
+  --ummi-blue: #333333;
+
+  // Dark blocks with white text: the SOS buttons and the tour.
+  --solid-surface: #3d3d3d;
+  --solid-surface-deep: #2a2a2a;
+  --solid-text-soft: #d8d8d8;
+  --solid-outline: #9a9a9a;
+  --tour-shade: rgba(12, 12, 12, 0.7);
+
+  --text-strong: #212121;
+  --chart-surface: #ebebeb;
+  --quiet-opacity: 1;
+  --overlay: 33 33 33;
+  --field-surface: #ffffff;
+  --field-placeholder: #616161;
+  --input-outline: #838383;
+  --input-background: #ffffff;
+  --input-border: #838383;
+  --input-focus: #ffffff;
+  --input-focus-outline: #333333;
+
+  --keyline: #c7c7c7;
+  --keyline-hover: #838383;
+  --keyline-active: #838383;
+  --keyline-visited: #838383;
+
+  --btn: #333333;
+  --btn-hover: #181818;
+  --btn-outline: #c4c4c4;
+  --btn-outline-hover: #898989;
+  --btn-surface: #e4e4e4;
+  --btn-surface-hover: #d0d0d0;
+  --btn-reject: #434343;
+  --btn-reject-hover: #181818;
+  --btn-reject-surface: #efefef;
+  --btn-reject-surface-hover: #e1e1e1;
+
+  --text-shadow: none;
+  --text-shadow-dark: none;
+  --text-shadow-dark-strong: none;
+  --text-shadow-light: none;
+  --text-shadow-heavy: none;
+  --box-shadow-strong: 0 0 12px rgba(10, 10, 10, 0.12);
+}
+
+html[data-theme="dark"] body {
+  @include dark-colours;
+}
+
+html[data-theme="light"] body {
+  @include light-colours;
+}
+
+// Light and dark are plain, without the colour wash or the pictures.
+html:is([data-theme="light"], [data-theme="dark"]) {
+  background: #121316;
+
+  body,
+  body #root {
+    background: var(--background);
+  }
+}
+
+html[data-theme="light"] {
+  background: #f5f5f5;
+
+  // A white circle would be lost on a light screen.
+  button.quick-exit {
+    background: #212121 padding-box;
+    color: #ffffff;
+
+    &:hover {
+      background: #3d3d3d padding-box;
+    }
+  }
+
+  body section#header {
+    --header-orange: var(--accent);
+  }
+
+  // White pictures of the iPhone's own icons.
+  .shareIcon,
+  .homescreenIcon {
+    filter: invert(1);
+  }
+
+  // Most icons are drawn with a white fill. :where() lets any component's own colour win.
+  :where(svg:is([fill="#fff" i], [fill="#ffffff" i], [fill="white" i], [fill="#f3f3f3" i], [fill="#e3e3e3" i])) {
+    fill: currentcolor;
+  }
+}
+
+html:is([data-theme="light"], [data-theme="dark"]) {
+  .days-counter__savings-rate-bg {
+    background-color: var(--highlight);
+  }
+
+  .days-counter__savings-rate :is([class*="-label"], [class*="-value"]) {
+    color: var(--text-strong);
+    text-shadow: none;
+  }
+
+  .activity-quiz .option.selected-incorrect {
+    opacity: 0.75;
+  }
+
+  .small-wins-overview__date-divider {
+    opacity: 1;
+  }
+
+  .acronym-explained::before {
+    background: var(--background);
+  }
+
+  .acronym-explained::after {
+    display: none;
+  }
+}
+
+html[data-theme="dark"] body section#wheel-of-life {
+  background: var(--background);
+
+  &::after {
+    display: none;
+  }
+}
+
+// Always dark, whatever the theme: Peng, the wallpapers, which are seen on black, and the
+// lock screen, which looks like a calculator.
+html[data-theme] body :is(.activity-peng-game, .activity-wallpaper-gallery) {
+  color: #e6e6e6;
+}
+
+html[data-theme="light"] body :is(.activity-peng-game, .activity-wallpaper-gallery, .lock) {
+  @include dark-colours;
+}

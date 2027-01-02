@@ -1,45 +1,53 @@
-// useQuizStore.js (updated with play count)
+// Quiz scores. Saved encrypted, see quizStorage.js.
 import { create } from 'zustand'
-import { persist } from 'zustand/middleware'
+import { EMPTY_QUIZ, flushQuiz, loadQuiz, updateQuiz } from '@utils/quizStorage'
+import { offerSecurity } from '@utils/securityOffer'
+import { onBeforeLock } from '@utils/sessionLock'
 
-const useQuizStore = create(
-  persist(
-    (set, get) => ({
-      playCount: 0, // total number of times the quiz has been completed
-      scores: {}, // { easy: bestScore, medium: bestScore, ... }
-      history: [], // [{ date, level, score, total, accuracy }]
-      optIn: false, // whether the user wants to record scores
+onBeforeLock(flushQuiz)
 
-      setOptIn: (optIn) => set({ optIn }),
+const useQuizStore = create((set, get) => {
+  const update = async (change) => {
+    const { playCount, scores, history, optIn } = get()
+    set(change({ playCount, scores, history, optIn })) // at once on screen, then whatever was saved
+    try {
+      set(await updateQuiz(change))
+      return true
+    } catch (err) {
+      console.error('[quiz] save failed:', err)
+      return false
+    }
+  }
 
-      incrementPlayCount: () =>
-        set((state) => ({ playCount: state.playCount + 1 })),
+  return {
+    ...EMPTY_QUIZ,
 
-      getPlayCount: () => get().playCount,
-
-      saveScore: (level, newScore) =>
-        set((state) => {
-          const prevScore = state.scores[level] || 0
-          return {
-            scores: {
-              ...state.scores,
-              [level]: Math.max(prevScore, newScore),
-            },
-          }
-        }),
-
-      addToHistory: (entry) =>
-        set((state) => ({
-          history: [
-            ...state.history,
-            { ...entry, date: new Date().toISOString() },
-          ],
-        })),
-    }),
-    {
-      name: 'ummi-quiz',
+    hydrate: async () => {
+      try {
+        set(await loadQuiz())
+      } catch (err) {
+        console.error('[quiz] load failed:', err)
+      }
     },
-  ),
-)
+
+    /** Only what is in memory. */
+    reset: () => set(EMPTY_QUIZ),
+
+    setOptIn: (optIn) => update((quiz) => ({ ...quiz, optIn })),
+
+    incrementPlayCount: () => update((quiz) => ({ ...quiz, playCount: quiz.playCount + 1 })),
+
+    /** Adds a finished game and keeps the best score of each level. */
+    recordGame: async (game) => {
+      const dated = { ...game, date: new Date().toISOString() }
+      const saved = await update((quiz) => ({
+        ...quiz,
+        scores: { ...quiz.scores, [game.level]: Math.max(quiz.scores[game.level] || 0, game.score) },
+        history: [...quiz.history, dated],
+      }))
+      if (saved) offerSecurity()
+    },
+  }
+})
 
 export default useQuizStore

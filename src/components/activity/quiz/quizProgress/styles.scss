@@ -5,7 +5,7 @@
   width: 100%;
   font-size: 0.85rem;
   margin: 0rem auto;
-  color: var(--orange);
+  color: var(--keyline);
   position: relative;
   top: 0rem;
   left: 50%;
@@ -26,7 +26,7 @@
   font-weight: 400;
   font-variation-settings: 'wght' 400;
   gap: 0;
-  color: var(--blue-light);
+  color: var(--secondary);
 
   .question-stat {
     flex: 1;
@@ -69,16 +69,16 @@
 }
 
 .question-counter {
-  color: var(--blue-light);
+  color: var(--secondary);
 }
 
 .score-display {
-  color: var(--blue-light);
+  color: var(--secondary);
 }
 
 .progress-bar-container {
   height: 6px;
-  background-color: var(--grey-dark-trans-20);
+  background-color: var(--surface-secondary);
 
   border-radius: 2px;
   overflow: hidden;
@@ -91,7 +91,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    border: 1px solid var(--grey-light-trans-30);
+    border: 1px solid var(--secondary);
     opacity: 0.75;
     z-index: -1;
   }
@@ -99,7 +99,7 @@
 
 .progress-bar-fill {
   height: 100%;
-  background-color: var(--orange);
+  background-color: var(--keyline);
   width: var(--target-width, 0%);
   transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
   border-radius: 2px;

@@ -1130,22 +1130,22 @@ const completionStatus = [
   {
     minScore: 13,
     title: 'Recovery Boss!',
-    description: 'You smashed it, legend!  🔥🔥🏆🏆🔥🔥',
+    description: 'You smashed it, legend!',
   },
   {
     minScore: 10,
     title: 'Solid Performance!',
-    description: 'Big up yourself, keep levelling up your game. That was 🔥🔥🔥',
+    description: 'Big up yourself, keep levelling up your game. That was fire.',
   },
   {
     minScore: 6,
     title: 'A Recovery ninja in the making!',
-    description: "You're on it, keep pushing! 🙌💪",
+    description: "You're on it, keep pushing!",
   },
   {
     minScore: 0,
     title: "You're on the right path!",
-    description: "Everyone starts somewhere – have another go. A bit more practice and you've got this! 🙌",
+    description: "Everyone starts somewhere – have another go. A bit more practice and you've got this!",
   },
 ]
 

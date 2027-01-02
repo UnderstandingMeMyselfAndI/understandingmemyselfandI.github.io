@@ -1,0 +1,40 @@
+// A solid white circle, so it is found quickly and is not mistaken for the close button.
+button.quick-exit {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + 12px);
+  right: 12px;
+  z-index: 99999999; // above every screen and dialog, Peng included
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  // The see-through edge keeps the tappable area at 48px while the circle is 40px.
+  border: 4px solid transparent;
+  border-radius: 50%;
+  outline: none;
+  background: #fff padding-box;
+  color: #151515;
+  box-shadow: none;
+  cursor: pointer;
+  touch-action: manipulation;
+
+  &:hover {
+    background: #e6e6e6 padding-box;
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--accent);
+  }
+
+  svg {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+  }
+
+  &--beside-close {
+    right: 64px;
+  }
+}

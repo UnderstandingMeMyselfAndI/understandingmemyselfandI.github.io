@@ -1,357 +1,170 @@
-import { useState, useRef, useEffect } from 'react'
-import Logo from '@ui/logo/Logo.jsx'
-import ArrowDownwardOutlinedIcon from '@mui/icons-material/ArrowDownwardOutlined'
-import useAppStore from '@store/useAppStore'
-import { ErrorBoundary } from 'react-error-boundary'
+import { useEffect, useRef, useState } from 'react'
+import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { useOnInView } from 'react-intersection-observer'
-import { gsap } from 'gsap'
-import { activities } from '@data/config'
-const activitiesById = activities.reduce((acc, activity) => {
-  acc[activity.id] = activity
-  return acc
-}, {})
+import Logo from '@ui/logo/Logo.jsx'
 import './header.scss'
 
-gsap.registerPlugin(useGSAP, ScrollTrigger)
+gsap.registerPlugin(useGSAP)
+
+// Each word has an outer element, which moves when the page is scrolled, and an inner one, which
+// plays the opening animation over and over.
+const WORDS = [
+  {
+    id: 'w0',
+    text: 'Understanding',
+    enter: [
+      { autoAlpha: 0, rotateX: -80, y: -50 },
+      { autoAlpha: 1, rotateX: 0, y: 0, ease: 'back.inOut' },
+      { delay: 3 },
+    ],
+    leave: { rotateZ: 90, scale: 2, x: -55, y: '48vh', autoAlpha: 0.95, duration: 0.35, transformOrigin: '100% 10%' },
+  },
+  {
+    id: 'w1',
+    text: 'Me',
+    enter: [
+      { autoAlpha: 0, rotateY: -80, x: -15 },
+      { autoAlpha: 1, rotateY: 0, x: 0, delay: 0.7 },
+      { delay: 3 },
+    ],
+  },
+  {
+    id: 'w2',
+    text: 'Myself',
+    enter: [
+      { autoAlpha: 0, scale: 0.9 },
+      { autoAlpha: 1, scale: 1, duration: 0.75, delay: 0.35 },
+      { delay: 3 },
+    ],
+    leave: { rotateZ: 90, scale: 2, x: -75, y: '32vh', autoAlpha: 0.95, duration: 0.35, transformOrigin: '100% 10%' },
+  },
+  {
+    id: 'w3',
+    text: '&',
+    enter: [
+      { autoAlpha: 0, rotateX: 80, y: 30, rotateY: 0 },
+      { autoAlpha: 1, rotateX: 0, y: 0 },
+      { duration: 1.5, rotateY: 2160, delay: 0.65 },
+    ],
+  },
+  {
+    id: 'w4',
+    text: 'I',
+    enter: [
+      { autoAlpha: 0, y: 30, rotateZ: -115, transformOrigin: 'left top' },
+      { autoAlpha: 1, y: 0, rotateZ: 0, delay: 0.95, duration: 1, ease: 'bounce.out', transformOrigin: 'left top' },
+      { delay: 3 },
+    ],
+  },
+]
+
+const LOGO = '.header__home-logo-wrap'
+const AT_REST = { x: 0, y: 0, rotateX: 0, rotateY: 0, rotateZ: 0, scale: 1, autoAlpha: 1 }
+const FADE_OUT = { autoAlpha: 0, duration: 0.85 }
+
+const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+const Word = ({ id, text, isLeaving }) => (
+  <div className={`header__${id}w`}>
+    <div className={`header__${id}` + (isLeaving ? ' leaving' : '')}>{text}</div>
+  </div>
+)
 
 const Header = () => {
-  const name = 'header'
-  const id = 19
-  const [open, setOpen] = useState(false)
-  const [isLeaving, setIsLeaving] = useState(false)
-  const [isFirstCall, setIsFirstCall] = useState(true)
-  const isModal = useAppStore((state) => state.isModal)
-  const setIsModal = useAppStore((s) => s.setIsModal)
   const cont = useRef()
-  const groupRef = useRef()
-  const arrowsCont = useRef()
+  const topRef = useRef()
+  const timelines = useRef([])
+  const [isLeaving, setIsLeaving] = useState(false)
 
-  const aniLoopRefs = useRef([])
-  const aniLeaveRefs = useRef([])
-  const loopTimelines = useRef([])
-  const leaveTimeline = useRef()
-  const activity = useAppStore((s) => s.activity)
-  aniLoopRefs.current = []
-  aniLeaveRefs.current = []
-
-  const addLeaveRef = (el) => {
-    if (el && !aniLeaveRefs.current.includes(el)) {
-      aniLeaveRefs.current.push(el)
-    }
-  }
-
-  const addLoopRef = (el) => {
-    if (el && !aniLoopRefs.current.includes(el)) {
-      aniLoopRefs.current.push(el)
-    }
-  }
-
+  // The top of the page has left the screen: the words turn. It is back: everything plays again.
   useEffect(() => {
-    setOpen(activity === id || !isModal)
-  }, [activity, isModal, id, setOpen])
+    if (prefersReducedMotion()) return undefined
+    const observer = new IntersectionObserver(([entry]) => setIsLeaving(!entry.isIntersecting))
+    observer.observe(topRef.current)
+    return () => observer.disconnect()
+  }, [])
+
   useGSAP(
     () => {
-      if (!open) return
-
-      if (!isLeaving && leaveTimeline.current) {
-        leaveTimeline.current.kill()
-      }
-
-      if (isLeaving) {
-        // --- SMOOTHLY END LOOP ANIMATIONS ---
-        loopTimelines.current.forEach((tl) => {
-          if (tl) {
-            gsap.to(tl, {
-              progress: 1,
-              duration: 0.5,
-              ease: 'power2.out',
-              onComplete: () => {
-                tl.pause()
-              },
-            })
-          }
-        })
-
-        // --- LEAVE ANIMATION ---
-        const leaveAnimations = [
-          {
-            y: -60,
-            rotateX: '60deg',
-            rotateY: '0',
-            rotateZ: '0deg',
-            x: 0,
-            duration: 0.5,
-            ease: 'power4.out',
-          }, // Logo
-          {
-            rotateX: '0',
-            autoAlpha: 0.95,
-            rotateY: '0deg',
-            rotateZ: '90deg',
-            scale: 2,
-            x: -55,
-            y: 410,
-            duration: 0.35,
-            transformOrigin: '100% 10%',
-            ease: 'power4.out',
-          }, // Understanding
-          {
-            rotateX: '0deg',
-            autoAlpha: 0,
-            rotateY: '0deg',
-            rotateZ: '0deg',
-            x: 0,
-            y: 0,
-            duration: 0.85,
-            ease: 'power4.out',
-          }, // Me
-          {
-            rotateX: '0deg',
-            autoAlpha: 0.95,
-            rotateY: '0',
-            rotateZ: '90deg',
-            scale: 2,
-            x: -75,
-            y: 270,
-            duration: 0.35,
-            transformOrigin: '100% 10%',
-            ease: 'power4.out',
-          }, // Myself
-          {
-            y: 0,
-            rotateX: '0deg',
-            autoAlpha: 0,
-            rotateY: '0',
-            rotateZ: '0deg',
-            x: 0,
-            duration: 0.85,
-            transformOrigin: '100% 10%',
-            ease: 'power4.out',
-          }, // &
-          {
-            y: 0,
-            rotateX: '0',
-            autoAlpha: 0,
-            rotateY: '0deg',
-            rotateZ: '0deg',
-            x: 0,
-            duration: 0.85,
-            transformOrigin: '100% 10%',
-            ease: 'power4.out',
-          }, // I
-        ]
-
-        leaveTimeline.current = gsap.timeline()
-
-        leaveTimeline.current.to(aniLeaveRefs.current, {
-          duration: (i) => leaveAnimations[i].duration || 1.85,
-          autoAlpha: (i) => leaveAnimations[i].autoAlpha || 0,
-          ease: 'power4.out',
-          stagger: 0.075,
-          overwrite: 'auto',
-          force3D: 'auto',
-          rotateX: (i) => leaveAnimations[i].rotateX,
-          scale: (i) => leaveAnimations[i].scale || 1,
-          rotateY: (i) => leaveAnimations[i].rotateY,
-          rotateZ: (i) => leaveAnimations[i].rotateZ,
-          transformOrigin: (i) => leaveAnimations[i].transformOrigin || '50% 50%',
-          x: (i) => leaveAnimations[i].x,
-          y: (i) => leaveAnimations[i].y,
-        })
-      } else {
-        // --- RETURN ANIMATION ---
-        gsap.killTweensOf(aniLeaveRefs.current)
-        gsap.to(aniLeaveRefs.current, {
-          duration: 0.5,
-          autoAlpha: 1,
-          y: 0,
-          rotateX: 0,
-          rotateY: 0,
-          rotateZ: 0,
-          scale: 1,
-          transformOrigin: '50% 50%',
-          x: 0,
-          ease: 'power3.out',
-          stagger: 0.05,
-          force3D: 'auto',
-        })
-
-        // --- LOOP ANIMATIONS ---
-        loopTimelines.current.forEach((tl) => tl && tl.restart())
-
-        if (loopTimelines.current.length > 0) return
-
-        const logoTl = gsap
-          .timeline({
-            repeat: 5,
-            repeatDelay: 2,
-            yoyo: true,
-            defaults: { duration: 0.65, ease: 'power3.inOut' },
-          })
-          .fromTo(
-            aniLoopRefs.current[0],
-            { autoAlpha: 0, scale: 1.2 },
-            { autoAlpha: 1, scale: 1, duration: 0.85, ease: 'back.inOut' },
-          )
-          .to(aniLoopRefs.current[0], { autoAlpha: 1, delay: 9.4 })
-          .to(aniLoopRefs.current[0], {
-            autoAlpha: 0,
-            scale: 0.8,
-            duration: 0.6,
-          })
-        loopTimelines.current[0] = logoTl
-
-        const loopAnimations = [
-          null, // logo handled above
-          [
-            // Understanding
-            { autoAlpha: 0, rotateX: '-80deg', y: -50 },
-            { autoAlpha: 1, rotateX: 0, y: 0, ease: 'back.inOut' },
-            { delay: 3 },
-          ],
-          [
-            // Me
-            { autoAlpha: 0, rotateY: '-80deg', x: -15, delay: 0.5 },
-            { autoAlpha: 1, rotateY: '0deg', x: 0, delay: 0.7 },
-            { delay: 3 },
-          ],
-          [
-            // Myself
-            { autoAlpha: 0, scale: 0.9, rotateX: '0deg' },
-            { autoAlpha: 1, scale: 1, duration: 0.75, delay: 0.35 },
-            { delay: 3 },
-          ],
-          [
-            // &
-            { autoAlpha: 0, rotateX: '80deg', y: 30 },
-            { autoAlpha: 1, rotateX: '0deg', y: 0 },
-            { duration: 1.5, rotateY: '2160deg', delay: 0.65 },
-          ],
-          [
-            // I
-            {
-              autoAlpha: 0,
-              y: 30,
-              rotateZ: '-115deg',
-              transformOrigin: 'left top',
-            },
-            {
-              autoAlpha: 1,
-              y: 0,
-              rotateZ: '0deg',
-              delay: 0.95,
-              duration: 1,
-              ease: 'bounce.out',
-              transformOrigin: 'left top',
-            },
-            { delay: 3 },
-          ],
-        ]
-
-        const config = {
-          repeat: -1,
-          repeatDelay: 3,
-          yoyo: true,
-          defaults: { duration: 0.5, ease: 'power3.out', force3D: 'auto' },
-        }
-
-        aniLoopRefs.current.forEach((el, i) => {
-          if (i === 0) return // Skip logo
-          const tl = gsap.timeline({ ...config, delay: 2 })
-          tl.fromTo(el, loopAnimations[i][0], loopAnimations[i][1])
-          if (loopAnimations[i][2]) tl.to(el, loopAnimations[i][2])
-          if (loopAnimations[i][3]) tl.to(el, loopAnimations[i][3])
-          loopTimelines.current[i] = tl
-        })
-      }
-    },
-    { dependencies: [open, isLeaving, isModal], scope: cont },
-  )
-
-  // TODO #25 Maybe use ScrollTrigger isInViewport and drop the library
-  //https://gsap.com/docs/v3/Plugins/ScrollTrigger/static.positionInViewport()
-  const inViewData = useRef(true)
-
-  const inViewRef = useOnInView(
-    (inView) => {
-      inViewData.current = inView
-      if (isFirstCall) {
-        setIsFirstCall(false)
+      if (prefersReducedMotion()) {
+        gsap.set('.header__logo-animation-wrap', AT_REST)
         return
       }
-      setIsLeaving(!inView || isModal)
+      const logo = gsap
+        .timeline({ repeat: -1, repeatDelay: 2, defaults: { duration: 0.3, ease: 'elastic.inOut' } })
+        .fromTo('.ummi-logo-img', { rotation: 0 }, { rotation: 0, duration: 0.01 })
+        .fromTo(
+          '.header__logo-animation-wrap',
+          { autoAlpha: 0, scale: 0.9 },
+          { autoAlpha: 1, scale: 1, duration: 0.85, ease: 'power3.inOut' },
+        )
+        .to('.ummi-logo-img', { rotation: 35 }, '+=6')
+        .to('.ummi-logo-img', { rotation: -15 })
+        .to('.ummi-logo-img', { rotation: 0 })
+        .to('.header__logo-animation-wrap', { autoAlpha: 0, scale: 0.9, duration: 0.6, ease: 'power3.inOut' }, '-=0.2')
+
+      const words = WORDS.map(({ id, enter: [from, to, after] }) =>
+        gsap
+          .timeline({
+            repeat: -1,
+            repeatDelay: 3,
+            yoyo: true,
+            delay: 2,
+            defaults: { duration: 0.5, ease: 'power3.out', force3D: 'auto' },
+          })
+          .fromTo(`.header__${id}`, from, to)
+          .to(`.header__${id}`, after),
+      )
+      timelines.current = [logo, ...words]
     },
-    {
-      threshold: 0.1,
-      rootMargin: '-35% 0% -45% 0%',
-    },
+    { scope: cont },
   )
 
-  // Sync isLeaving when isModal changes
-  useEffect(() => {
-    setIsLeaving(!inViewData.current || isModal)
-  }, [isModal])
+  useGSAP(
+    () => {
+      if (timelines.current.length === 0) return
+      const [, ...words] = timelines.current
+
+      if (!isLeaving) {
+        gsap.to(
+          [LOGO, ...WORDS.map(({ id }) => `.header__${id}w`)],
+          { ...AT_REST, duration: 0.5, ease: 'power3.out', stagger: 0.05, overwrite: true },
+        )
+        timelines.current.forEach((timeline) => timeline.restart(timeline.totalTime() === 0))
+        return
+      }
+
+      // Finish the opening animation first, so no word is half hidden while it turns.
+      words.forEach((timeline) => timeline.pause().progress(1))
+      gsap.to(LOGO, { y: -60, rotateX: 60, autoAlpha: 0, duration: 0.5, ease: 'power4.out', overwrite: true })
+      WORDS.forEach(({ id, leave = FADE_OUT }, i) => {
+        gsap.to(`.header__${id}w`, { ease: 'power4.out', delay: i * 0.075, overwrite: true, ...leave })
+      })
+    },
+    { dependencies: [isLeaving], scope: cont },
+  )
+
+  const [first, ...rest] = WORDS
 
   return (
-    <section id='header' className={'activity header' + (open ? ' show' : ' hide')} ref={cont}>
-      <div className='leavingWrap' ref={inViewRef}>
-        <div className={'group-wrap'}>
-          <div className='home-grp'>
-            <ErrorBoundary FallbackComponent={<>Logo had an error</>}>
-              <div className='home-logo-wrap' ref={addLeaveRef}>
-                <div className='home-logo homelogo' ref={addLoopRef}>
-                  <Logo />
-                </div>
-              </div>
-            </ErrorBoundary>
-            <div className={`wgrp ss-0`} ref={groupRef}>
-              <div>
-                <div className='logoType'>
-                  <ErrorBoundary FallbackComponent={<></>}>
-                    <div className='w0w' ref={addLeaveRef}>
-                      <div className={'r1 w0' + (isLeaving || isModal ? ' leaving' : '')} ref={addLoopRef}>
-                        Understanding
-                      </div>
-                    </div>
-                  </ErrorBoundary>
-                  <div className='r2'>
-                    <ErrorBoundary FallbackComponent={<></>}>
-                      <div className='w1w' ref={addLeaveRef}>
-                        <div className={'w1' + (isLeaving || isModal ? ' leaving' : '')} ref={addLoopRef}>
-                          Me
-                        </div>
-                      </div>
-                    </ErrorBoundary>
-                    <ErrorBoundary FallbackComponent={<></>}>
-                      <div className='w2w' ref={addLeaveRef}>
-                        <div className={'w2' + (isLeaving || isModal ? ' leaving' : '')} ref={addLoopRef}>
-                          Myself
-                        </div>
-                      </div>
-                    </ErrorBoundary>
-                    <ErrorBoundary FallbackComponent={<></>}>
-                      <div className='w3w' ref={addLeaveRef}>
-                        <div className='w3' ref={addLoopRef}>
-                          &
-                        </div>
-                      </div>
-                    </ErrorBoundary>
-                    <ErrorBoundary FallbackComponent={<></>}>
-                      <div className='w4w' ref={addLeaveRef}>
-                        <div className='w4' ref={addLoopRef}>
-                          I
-                        </div>
-                      </div>
-                    </ErrorBoundary>
-                  </div>
-                </div>
+    <section id='header' className='activity activity-header' ref={cont}>
+      <div className='header'>
+        <span className='header__top' ref={topRef} />
+        <div className='header__group-wrap'>
+          <div className='header__home-group'>
+            <div className='header__home-logo-wrap'>
+              <div className='header__logo-animation-wrap'>
+                <Logo />
               </div>
             </div>
-            <div className='arrow-grp-1' ref={arrowsCont}>
-              <div className='arrow-cont a1'>
-                <ArrowDownwardOutlinedIcon className='arrow' />
+            <div className='header__wgrp'>
+              <div className='header__logo-type'>
+                <Word {...first} isLeaving={isLeaving} />
+                <div className='header__r2'>
+                  {rest.map((word) => (
+                    <Word key={word.id} {...word} isLeaving={isLeaving} />
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -360,7 +173,5 @@ const Header = () => {
     </section>
   )
 }
-
-Header.propTypes = {}
 
 export default Header

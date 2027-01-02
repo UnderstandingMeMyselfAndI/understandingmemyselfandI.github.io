@@ -3,6 +3,7 @@
   height: 0px;
   position: relative;
 }
+
 .icon-divider div {
   position: absolute;
   width: 100px;
@@ -13,11 +14,12 @@
   z-index: 0;
   opacity: 0.8;
 }
+
 .icon-divider div svg {
   width: 100px;
   height: 100px;
   margin: 0 auto;
-  fill: var(--bg-grey);
+  fill: var(--surface-primary-grey);
   opacity: 0.6;
   stroke-width: 1.5px;
 }

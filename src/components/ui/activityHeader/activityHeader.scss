@@ -1,0 +1,106 @@
+@use "@scss/variables";
+
+body #root .activity.activity--titled {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  margin: 0;
+  padding-top: var(--activity-header-height);
+}
+
+// The two that have a tab end above the tab bar, so it does not cover what is at the bottom.
+body #root .main:has(.toolbar) .activity.activity--titled {
+  height: var(--screen-height);
+}
+
+// Features that scroll as a whole start below the title bar, which has no background,
+// so nothing slides behind the title. Their own background still covers the full screen.
+body #root .activity.activity--titled.activity--scrolls {
+  top: var(--activity-header-height);
+  height: calc(100dvh - var(--activity-header-height));
+  padding-top: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+
+  &::after {
+    position: fixed;
+  }
+}
+
+body #root .activity .activity-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9000; // above the feature's content, below dialogs
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  height: var(--activity-header-height);
+  margin: 0;
+  padding: env(safe-area-inset-top) 0.5rem 0 var(--gutters);
+
+  &__title {
+    flex: 1;
+    min-width: 0; // lets a long title wrap instead of pushing the buttons out
+    margin: 0;
+    padding: 0;
+    font-size: clamp(1.25rem, 6vw, calc(1.5rem + 6px)); // smaller on phones, so a long title takes two lines at most
+    line-height: 1.05;
+    font-weight: 800;
+    font-variation-settings: "wght" 800;
+    text-align: left;
+    color: #fff;
+  }
+
+  // The quick exit button floats here. See quickExit.scss.
+  &__quick-exit-space {
+    flex: 0 0 48px;
+  }
+
+  .close-btn {
+    position: relative;
+    inset: auto;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    transform: none;
+  }
+
+  .close-btn-wrap {
+    transform: translate(-50%, -50%);
+  }
+}
+
+// A title on two lines gets a taller bar, and starts as far down as a title on one line.
+@media (width < 430px) {
+  body #root .activity.activity--titled:has(> .activity-header--long) {
+    --activity-header-height: calc(5.75rem + env(safe-area-inset-top));
+  }
+
+  body #root .activity .activity-header--long {
+    align-items: flex-start;
+
+    > *,
+    .close-btn {
+      margin-top: 12px;
+    }
+
+    > .activity-header__title {
+      margin-top: calc((4.5rem - 1.05em) / 2); // where the middle of the bar puts a single line
+    }
+  }
+}
+
+@media (width < 360px) {
+  body #root .activity .activity-header--long .activity-header__title {
+    font-size: 1.15rem;
+  }
+}
+
+body.light #root .activity .activity-header__title {
+  color: var(--text-primary);
+}

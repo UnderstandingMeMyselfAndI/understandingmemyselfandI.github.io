@@ -1,0 +1,29 @@
+@use '@scss/variables';
+@import '@scss/globals.css';
+
+body div.main section.activity-wheel-of-life-cta div.cta {
+  div.inner {
+    u {
+      text-decoration-color: var(--highlight, var(--accent));
+
+      h3.title {
+        color: var(--pink);
+        text-decoration-color: var(--highlight, var(--accent));
+      }
+
+      .cta-content {
+        color: var(--accent);
+      }
+    }
+
+    // background-color: var(--blue-dark-trans-10);
+  }
+
+  .bg-img {
+    opacity: 0.5;
+
+    img {
+      opacity: 0.5;
+    }
+  }
+}

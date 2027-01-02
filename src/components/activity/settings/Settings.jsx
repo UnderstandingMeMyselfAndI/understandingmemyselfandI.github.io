@@ -1,227 +1,172 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import useAppStore from '@store/useAppStore'
-import { activities } from '@data/config'
+import { usePrivateStore } from '@store/usePrivateStore'
+import { hasPasscode } from '@utils/securityGate'
+import { strings } from '@data/config.js'
 import parse from 'html-react-parser'
 import DOMPurify from 'dompurify'
-import CloseBtn from '@components/ui/buttons/close/CloseBtn'
-import Dialog from '@components/ui/dialog/Dialog'
-import settingsData from './settingsData.js'
+import ActivityHeader from '@ui/activityHeader/ActivityHeader'
+import Modal from '@ui/modal/Modal'
+import settingsData from '@data/dataSettings.js'
 import './settings.scss'
-const activitiesById = activities.reduce((acc, activity) => {
-  acc[activity.id] = activity
-  return acc
-}, {})
-const Setting = (name, getStateSelector, setStateAction, instruction, help = '', classNames) => {
-  const settingName = name
-  const appState = useAppStore(getStateSelector)
-  const setAppState = useAppStore(setStateAction)
-  const [localState, setLocalState] = useState(appState)
-  const handlers = [] // handlers of other settings
-  const classes = classNames && Array.isArray(classNames) ? classNames.join(' ') : ''
 
-  const getClasses = (classes) => {
-    return classes.toString()
-  }
-  const addHandler = (cb) => {
-    handlers.push(cb)
-  }
-  const handler = (e) => {
-    setLocalState(e.target.checked)
-    handlers.forEach((cb) => {
-      cb(e)
-    })
+function SettingRow({ setting }) {
+  const isPrivate = setting.store === 'private'
+  const store = isPrivate ? usePrivateStore : useAppStore
+
+  const value = store(setting.stateSelector)
+  const setter = store(setting.setStateAction)
+
+  if (typeof setter !== 'function' && import.meta.env.DEV) {
+    console.error(
+      `[Settings] No setter for "${setting.name}". Store: ${isPrivate ? 'private' : 'app'}.`,
+    )
   }
 
-  const update = () => {
-    setAppState(localState)
+  const onToggle = (event) => {
+    if (typeof setter !== 'function') return
+    setter(event.target.checked)
   }
-  return {
-    name: settingName,
-    instruction,
-    help,
-    appState,
-    setState: setAppState,
-    state: localState,
-    classes,
-    getClasses,
-    addHandler,
-    set: setLocalState,
-    handler,
-    update,
-  }
+
+  const extraClasses = Array.isArray(setting.classnames) ? setting.classnames.join(' ') : ''
+  const isOffFeature = !value && !setting.isConsent
+  const rowClasses = ['settings__group-row', extraClasses, value ? 'feature-active' : 'feature-inactive', isOffFeature && 'feature-off']
+    .filter(Boolean)
+    .join(' ')
+
+  return (
+    <div className={rowClasses}>
+      <div className='settings__group-check-box-row'>
+        {/* The checkbox already tells screen readers. */}
+        {isOffFeature && (
+          <span className='settings__off' aria-hidden='true'>
+            {strings.settingOff}
+          </span>
+        )}
+        <label htmlFor={setting.name} className={value ? 'checked' : ''}>
+          {parse(DOMPurify.sanitize(setting.label))}
+        </label>
+        <input
+          type='checkbox'
+          id={setting.name}
+          value={setting.name}
+          checked={Boolean(value)}
+          onChange={onToggle}
+          disabled={typeof setter !== 'function'}
+        />
+      </div>
+      {setting.information && (
+        <div className='settings__group-info'>{parse(DOMPurify.sanitize(setting.information))}</div>
+      )}
+    </div>
+  )
 }
 
 const Settings = () => {
   const name = 'settings'
-  const id = 12
-  const [open, setOpen] = useState(false)
-  // const [showDeleteDialog, setShowDeleteDialog] = useState(false);
+  const strings_component = strings.activity.find((activity) => activity.url === name)
+
   const [showDeleteIDBDialog, setShowDeleteIDBDialog] = useState(false)
-  const [showConfirmDeleteDialog, setShowConfirmDeleteDialog] = useState(false)
+  const [alsoClearPasscode, setAlsoClearPasscode] = useState(false)
+  const hasPasscodeSet = hasPasscode()
+
   const setActivity = useAppStore((s) => s.setActivity)
-  // const showToolsOnly = useAppStore((s) => s.showToolsOnly)
-  const setShowToolsOnly = useAppStore((s) => s.setShowToolsOnly)
-  const activity = useAppStore((s) => s.activity)
   const clearIDB = useAppStore((s) => s.clearIDB)
-  // const isModal = useAppStore((s) => s.isModal)
-  // const activityID = activities.find((activity) => (activity.url === name ? activity.id : null))
-  const setIsModal = useAppStore((s) => s.setIsModal)
-  const settingsDataWithStateObjects = settingsData.map((group) => {
-    return {
-      ...group,
-      settings: group.settings.map((setting) => {
-        return {
-          // ...setting,
-          stateObject: Setting(
-            setting.name,
-            setting.stateSelector,
-            setting.setStateAction,
-            setting.label,
-            setting.information,
-            setting.classnames,
-          ),
-        }
-      }),
-    }
-  })
 
-  useEffect(() => {
-    open && setIsModal(activitiesById[id]?.modal)
-  }, [open, setIsModal, id])
-
-  useEffect(() => {
-    setOpen(id === activity)
-  }, [activity, id])
-
-  //--------------------------------------------------------------------------
-  // Settings
-  //--------------------------------------------------------------------------
-
-  const handleClearIDB = () => {
-    setShowDeleteIDBDialog(true)
-  }
+  const handleClearIDB = () => setShowDeleteIDBDialog(true)
 
   const handleClose = () => {
-    settingsDataWithStateObjects.forEach((settings) => {
-      settings.settings.forEach((setting) => {
-        setting.stateObject.name === 'YourToolbox' && setShowToolsOnly(setting.stateObject.state)
-      })
-    })
-
-    settingsDataWithStateObjects.forEach((settings) => {
-      settings.settings.forEach((setting) => {
-        setting.stateObject.setState(setting.stateObject.state)
-      })
-    })
-
-    setOpen(false)
+    const yourToolsEnabled = usePrivateStore.getState().yourToolsEnabled
+    useAppStore.getState().setShowToolsOnly(yourToolsEnabled)
     setActivity(-1)
   }
-  const handleCloseConfirmDeleteDialog = () => {
-    setShowConfirmDeleteDialog(false)
-  }
 
-  const handleConfirmDeleteIDB = () => {
-    clearIDB()
+  const handleConfirmDeleteIDB = async () => {
+    try {
+      await clearIDB({ alsoClearPasscode: hasPasscodeSet && alsoClearPasscode })
+    } catch (err) {
+      console.error('[Settings] clearIDB failed:', err)
+    }
     setShowDeleteIDBDialog(false)
+    setAlsoClearPasscode(false)
   }
 
   const handleCloseDeleteIDB = () => {
     setShowDeleteIDBDialog(false)
+    setAlsoClearPasscode(false)
   }
 
-  return open ? (
-    <div id='settings' className={'activity activity-settings fixed' + ' ' + name + (open ? ' show' : ' hide')}>
-      <Dialog
-        show={showDeleteIDBDialog}
-        title='Confirm Clear Data'
-        instruction='Are you sure you want to clear all data?<br /><br />This will reset some settings to their default values and cannot be undone.'
-        confirmLabel='Yes'
-        cancelLabel='Cancel'
-        classes={['delete-dialog']}
-        onCancel={handleCloseDeleteIDB}
-        onConfirm={handleConfirmDeleteIDB}
-      />
-      <Dialog
-        show={showConfirmDeleteDialog}
-        title='@data Cleared'
-        instruction='All data has been permanently cleared.'
-        confirmLabel='Close'
-        cancelLabel=''
-        classes={['delete-dialog']}
-        showCancel={false}
-        onConfirm={handleCloseConfirmDeleteDialog}
-      />
-      <section className={name}>
-        <h3>Settings</h3>
-        <div className='head'>
-          <div className='section-title'>
-            <u>Your privacy is very important to us.</u>
-          </div>
-          <p>For complete privacy you can disable and hide all customizable features listed below.</p>
-          <p>Check the tickboxe next to each feature to display them.</p>
-          <p>Un-check the tickbox to hide the feature. </p>
-          <p>Your data is not affected by displaying or hiding features.</p>
-          <p>
-            To remove data, use the <b>"Clear your data"</b> button at the bottom of this screen.
+  return (
+    <section id='settings' className={`activity activity-${name} activity--titled activity--scrolls bg `}>
+      {showDeleteIDBDialog && (
+        <Modal
+          title={strings_component.actions.data.delete.title}
+          showConfirm
+          showCancel
+          confirmLabel={strings_component.actions.data.delete.buttons.confirm}
+          cancelLabel={strings_component.actions.data.delete.buttons.cancel}
+          onConfirm={handleConfirmDeleteIDB}
+          onCancel={handleCloseDeleteIDB}>
+          <p className='pc-dialog__lede'>
+            {parse(DOMPurify.sanitize(strings_component.actions.data.delete.msg))}
           </p>
-        </div>
-        <CloseBtn onClick={handleClose} />
 
-        {settingsDataWithStateObjects.map((group, key) => (
-          <div className='section' key={key}>
-            <div className='title'>{group.groupTitle}</div>
+          {hasPasscodeSet && (
+            <>
+              <label className='settings__delete-checkbox'>
+                <input
+                  type='checkbox'
+                  checked={alsoClearPasscode}
+                  onChange={(e) => setAlsoClearPasscode(e.target.checked)}
+                />
+                <span>Also remove passcode protection</span>
+              </label>
+              <p className='pc-dialog__menu-sub'>
+                {alsoClearPasscode
+                  ? 'Your passcode and biometric unlock will be removed. The app will be unprotected.'
+                  : 'Your passcode will remain set. You will need it next time you open the app.'}
+              </p>
+            </>
+          )}
+        </Modal>
+      )}
+
+      <ActivityHeader id={12} onClose={handleClose} />
+      <div className='settings'>
+        <div className='settings__head'>
+          <div className='settings__section-title'>{parse(strings_component.content.section.title)}</div>
+          <div className='settings__section-content'>{parse(strings_component.content.section.content)}</div>
+        </div>
+
+        {settingsData.map((group, groupKey) => (
+          <div className='settings__group' key={groupKey}>
+            <div className='settings__group-title'>{group.groupTitle}</div>
             <div>
               {group.settings.map((setting, index) => (
-                <div
-                  className={
-                    'row ' +
-                    setting.stateObject.classes +
-                    (setting.stateObject.state ? ' feature-active' : ' feature-inactive')
-                  }
-                  key={index}>
-                  <div className={'check-box-row'}>
-                    <label htmlFor={setting.stateObject.name} className={setting.stateObject.state ? 'checked' : ''}>
-                      {parse(DOMPurify.sanitize(setting.stateObject.instruction))}
-                    </label>
-                    <input
-                      type='checkbox'
-                      id={setting.stateObject.name}
-                      value={setting.stateObject.name}
-                      checked={setting.stateObject.state}
-                      onChange={setting.stateObject.handler}
-                    />
-                  </div>
-                  {setting.stateObject.help && (
-                    <div className='info'>{parse(DOMPurify.sanitize(setting.stateObject.help))}</div>
-                  )}
-                </div>
+                <SettingRow key={setting.name ?? index} setting={setting} />
               ))}
             </div>
           </div>
         ))}
 
-        <div className='section'>
-          <div className='row'>
-            <div className='setting-title'></div>
-            <div className='check-box-row btns-bottom'>
-              <button className='btn btn-delete' onClick={handleClearIDB}>
-                Clear Your Data
+        <div className='settings__group'>
+          <div className='settings__group-row'>
+            <div className='settings__group-check-box-row settings__group-btns'>
+              <button className='settings__group-btn btn btn-delete' onClick={handleClearIDB}>
+                {parse(strings_component.actions.buttons.deleteData)}
               </button>
-
-              <button className='btn' onClick={() => handleClose()}>
-                Close
+              <button className='settings__group-btn btn' onClick={handleClose}>
+                {parse(strings_component.actions.buttons.closeActivity)}
               </button>
             </div>
-
-            <div className='check-box-row'>
-              <div className='help'>The app will reload shortly after data is cleared.</div>
+            <div className='settings__group-check-box-row'>
+              <div className='settings__group-help'>{parse(strings_component.actions.buttons.footer)}</div>
             </div>
           </div>
         </div>
-      </section>
-    </div>
-  ) : null
+      </div>
+    </section>
+  )
 }
 
 export default Settings

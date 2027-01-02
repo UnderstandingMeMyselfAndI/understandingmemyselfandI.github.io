@@ -116,7 +116,13 @@ $default_size: responsiveFontSize($default_size_min, $default_size_max, $minDevi
 
 $default_text_color: var(--text_primary);
 $default_line_height: 1.2;
+// ------------------------------------------
+// Bold fields font size
+// ------------------------------------------
 
+$bold_size_min: 15px;
+$bold_size_max: 17px;
+$bold_size: responsiveFontSize($bold_size_min, $bold_size_max, $minDeviceWidth, $maxDeviceWidth);
 // ------------------------------------------
 // Logo font size
 // ------------------------------------------
@@ -139,8 +145,8 @@ $acc_title_color: var(--text_primary);
 $acc_title_weight: 800;
 $acc_title_line_height: 1.1;
 
-$acc_title_size_sml_min: 38px;
-$acc_title_size_sml_max: 60px;
+$acc_title_size_sml_min: 35px;
+$acc_title_size_sml_max: 48px;
 $acc_title_size_sml: responsiveFontSize($acc_title_size_sml_min,
     $acc_title_size_sml_max,
     $minDeviceWidth,
@@ -150,8 +156,8 @@ $acc_title_size_sml: responsiveFontSize($acc_title_size_sml_min,
 // Ancronym letter font size
 // ------------------------------------------
 
-$letter_size_min: 44px;
-$letter_size_max: 66px;
+$letter_size_min: 34px;
+$letter_size_max: 46px;
 $letter_size: responsiveFontSize($letter_size_min, $letter_size_max, $minDeviceWidth, $maxDeviceWidth);
 $letter_color: var(--text_primary);
 $letter_weight: 800;
@@ -161,12 +167,20 @@ $letter_line_height: 1;
 // Ancronym word font size
 // ------------------------------------------
 
-$acc_wrd_size_min: 40px;
-$acc_wrd_size_max: 60px;
+$acc_wrd_size_min: 42px;
+$acc_wrd_size_max: 48px;
 $acc_wrd_size: responsiveFontSize($acc_wrd_size_min, $acc_wrd_size_max, $minDeviceWidth, $maxDeviceWidth);
 $acc_wrd_color: var(--text_primary);
 $acc_wrd_weight: 800;
-$acc_wrd_line_height: 1;
+$acc_wrd_line_height: 1.3;
+
+// ------------------------------------------
+// Ancronym letter font size
+// ------------------------------------------
+
+$acc_letter_size_min: 58px;
+$acc_letter_size_max: 58px;
+$acc_letter_size: responsiveFontSize($acc_letter_size_min, $acc_letter_size_max, $minDeviceWidth, $maxDeviceWidth);
 
 // ------------------------------------------
 // Section title font size
@@ -260,13 +274,21 @@ $h5_line_height: 1.2;
 // Subtitle font size
 // ------------------------------------------
 
-$subtitle_size_min: 14px;
-$subtitle_size_max: 16px;
+$subtitle_size_min: 18px;
+$subtitle_size_max: 20px;
 $subtitle_size: responsiveFontSize($subtitle_size_min, $subtitle_size_max, $minDeviceWidth, $maxDeviceWidth);
 
 $subtitle_color: var(--text_primary);
 $subtitle_weight: 400;
 $subtitle_style: normal;
+
+// ------------------------------------------
+// Dialog / Warnings font size
+// ------------------------------------------
+
+$dialog_size_min: 18px;
+$dialog_size_max: 20px;
+$dialog_size: responsiveFontSize($dialog_size_min, $dialog_size_max, $minDeviceWidth, $maxDeviceWidth);
 
 // ------------------------------------------
 // Menu font size
@@ -281,7 +303,7 @@ $menu_line_height: 1;
 // ------------------------------------------
 // Micro font size
 // ------------------------------------------
-$micro_size_min: 8px;
+$micro_size_min: 10px;
 $micro_size_max: 12px;
 
 $micro_size: responsiveFontSize($micro_size_min, $micro_size_max, $minDeviceWidth, $maxDeviceWidth);
@@ -381,7 +403,7 @@ $ummi_size_min: 22px;
 $ummi_size_max: 26px;
 $ummi_size: responsiveFontSize($ummi_size_min, $ummi_size_max, $minDeviceWidth, $maxDeviceWidth);
 
-$ummi_color: var(--blue-light);
+$ummi_color: var(--secondary);
 $ummi_weight: 400;
 $ummi_line_height: 1.4;
 
@@ -397,7 +419,7 @@ $input_size: responsiveFontSize($input_size_min, $input_size_max, $minDeviceWidt
 // Button font size
 // ------------------------------------------
 
-$btn_size_min: 12px;
+$btn_size_min: 16px;
 $btn_size_max: 16px;
 $btn_size: responsiveFontSize($btn_size_min, $btn_size_max, $minDeviceWidth, $maxDeviceWidth);
 

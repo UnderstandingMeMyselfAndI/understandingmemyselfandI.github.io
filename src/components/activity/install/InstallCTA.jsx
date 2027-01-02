@@ -1,180 +1,129 @@
-import { useEffect, useState } from 'react'
-import InstallPWA from '@ui/buttons/InstallPWA/InstallPWA'
-import appleShareIcon from '/icons/apple-share-white-40x40.png'
-import appleAddToHomescreen from '/icons/apple-add-to-homescreen-white-40x40.png'
-import parse from 'html-react-parser'
-import DOMPurify from 'dompurify'
-import useAppStore from '@store/useAppStore'
-import { strings } from '@data/config'
-import { useOnInView } from 'react-intersection-observer'
+import { useEffect, useRef, useState } from "react"
+import { createPortal } from "react-dom"
+import Logo from "@ui/logo/Logo"
+import useAppStore from "@store/useAppStore"
+import { strings } from "@data/config"
+import { runsInstalled } from "@utils/displayMode"
+import { clearInstallPrompt, getInstallPrompt } from "@utils/installPrompt"
+import "./installCTA.scss"
 
-// import PWAInstall from '@khmyznikov/pwa-install/react-legacy'
-// import { PWAInstallElement } from '@khmyznikov/pwa-install'
-// import UmmiIcon from '@components/icons/UmmiIcon2.svg'
+const { cta, installed: installedText } = strings.activity.find(({ url }) => url === "install")
 
-import './styles.scss'
+// Safari on a Mac, and every browser on iPhone and iPad. Apps installed from these get their own storage.
+const startsEmpty = /Apple/.test(navigator.vendor)
 
+// The dialog says it is ready within about a second. After this long, say it can't install.
+const WAIT_MS = 2500
+
+// The dialog's text follows the device's light or dark setting, not Ummi's theme. Its Apple version would
+// take the theme's background, which can leave dark text on a dark page, so match the device instead.
+const dialogTint = () => ({
+  "--tint-color": window.matchMedia("(prefers-color-scheme: dark)").matches ? "#1e1e1e" : "#ffffff",
+})
+
+/**
+ * Explains what installing does, then opens the dialog from pwa-install, which shows the browser's own
+ * prompt or the steps for browsers without one. The dialog only exists while this section is open, so it
+ * can never appear by itself or over the lock screen.
+ */
 const InstallCTA = () => {
-  const name = 'install'
-  const id = 16
-
-  //TODO: #16 Check this is working - don't show if already installed
-  const content = strings.activity.find((activity) => activity.name === name) || null
-  if (content === null) {
-    console.warn('No content found for activity "Install"')
-  }
-  const activity = useAppStore((state) => state.activity)
-  const isModal = useAppStore((state) => state.isModal)
-  const setActivity = useAppStore((state) => state.setActivity)
-  const setIsModal = useAppStore((state) => state.setIsModal)
-  const [open, setOpen] = useState(false)
+  const setIsInstalled = useAppStore((s) => s.setIsInstalled)
+  const dialogRef = useRef(null)
+  const buttonRef = useRef(null)
+  const [loaded, setLoaded] = useState(false)
+  const [status, setStatus] = useState(() => (runsInstalled() ? "installed" : "checking"))
 
   useEffect(() => {
-    setOpen(activity === id || !isModal)
-  }, [activity, isModal, id, setOpen])
-
-  const inViewRef = useOnInView(
-    (inView) => {
-      if (!inView) {
-        setActivity(-1)
-      }
-    },
-    {
-      threshold: 0.1,
-      rootMargin: '0% 0% 0% 0%',
-    },
-  )
-
-  const appleUsersContent = 'Tap the <b><u>Share icon</u></b></b>'
-  const appleUsersContent2 = '<br />on your device and then select <br /><b><u>Add to Home Screen</u></b>'
-
-  const setIsInstalled = useAppStore((state) => state.setIsInstalled)
-  const setIsInstallable = useAppStore((state) => state.setIsInstallable)
-  const isInstalled = useAppStore((state) => state.isInstalled)
-  const isInstallable = useAppStore((state) => state.isInstallable)
-  const [deferredPrompt, setDeferredPrompt] = useState(null)
-  const [showInstallBtn, setShowInstallBtn] = useState(true)
-  const [showInstallCTA, setShowInstalCTA] = useState(false)
-
-  // const [promptEvent, setPromptEvent] = useState(null)
-  // const pwaInstallRef = (useRef < PWAInstallElement) | (null > null)
-
-  // function handleBeforeInstallPrompt(event) {
-  //   event.preventDefault() // Prevent automatic prompt
-  //   // app is installable
-  //   setDeferredPrompt(event) // Store the event
-
-  //   //  Show the install button
-  //   setShowInstallBtn(true)
-  //   setShowInstalCTA(true)
-  //   setIsInstallable(true)
-  // }
-
-  useEffect(() => {
-    setIsInstallable(showInstallCTA)
-  }, [showInstallCTA, setIsInstallable])
-
-  // function handleAppInstalled() {
-  //   // isInstallable = false; // Hide the install button
-  //   setShowInstallBtn(false)
-  //   setIsInstalled(true)
-  //   // Clear the deferredPrompt so it can be garbage collected
-  //   setDeferredPrompt(null)
-  // }
-  useEffect(() => {
-    const handleBeforeInstallPrompt = (event) => {
-      event.preventDefault() // Prevent automatic prompt
-      // app is installable
-      setDeferredPrompt(event) // Store the event
-
-      //  Show the install button
-      setShowInstallBtn(true)
-      setShowInstalCTA(true)
-      setIsInstallable(true)
-    }
-
-    const handleAppInstalled = () => {
-      // isInstallable = false; // Hide the install button
-      setShowInstallBtn(false)
-      setIsInstalled(true)
-      // Clear the deferredPrompt so it can be garbage collected
-      setDeferredPrompt(null)
-    }
-
-    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
-    window.addEventListener('appinstalled', handleAppInstalled)
-
+    let active = true
+    const giveUp = () => active && setStatus((now) => (now === "checking" ? "unavailable" : now))
+    const timer = setTimeout(giveUp, WAIT_MS)
+    import("@khmyznikov/pwa-install").then(() => active && setLoaded(true)).catch(giveUp)
     return () => {
-      window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
-      window.removeEventListener('appinstalled', handleAppInstalled)
+      active = false
+      clearTimeout(timer)
     }
   }, [])
 
-  const handleClick = async () => {
-    if (!deferredPrompt) return
-
-    // pwaInstallRef.current?.showDialog(true)
-
-    deferredPrompt.prompt() // Show the prompt
-
-    const { choiceResult } = await deferredPrompt.userChoice
-
-    if (choiceResult.outcome === 'accepted') {
-      // User accepted the PWA installation
-      setShowInstallBtn(false)
-    } else {
-      // User dismissed the PWA installation
-      setShowInstallBtn(true)``
+  // The phone version has no close button, only a handle to drag down.
+  useEffect(() => {
+    const close = (event) => {
+      const dialog = dialogRef.current
+      if (!dialog || dialog.isDialogHidden) return
+      if (event.type === "keydown" ? event.key !== "Escape" : event.target === dialog) return
+      dialog.hideDialog()
+      if (event.type === "keydown") buttonRef.current?.focus()
     }
+    window.addEventListener("keydown", close)
+    window.addEventListener("pointerdown", close)
+    return () => {
+      window.removeEventListener("keydown", close)
+      window.removeEventListener("pointerdown", close)
+    }
+  }, [])
 
-    // Clear the deferredPrompt so it can be garbage collected
-    setDeferredPrompt(null)
-    //TODO: Send anayltics event
+  if (status === "installed") {
+    return (
+      <div className='install' role='status'>
+        <h2>{installedText.title}</h2>
+        <p>{installedText.text}</p>
+      </div>
+    )
   }
 
-  //TODO: #17 Check install process is working for all platform
-  //TODO: #18 Create wide screen screenshots for install prompt
+  return (
+    <div className='install'>
+      <p>{cta.text}</p>
+      <div className='install__privacy'>
+        <h2>{cta.privacyTitle}</h2>
+        <p>{cta.privacy}</p>
+        {startsEmpty && <p>{cta.appleData}</p>}
+      </div>
 
-  return open
-    ? !isInstalled && isInstallable && showInstallCTA && (
-        <section className={'activity activity-installCTA ' + (open ? ' show' : ' hide')} ref={inViewRef}>
-          <div id='install'>
-            <h3>
-              <u className='yellow-ul'>{!showInstallBtn ? content?.cta?.postInstall?.title : content?.cta?.title}</u>
-            </h3>
+      {status === "unavailable" ? (
+        <p role='status'>{cta.unavailable}</p>
+      ) : (
+        <button
+          type='button'
+          className='install__button'
+          ref={buttonRef}
+          disabled={status !== "available"}
+          onClick={() => dialogRef.current.showDialog()}>
+          <Logo classes='small' showText={false} />
+          {cta.button}
+        </button>
+      )}
 
-            {showInstallBtn && (
-              <div>
-                {content?.cta?.content?.map((html, i) => {
-                  return <p key={i}>{parse(DOMPurify.sanitize(html))}</p>
-                })}
-
-                <InstallPWA handleClick={handleClick} label={content?.cta?.btn?.label.unused} />
-                <div className='title'>Apple users:</div>
-                <p>
-                  <span>{parse(DOMPurify.sanitize(appleUsersContent))}</span>
-                  <img src={appleShareIcon} className='shareIcon' alt='apple share icon' />
-                  <span>{parse(DOMPurify.sanitize(appleUsersContent2))}</span>
-                  <img src={appleAddToHomescreen} className='homescreenIcon' alt='apple add to homescreen icon' />
-                </p>
-              </div>
-            )}
-            {!showInstallBtn && (
-              <div>
-                {content?.cta?.postInstall?.content?.map((html, i) => {
-                  return <p key={i}>{parse(DOMPurify.sanitize(html))}</p>
-                })}
-              </div>
-            )}
-          </div>
-        </section>
-      )
-    : null
+      {/* Outside this section, which sits below the tab bar and would hide the dialog's buttons. */}
+      {loaded &&
+        createPortal(
+          <pwa-install
+            ref={dialogRef}
+            manifest-url='/manifest.webmanifest'
+            icon='/icons/pwa-192x192.png'
+            description={cta.about}
+            install-description={cta.dialog}
+            styles={dialogTint()}
+            manual-apple
+            manual-chrome
+            disable-screenshots
+            externalPromptEvent={getInstallPrompt()}
+            onpwa-install-available-event={() => setStatus("available")}
+            onpwa-install-backend-event={clearInstallPrompt}
+            onpwa-install-fail-event={({ target, detail }) => {
+              // With a fallback, the same button works on the next tap.
+              if (detail.fallbackAvailable) return
+              target.hideDialog()
+              setStatus("unavailable")
+            }}
+            onpwa-install-success-event={() => {
+              setStatus("installed")
+              setIsInstalled(true)
+            }}
+          />,
+          document.body,
+      )}
+    </div>
+  )
 }
 
 export default InstallCTA
-
-/* 
-https://github.com/khmyznikov/pwa-install       
-<PWAInstall ref={pwaInstallRef} name='ummi' icon={UmmiIcon} externalPromptEvent={deferredPrompt} onPwaInstallAvailableEvent={handleOnPwaInstallAvailableEvent}></PWAInstall> 
-*/

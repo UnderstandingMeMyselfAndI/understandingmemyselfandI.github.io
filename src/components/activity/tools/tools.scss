@@ -1,102 +1,141 @@
-@use '@scss/variables';
-@import '@scss/globals.css';
+@use "@scss/variables";
+@import "@scss/globals.css";
 
-#the-tools {
-  scroll-margin-top: 20vh;
-  margin: 0 auto;
-  max-width: none;
+// Fills its part of the home screen.
+.home__tools > .activity-tools {
+  height: 100%;
+  padding: 0;
+  width: 100%;
 }
 
-.tools-inner {
-  position: relative;
+#the-tools {
   margin: 0 auto;
-  padding: 1.5rem 0.5rem 0 0.5rem;
-  width: 100%;
+  max-width: none;
 }
 
 body .activity-recovery-tools-cta {
   margin: 0 auto;
 }
 
-.acronym-tools {
-  background: var(--blue-trans-20);
-}
+// .acronym-tools {
+//   background: var(--secondary);
+// }
 
-body #the-tools .tools-description {
-  padding: 0;
+// body #the-tools .tools-description {
+//   padding: 0;
 
-  * {
-    font-size: 2rem;
-    line-height: 1.2;
-  }
-}
+//   * {
+//     font-size: 2rem;
+//     line-height: 1.2;
+//   }
+// }
 
-body section#the-tools.tools {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
+body section#the-tools {
+  position: relative;
+  width: 100%;
+  height: 100%;
   padding: 0;
   margin: 0 auto;
   line-height: 1;
 
   .tools-wrapper {
+    // contains the tools
+    flex: 1;
+    min-height: 0;
     display: flex;
     flex-direction: column;
-    height: 100vh;
+    width: 100%;
     overflow: hidden;
+    max-width: var(--max-width);
+    margin: 0 auto;
 
     // This ensures MenuCarousel takes available space
     .AccordionRoot {
       flex: 1;
       min-height: 0; // Important for flex children to scroll
     }
-
-    &:after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -1;
-    }
   }
 
-  header {
-    width: 100%;
-    max-width: var(--max-width);
+  .tools {
+    position: relative;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    row-gap: 0.5rem;
-    text-align: left;
-    margin: 0 auto;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    padding: calc(var(--gutters) + env(safe-area-inset-top)) var(--gutters) 0;
 
-    h2 {
-      margin: 0;
-      width: auto;
-      text-align: left;
+    header {
       width: 100%;
-      font-size: variables.$h1_size;
-      color: var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      align-items: flex-start;
+      padding: 0;
+      gap: 0.5rem;
+      text-align: left;
+      line-height: 1.3;
+    }
 
-      @media screen and (width>=768px) {
-        text-align: center;
+    // The quick exit button is fixed at the top right of the window.
+    .tools__quick-exit-space {
+      flex: 0 0 calc(60px - var(--gutters));
+    }
+
+    // Level with the quick exit button, which is higher than the title.
+    .tour-btn {
+      margin-top: calc(12px - var(--gutters));
+    }
+
+    &_title {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-flow: column wrap;
+      gap: 0.5rem;
+
+      h2 {
+        margin: 0;
+        text-align: left;
+        width: 100%;
+        font-size: variables.$h1_size;
+        color: var(--text-primary);
+        transition: color 0.2s var(--transition-ease);
+
+        &.your-tools {
+          color: var(--accent);
+          transition: color 0.2s var(--transition-ease);
+        }
       }
     }
 
-    div.intro {
-      margin: 0;
-      text-align: left;
+    &__intro {
       width: 100%;
-      font-size: variables.$sml_size;
+      text-align: left;
 
-      @media screen and (width>=768px) {
-        text-align: center;
+      p {
+        margin: 0;
+        padding: 0;
+        line-height: 1.3;
+      }
+
+      .icon {
+        // outline: 1px solid grey;
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+
+        transform: translate(0, 6px);
+
+        >div {
+          width: 100%;
+          height: 100%;
+        }
+
+        svg {
+          width: 100%;
+          height: 100%;
+        }
       }
     }
   }

@@ -1,13 +1,15 @@
-import { useState, useEffect, useRef } from 'react'
-import ImageData from '@data/bgImgs.js'
-import './Backdrop.scss'
-import PropTypes from 'prop-types'
+import { useState, useEffect, useRef } from "react"
+import ImageData from "@data/bgImgs.js" // currently limits to 18 possible images.
+
+import { useThemeStore } from "@store/useThemeStore"
+import "./backdrop.scss"
+import PropTypes from "prop-types"
 
 const allImages = ImageData
 const DEFAULT_INTERVAL = 10000
 const FADE_DURATION = 2000
 
-export default function Backdrop({ initialImageId = 0, initialDelay = 0, interval = DEFAULT_INTERVAL }) {
+function BackdropPictures({ initialImageId = 0, initialDelay = 0, interval = DEFAULT_INTERVAL }) {
   const [currentImage, setCurrentImage] = useState(null)
   const [nextImage, setNextImage] = useState(null)
   const [isInitializing, setIsInitializing] = useState(true)
@@ -74,7 +76,7 @@ export default function Backdrop({ initialImageId = 0, initialDelay = 0, interva
         img = null
       }
       return () => {
-        if (img) img.src = ''
+        if (img) img.src = ""
         img = null
       }
     }
@@ -88,15 +90,15 @@ export default function Backdrop({ initialImageId = 0, initialDelay = 0, interva
           <img
             key={currentImage.id}
             src={currentImage.url}
-            alt={currentImage.alt || 'Backdrop'}
-            className={`backdrop-image current ${nextImage ? 'fade-out' : ''} ${isInitializing ? 'no-fade' : ''}`}
+            alt={currentImage.alt || "Backdrop"}
+            className={`backdrop-image current ${nextImage ? "fade-out" : ""} ${isInitializing ? "no-fade" : ""}`}
           />
         )}
         {nextImage && (
           <img
             key={nextImage.id}
             src={nextImage.url}
-            alt={nextImage.alt || 'Next backdrop'}
+            alt={nextImage.alt || "Next backdrop"}
             className='backdrop-image next fade-in'
           />
         )}
@@ -105,8 +107,14 @@ export default function Backdrop({ initialImageId = 0, initialDelay = 0, interva
   )
 }
 
-Backdrop.propTypes = {
+BackdropPictures.propTypes = {
   initialImageId: PropTypes.string,
   initialDelay: PropTypes.number,
   interval: PropTypes.number,
+}
+
+// Light and dark are plain, so there the pictures are not even loaded.
+export default function Backdrop(props) {
+  const theme = useThemeStore((s) => s.theme)
+  return theme === "full-colour" ? <BackdropPictures {...props} /> : null
 }

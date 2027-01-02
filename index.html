@@ -2,25 +2,54 @@
 <html lang="en" style="touch-action: pan-x pinch-zoom; scroll-behavior: auto" class="">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // After a quick exit, Back must not show Ummi again. See src/utils/quickExit.js.
+      try {
+        if (sessionStorage.getItem('ummi.left')) {
+          if (performance.getEntriesByType('navigation')[0]?.type === 'back_forward') {
+            document.documentElement.style.display = 'none'
+            location.replace('https://www.google.com/')
+          } else sessionStorage.removeItem('ummi.left')
+        }
+      } catch {}
+    </script>
     <link rel="icon" type="image/svg+xml" href="/icons/UmmiIcon2.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
       content="Ummi - your Addiction Recovery Companion. A customisable app with recovery tools, days counters, recovery timeline, distraction games, and information to help on your addiction recovery journey." />
+    <meta name="theme-color" content="#151515" />
     <title>Ummi - Addiction Recovery Companion App</title>
+    <style>
+      html { background: #151515; }
+      html[data-theme="dark"] { background: #121316; }
+      html[data-theme="light"] { background: #f5f5f5; }
+    </style>
+    <script>
+      // With a passcode set, the tab must not say what this is, even before the app has loaded.
+      // LockScreen does the rest. These are the keys that keystore-kit checks in isSetUp().
+      try {
+        if (['method', 'pin.encryptedKey', 'biometric.encryptedKey', 'encryptedKey'].some((key) => localStorage.getItem('ummi.' + key) !== null)) {
+          document.title = 'Calculator'
+          document.querySelector('link[rel="icon"]').href = '/icons/calculator.svg'
+        }
+      } catch {}
+    </script>
   </head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KN451R818V"></script>
-  <script>
-    window.dataLayer = window.dataLayer || []
-    function gtag() {
-      dataLayer.push(arguments)
-    }
-    gtag('js', new Date())
-
-    gtag('config', 'G-KN451R818V')
-  </script>
-  <body class="dark">
+  <body class="dark" style="background: #151515">
+    <script>
+      // Sets the saved theme before anything is drawn. applyTheme.js does the same once the app runs.
+      ;(function () {
+        var theme = null
+        try {
+          theme = localStorage.getItem("ummi-theme")
+        } catch (e) {}
+        if (theme !== "light" && theme !== "dark") theme = "full-colour"
+        document.documentElement.dataset.theme = theme
+        document.body.style.background = ""
+        if (theme === "light") document.body.className = "light"
+      })()
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

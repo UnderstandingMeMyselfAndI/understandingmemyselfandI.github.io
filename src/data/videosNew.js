@@ -38,7 +38,7 @@ const videos = {
           title: 'Alcohol Rewires Your Brain – Dr. Sarah Wakeman',
           videosFieldGroup: {
             description:
-              '<p>From A Diary of a CEO - Dr. Sarah Wakeman talks to Steven Bartlett.</p>\n<p>Are you unknowingly damaging your brain and raising your cancer risk with just one drink? Discover the alarming truth about alcohol from Dr. Sarah Wakeman, what every adult needs to know now.</p>\n<p>Dr. Sarah Wakeman is a senior medical director for substance use disorder at Massachusetts General Brigham Hospital, the number one research hospital in the world. She is also the Medical Director of the Mass General Hospital Addiction Consult Team and Assistant Professor of Medicine at Harvard Medical School. </p>\n<p>She explains:<br />\n▫️How alcohol is hijacking your dopamine system.<br />\n▫️Why no amount of alcohol is good for your brain.<br />\n▫️The shocking truth about moderate drinking.<br />\n▫️How doctors are failing addiction patients on a daily basis.<br />\n▫️Why 1 in 3 people will struggle with alcohol.</p>\n',
+              '<p>From A Diary of a CEO - Dr. Sarah Wakeman talks to Steven Bartlett.</p>\n<p>Are you unknowingly damaging your brain and raising your cancer risk with just one drink? Discover the alarming truth about alcohol from Dr. Sarah Wakeman, what every adult needs to know now.</p>\n<p>Dr. Sarah Wakeman is a senior medical director for substance use disorder at Massachusetts General Brigham Hospital, the number one research hospital in the world. She is also the Medical Director of the Mass General Hospital Addiction Consult Team and Assistant Professor of Medicine at Harvard Medical School. </p>\n<p>She explains:<br />\n▫How alcohol is hijacking your dopamine system.<br />\n▫Why no amount of alcohol is good for your brain.<br />\n▫The shocking truth about moderate drinking.<br />\n▫How doctors are failing addiction patients on a daily basis.<br />\n▫Why 1 in 3 people will struggle with alcohol.</p>\n',
             url: 'https://www.youtube.com/watch?v=Fg7U-BhiZGE',
             duration: {
               hours: 1,
@@ -179,91 +179,6 @@ const videos = {
               hours: null,
               minutes: 5,
               seconds: 39,
-            },
-          },
-        },
-        {
-          databaseId: 'cG9zdDoxNDM=',
-          id: 143,
-          title:
-            'Guided Meditation: Dissolving the Trance of Unworthiness with RAIN with Tara Brach',
-          videosFieldGroup: {
-            description: null,
-            url: 'https://www.youtube.com/watch?v=Ytr1V1R1rOw',
-            duration: {
-              hours: null,
-              minutes: 10,
-              seconds: 48,
-            },
-          },
-        },
-        {
-          databaseId: 'cG9zdDoxNDI=',
-          id: 142,
-          title: 'Mindful Meditation – The R-A-I-N Technique',
-          videosFieldGroup: {
-            description: null,
-            url: 'https://www.youtube.com/watch?v=kC7dJQt5BBw',
-            duration: {
-              hours: null,
-              minutes: 9,
-              seconds: 24,
-            },
-          },
-        },
-        {
-          databaseId: 'cG9zdDoxNDE=',
-          id: 141,
-          title: '5-Minute Meditations: R.A.I.N Technique',
-          videosFieldGroup: {
-            description: null,
-            url: 'https://www.youtube.com/watch?v=v6k5gv3nxQ8',
-            duration: {
-              hours: null,
-              minutes: 6,
-              seconds: 37,
-            },
-          },
-        },
-        {
-          databaseId: 'cG9zdDoxNDA=',
-          id: 140,
-          title: 'RAIN-Method: Meditation for emotional self-regulation',
-          videosFieldGroup: {
-            description: null,
-            url: 'https://www.youtube.com/watch?v=olCAX_C0iM8',
-            duration: {
-              hours: null,
-              minutes: 9,
-              seconds: 7,
-            },
-          },
-        },
-        {
-          databaseId: 'cG9zdDoxMzk=',
-          id: 139,
-          title: 'The RAIN Method',
-          videosFieldGroup: {
-            description: null,
-            url: 'https://www.youtube.com/watch?v=wN0XtQumGBk',
-            duration: {
-              hours: null,
-              minutes: 6,
-              seconds: 30,
-            },
-          },
-        },
-        {
-          databaseId: 'cG9zdDoxMzg=',
-          id: 138,
-          title: 'The RAIN Technique Explained? – Stress Free Mindset',
-          videosFieldGroup: {
-            description: null,
-            url: 'https://www.youtube.com/watch?v=8etCPEto4z4',
-            duration: {
-              hours: null,
-              minutes: 2,
-              seconds: 36,
             },
           },
         },

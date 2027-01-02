@@ -2,7 +2,6 @@ import iconIncreaseFontSize from '/src/components/icons/iconFontSizeIncrease.jsx
 import iconDescreaseFontSize from '/src/components/icons/iconFontSizeDecrease.jsx'
 
 import PropTypes from 'prop-types'
-import './buttonStyles.scss'
 const stepFontSizePx = 1
 const storageKeyBaseFontSize = 'baseFontSize'
 let rootFontSize = 16

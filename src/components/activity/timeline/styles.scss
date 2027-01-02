@@ -6,7 +6,7 @@
 div#recovery-timeline {
   position: fixed;
   pointer-events: all;
-  background: var(--background-activity);
+  background: transparent;
   width: 100dvw;
   height: 100dvh;
   /* Mobile fix */
@@ -17,8 +17,20 @@ div#recovery-timeline {
   left: 0;
   overflow: hidden;
 
-  button.close-btn {
-    right: 2rem;
+  // The opening notice, below the title bar
+  .confirm-pop-up {
+    top: var(--activity-header-height);
+
+    // On phones, keep the text clear of the quick exit button.
+    @media (width < 768px) {
+      .confirm-pop-up-inner {
+        padding: 2rem 1rem;
+      }
+
+      .confirm-pop-up-instruction {
+        padding: 0 0.5rem 0 3.25rem;
+      }
+    }
   }
 
   &:after {
@@ -28,7 +40,8 @@ div#recovery-timeline {
     left: 0;
     width: 100%;
     height: 100%;
-    background: var(--grey-dark-trans-40);
+    background: var(--surface-primary);
+    opacity: 0.6;
     z-index: -1;
   }
 }
@@ -37,16 +50,17 @@ div#recovery-timeline {
 .main-scroll-container,
 .section-background-layer,
 .minimap-container {
-  height: 100vh;
+  height: calc(100vh - var(--activity-header-height));
   /* Fallback for old browsers */
-  height: 100dvh;
+  height: calc(100dvh - var(--activity-header-height));
   /* Modern mobile fix */
+  text-wrap-style: balance;
 }
 
-$dot-color: rgba(255, 255, 255, 0.86); // Adjust opacity as needed
+$dot-color: rgb(var(--overlay, 255 255 255) / 0.86); // Adjust opacity as needed
 $bg-color: #0b0b0b;
-$card-bg: var(--blue-trans-30);
-$accent: #64ffda;
+$card-bg: var(--secondary);
+$accent: var(--timeline-accent, #64ffda);
 $text: #e6e6e6;
 $minimap-w: 50px;
 
@@ -54,7 +68,7 @@ $minimap-w: 50px;
 .timeline-wrapper {
   position: relative;
   width: 100vw;
-  height: 100vh;
+  height: calc(100vh - var(--activity-header-height));
   background: $bg-color;
   color: $text;
   overflow: hidden;
@@ -66,7 +80,7 @@ $minimap-w: 50px;
   height: 100%;
   position: absolute; // Relative to the fixed overlay
   right: 8px;
-  top: 0;
+  top: var(--activity-header-height);
   z-index: 100;
   // background: rgba(0, 0, 0, 0.3);
 
@@ -88,7 +102,7 @@ $minimap-w: 50px;
 .minimap-marker {
   width: 8px;
   height: 30px;
-  background: var(--blue-light-trans-60);
+  background: var(--surface-primary);
   border-radius: 4px;
   position: absolute;
   right: 4px; // Stick to right edge
@@ -112,7 +126,7 @@ $minimap-w: 50px;
 .mini-tick {
   width: 10px;
   height: 1px;
-  background: rgba(255, 255, 255, 0.3);
+  background: rgb(var(--overlay, 255 255 255) / 0.3);
   align-self: flex-end; // Align to right
   margin-right: 3px;
 }
@@ -131,7 +145,7 @@ $minimap-w: 50px;
   right: 0;
   width: 25px; // Much wider than ticks
   height: 2px; // Thicker
-  background-color: var(--yellow-trans-30);
+  background-color: var(--accent);
   z-index: 10;
   margin-right: -3.5px;
 }
@@ -169,9 +183,9 @@ $minimap-w: 50px;
 .intro-section {
   position: relative;
   width: 100%;
-  height: 100vh;
+  height: calc(100vh - var(--activity-header-height));
   /* Fallback */
-  height: 100dvh;
+  height: calc(100dvh - var(--activity-header-height));
   /* Mobile Full Height */
   display: flex;
   justify-content: center;
@@ -190,14 +204,21 @@ $minimap-w: 50px;
   text-align: center;
   row-gap: 2rem;
 
+  // On phones, keep the text clear of the quick exit button.
+  @media (width < 768px) {
+    p {
+      padding: 0 2rem 0 5rem;
+    }
+  }
+
   h1 {
     font-size: clamp(3rem, 8vw, 6rem);
-    color: var(--blue-light-trans-80);
+    color: var(--text-primary);
     margin: 0;
     text-transform: uppercase;
     letter-spacing: 4px;
     text-decoration: underline;
-    text-decoration-color: var(--orange-trans-30);
+    text-decoration-color: var(--highlight, var(--accent));
     text-decoration-thickness: 0.7em; //45%; ems used for iOS devices
     text-underline-offset: -0.5em; // must use em for iOS
     text-decoration-skip-ink: none;
@@ -205,7 +226,7 @@ $minimap-w: 50px;
 
   p {
     font-size: 1rem;
-    color: #bbb;
+    color: var(--text-primary);
     margin: 0;
     max-width: var(--max-width);
   }
@@ -213,7 +234,7 @@ $minimap-w: 50px;
 
 .scroll-indicator {
   font-size: 2.75rem;
-  color: var(--orange-trans-70);
+  color: var(--accent);
   animation: bounce 2s infinite;
   width: 100%;
   font-weight: 800;
@@ -314,7 +335,7 @@ $minimap-w: 50px;
 // --- PINNED BACKGROUND ---
 .section-background-layer {
   // CRITICAL: Must be full viewport height to pin correctly
-  height: 100vh;
+  height: calc(100vh - var(--activity-header-height));
   width: 100%;
   position: absolute;
   top: 0;
@@ -343,7 +364,7 @@ $minimap-w: 50px;
   font-size: clamp(5.75rem, 15.5vw, 11rem);
 
   margin-left: 1rem;
-  color: var(--orange-trans-70);
+  color: var(--accent);
   min-width: 100%;
   letter-spacing: -6px;
   font-weight: 900;
@@ -352,7 +373,7 @@ $minimap-w: 50px;
 
 .huge-title {
   font-size: clamp(2.5rem, 5vw, 4rem);
-  color: var(--blue-light-trans-60);
+  color: var(--text-primary);
   letter-spacing: -0.2;
   line-height: 1;
   margin-left: 1rem;
@@ -385,7 +406,6 @@ $minimap-w: 50px;
 }
 
 .event-card {
-  background: var(--blue-trans-60);
   padding: 2rem 1rem;
   max-width: 325px;
   width: 100%;
@@ -400,7 +420,7 @@ $minimap-w: 50px;
   }
 
   p {
-    color: #bbb;
+    color: var(--text-primary);
     line-height: 1.6;
     font-size: 1.1rem;
     margin: 0;
@@ -416,7 +436,7 @@ $minimap-w: 50px;
     transform: translate(-50%, -50%);
     height: 20px;
     border-radius: 50%;
-    outline: 2px solid var(--blue-light-trans-80);
+    outline: 2px solid var(--keyline);
   }
 
   &:after {
@@ -426,7 +446,7 @@ $minimap-w: 50px;
     left: 0;
     width: 100%;
     height: 100%;
-    background: var(--grey-dark-trans-60);
+    background: var(--surface-primary);
     z-index: -1;
     border-radius: var(--border-radius);
   }

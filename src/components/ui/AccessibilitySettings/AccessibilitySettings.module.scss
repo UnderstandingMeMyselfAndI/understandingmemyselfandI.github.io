@@ -5,9 +5,9 @@
 
 .container {
   padding: 1.5rem;
-  border: var(--card-outline);
+  border: var(--keyline);
   border-radius: var(--border-radius-lrg);
-  background: var(--background-gray-trans-5);
+  background: var(--surface-primary);
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -19,7 +19,7 @@
   max-width: 500px;
   width: 100%;
   z-index: 9999;
-  background: var(--orange);
+  background: var(--keyline);
 }
 
 .section {
@@ -54,9 +54,9 @@
 
 .themeButton {
   padding: 0.5rem;
-  border: 1px solid var(--card-outline-med);
+  border: 1px solid var(--keyline-med);
   border-radius: var(--border-radius);
-  background: var(--background-gray-trans-10);
+  background: var(--surface-primary);
   color: var(--foreground);
   cursor: pointer;
   transition: var(--transition);

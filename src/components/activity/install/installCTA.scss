@@ -1,0 +1,46 @@
+.install {
+  box-sizing: border-box;
+  max-width: var(--max-inner-width-cta);
+  margin: 0 auto;
+  padding: 0 var(--gutters);
+  text-align: left;
+
+  p {
+    line-height: 1.6;
+  }
+
+  &__privacy {
+    margin: 1.5rem 0;
+    padding: 0.25rem 1rem;
+    border-left: 4px solid var(--accent);
+
+    h2 {
+      margin: 0.5rem 0;
+      font-size: 1.1rem;
+    }
+  }
+
+  button.install__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: 56px;
+    font-size: 1.15rem;
+
+    &:disabled {
+      opacity: 0.6;
+    }
+
+    img {
+      width: 40px;
+    }
+  }
+}
+
+// Above the tab bar, below quick exit.
+pwa-install {
+  position: relative;
+  z-index: 90000;
+}
