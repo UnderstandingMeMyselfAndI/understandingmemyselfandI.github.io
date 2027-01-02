@@ -45,8 +45,8 @@ const GIVING = {
   },
   'a slip plan': async (page) => {
     await page.goto('/slip-plan')
-    await page.getByRole('button', { name: 'Write my plan' }).click()
-    await page.getByLabel('Who I’ll reach').fill('Sam')
+    await page.getByRole('button', { name: 'Write a plan' }).click()
+    await page.getByLabel('Who to reach').fill('Sam')
     await page.getByRole('button', { name: 'Save' }).click()
   },
   'a target': async (page) => {

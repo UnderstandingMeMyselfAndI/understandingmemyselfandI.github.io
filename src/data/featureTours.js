@@ -288,21 +288,21 @@ export const FEATURE_TOURS = {
   [SLIP_PLAN_ID]: [
     {
       target: "#slip-my-plan",
-      title: "Plan while it's calm",
-      text: "Write down who you'll reach, how you'll get safe and what you'll do in the first hour.",
+      title: "A plan for a hard day",
+      text: "Some people write down who to reach, how to get safe and what helps in the first hour.",
     },
     {
       target: "#slip-now",
-      title: "If you slip",
-      text: "Tap this to go through it one step at a time. Safety comes first, then your plan.",
+      title: "After a slip",
+      text: "This opens the plan, with the people saved in SOS and links to emergency numbers and helplines.",
     },
     {
-      title: "Look back without blame",
-      text: "When you're ready, note what led to it and what you'll change. You can skip this.",
+      title: "Looking back",
+      text: "There's space to note what led up to a slip and what could be different. It's optional.",
     },
     {
-      title: "Only for you",
-      text: "Your plan is kept encrypted on this device and never sent to Ummi. Ummi does not give medical advice.",
+      title: "Private",
+      text: "The plan is kept encrypted on this device and never sent to Ummi.",
     },
   ],
   [FUTURE_ME_ID]: [
