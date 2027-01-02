@@ -35,18 +35,23 @@ $shapes: #c98a1b, #3f9aa8, #b8588f, #6f9a3e, #7b74d6, #c9603f, #4b86cf, #938372;
     stroke-linejoin: round;
 
     line {
-      stroke-width: 1;
+      stroke-width: 0.9;
     }
 
+    // Outlines every hexagon, so a joined-up shape still shows what it is made of.
     polygon {
-      stroke-width: 0.06;
+      stroke: #fff;
+      stroke-width: 0.07;
     }
   }
 
   @each $colour in $shapes {
     &__shape--#{index($shapes, $colour)} {
       fill: $colour;
-      stroke: $colour;
+
+      line {
+        stroke: $colour;
+      }
     }
   }
 

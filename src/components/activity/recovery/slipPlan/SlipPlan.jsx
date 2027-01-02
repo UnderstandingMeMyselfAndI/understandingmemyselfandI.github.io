@@ -1,15 +1,17 @@
 import { useState } from 'react'
 import useAppStore from '@store/useAppStore'
+import HelpLinks from '@components/sos/HelpLinks'
 import { RECOVERY_STRINGS } from '@data/dataRecovery'
+import { URGENT_LINKS } from '@data/helpLinks'
 import { SLIP_PLAN_ID } from '@data/screens'
 import { slipPlan } from '@utils/recoveryStorage'
 import RecoveryScreen from '../RecoveryScreen'
 import DeleteButton from '../DeleteButton'
 import usePrivateRecord from '../usePrivateRecord'
 import { localDateTime, sayWhen, withoutItem } from '../recovery'
+import GoodToKnow from './GoodToKnow'
 import PlanDetails from './PlanDetails'
 import PlanForm from './PlanForm'
-import Safety from './Safety'
 import SlipSteps from './SlipSteps'
 import { hasPlan } from './fields'
 import './slipPlan.scss'
@@ -19,7 +21,7 @@ const TEXT = RECOVERY_STRINGS.slip
 const SlipPlan = () => {
   const setActivity = useAppStore((s) => s.setActivity)
   const { status, data: plan, update, saveFailed } = usePrivateRecord(slipPlan)
-  const [view, setView] = useState('home') // 'home' | 'form' | 'safe' | 'plan' | 'look'
+  const [view, setView] = useState('home') // 'home' | 'form' | 'plan' | 'look'
 
   const home = () => setView('home')
   const isWritten = hasPlan(plan)
@@ -48,7 +50,7 @@ const SlipPlan = () => {
           onCancel={home}
         />
       )}
-      {['safe', 'plan', 'look'].includes(view) && (
+      {(view === 'plan' || view === 'look') && (
         <SlipSteps step={view} plan={plan} onStep={setView} onSave={saveSlip} onDone={home} />
       )}
       {view === 'home' && plan && (
@@ -58,7 +60,7 @@ const SlipPlan = () => {
             type='button'
             id='slip-now'
             className='recovery__button recovery__button--main'
-            onClick={() => setView('safe')}>
+            onClick={() => setView('plan')}>
             {TEXT.slipped}
           </button>
           <section className='recovery__card' id='slip-my-plan' aria-labelledby='slip-plan-title'>
@@ -68,7 +70,8 @@ const SlipPlan = () => {
               {isWritten ? TEXT.change : TEXT.write}
             </button>
           </section>
-          <Safety />
+          <GoodToKnow />
+          <HelpLinks links={URGENT_LINKS} />
           {plan.slips.length > 0 && (
             <section aria-labelledby='slip-past'>
               <h2 id='slip-past'>{TEXT.past}</h2>

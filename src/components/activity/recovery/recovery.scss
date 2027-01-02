@@ -1,4 +1,5 @@
 body section.activity-recovery {
+  padding: 0; // the scrolling part inside has it, in line with the title
   position: fixed;
   inset: 0;
   display: flex;

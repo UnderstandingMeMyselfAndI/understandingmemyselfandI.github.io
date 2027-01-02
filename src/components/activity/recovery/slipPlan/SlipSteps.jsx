@@ -4,41 +4,30 @@ import HelpLinks from '@components/sos/HelpLinks'
 import { RECOVERY_STRINGS } from '@data/dataRecovery'
 import { URGENT_LINKS } from '@data/helpLinks'
 import TextField from '../TextField'
+import GoodToKnow from './GoodToKnow'
 import PlanDetails from './PlanDetails'
-import Safety from './Safety'
 import { hasPlan } from './fields'
 
 const TEXT = RECOVERY_STRINGS.slip
 
-/** What to do after a slip: get safe, follow the plan, and look back only when ready. */
+/** After a slip: the plan with links to urgent help, then looking back, which is optional. */
 const SlipSteps = ({ step, plan, onStep, onSave, onDone }) => {
   const [ledTo, setLedTo] = useState('')
   const [change, setChange] = useState('')
   const isEmpty = !ledTo.trim() && !change.trim()
 
-  if (step === 'safe') {
-    return (
-      <>
-        <h2>{TEXT.stepSafe}</h2>
-        <Safety />
-        <HelpLinks links={URGENT_LINKS} urgent />
-        <button type='button' className='recovery__button recovery__button--main' onClick={() => onStep('plan')}>
-          {TEXT.safeNow}
-        </button>
-      </>
-    )
-  }
-
   if (step === 'plan') {
     return (
       <>
-        <h2>{TEXT.stepPlan}</h2>
+        <h2>{TEXT.plan}</h2>
         {!hasPlan(plan) && <p className='recovery__intro'>{TEXT.noPlan}</p>}
         <PlanDetails plan={plan} />
+        <HelpLinks links={URGENT_LINKS} urgent />
+        <GoodToKnow />
         <button type='button' className='recovery__button recovery__button--main' onClick={() => onStep('look')}>
           {RECOVERY_STRINGS.next}
         </button>
-        <button type='button' className='recovery__button' onClick={() => onStep('safe')}>
+        <button type='button' className='recovery__button' onClick={onDone}>
           {RECOVERY_STRINGS.back}
         </button>
       </>
@@ -67,7 +56,7 @@ const SlipSteps = ({ step, plan, onStep, onSave, onDone }) => {
 }
 
 SlipSteps.propTypes = {
-  step: PropTypes.oneOf(['safe', 'plan', 'look']).isRequired,
+  step: PropTypes.oneOf(['plan', 'look']).isRequired,
   plan: PropTypes.object.isRequired,
   onStep: PropTypes.func.isRequired,
   onSave: PropTypes.func.isRequired,

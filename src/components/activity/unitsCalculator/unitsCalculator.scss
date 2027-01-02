@@ -6,6 +6,7 @@ body .activity-units-calculator-cta {
 }
 
 body section#activity-units-calculator {
+  padding: 0; // the scrolling part inside has it, in line with the title
   position: fixed;
   inset: 0;
   display: flex;

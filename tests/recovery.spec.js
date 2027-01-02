@@ -66,22 +66,26 @@ test('urges are kept, changed, counted and deleted', async ({ page }) => {
   await expect(page.getByText('Log 1 more')).toBeVisible()
 })
 
-test('the slip plan warns about overdose first, then shows the plan, then looks back', async ({ page }) => {
+test('the slip plan shows the plan with urgent help, then looks back', async ({ page }) => {
   await openApp(page, '/slip-plan')
-  const warning = page.getByText('An amount you once managed could kill you')
-  await expect(warning).toBeVisible()
-  await press(page, 'Write my plan')
-  await page.getByLabel('Who I’ll reach').fill('Sam, next door')
+  const facts = page.getByRole('region', { name: 'Good to know' })
+  await expect(facts).toBeVisible()
+  await expect(page.getByRole('link', { name: /Emergency numbers/ })).toBeVisible()
+  await press(page, 'After a slip, or close to one')
+  await expect(page.getByText('No plan has been written yet.')).toBeVisible()
+  await expect(page.getByRole('link', { name: /Emergency numbers/ })).toBeVisible()
+  await press(page, 'Back')
+  await press(page, 'Write a plan')
+  await page.getByLabel('Who to reach').fill('Sam, next door')
   await save(page)
   await page.reload()
 
-  await press(page, 'I’ve slipped, or I’m about to')
-  await expect(warning).toBeVisible()
-  await expect(page.getByRole('link', { name: /Emergency numbers/ })).toBeVisible()
-  await press(page, 'I’m safe for now')
+  await press(page, 'After a slip, or close to one')
   await expect(page.getByText('Sam, next door')).toBeVisible()
+  await expect(facts).toBeVisible()
+  await expect(page.getByRole('link', { name: /Emergency numbers/ })).toBeVisible()
   await press(page, 'Next')
-  await page.getByLabel('What led up to it?').fill('A bad week')
+  await page.getByLabel('What led up to it').fill('A bad week')
   await save(page)
   await page.reload()
   await expect(page.getByText('A bad week')).toBeVisible()
@@ -201,6 +205,35 @@ test('a puzzle can be played with a keyboard', async ({ page }) => {
   await page.getByRole('button', { name: 'Row 3, space 3, empty' }).press('Enter')
   await page.getByRole('button', { name: 'Take shape 1 off the board' }).press('Enter')
   await expect(shape).toBeVisible()
+})
+
+test('the content starts and ends in line with the title on a phone', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'The content is centred on wide screens')
+  await openApp(page, '/more')
+  const check = async (content, name) => {
+    const title = await page.locator('.activity.open h1').boundingBox()
+    const { x, width } = await page.locator(content).first().boundingBox()
+    expect(x, name).toBeCloseTo(title.x, 0)
+    expect(page.viewportSize().width - x - width, name).toBeCloseTo(title.x, 0)
+  }
+  const button = '.recovery button.recovery__button'
+  for (const [path, open] of [
+    ['/ride-the-wave', 'Start'],
+    ['/urge-log', 'Log an urge'],
+    ['/slip-plan', 'Write a plan'],
+    ['/future-me', 'Set a target'],
+    ['/good-things-to-do', 'Plan something good'],
+    ['/good-things-to-do', 'Give me ideas'],
+    ['/three-good-things', 'Write today’s'],
+    ['/puzzle-break', 'Start'],
+  ]) {
+    await page.goto(path)
+    await check('.recovery__button--main', path)
+    await press(page, open)
+    await check(open === 'Give me ideas' ? '.recovery__item' : `${button}:not(.recovery__row *, .recovery__card *)`, open)
+  }
+  await page.goto('/units-calculator')
+  await check('.units [role=tablist]', 'Units')
 })
 
 test('nothing written in these tools is sent to Umami', async ({ page, baseURL }) => {

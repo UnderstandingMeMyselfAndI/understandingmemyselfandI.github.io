@@ -122,7 +122,7 @@ for (const theme of ['light', 'dark']) {
     await page.getByRole('button', { name: 'Start', exact: true }).click()
     await check('Riding')
     await page.goto('/slip-plan')
-    await page.getByRole('button', { name: /slipped/ }).click()
+    await page.getByRole('button', { name: /After a slip/ }).click()
     await check('After a slip')
     for (const [path, name] of [
       ['/urge-log', 'Log an urge'],
