@@ -303,6 +303,19 @@ const strings = {
         button: "Install Ummi",
         unavailable:
           "This browser can't install Ummi right now, or Ummi is already installed. You can keep using it here, or open app.ummi.now in Chrome, Edge or Safari to install it.",
+        samsung: {
+          title: "Install from Chrome instead",
+          warning:
+            "Samsung Internet may show a security warning when you install Ummi. This is a known problem with the browser, not with Ummi. Installing from Chrome avoids it.",
+          startsEmpty:
+            "Ummi will start empty in Chrome, because each browser keeps its own data. Anything you saved here stays here.",
+          open: "Open in Chrome",
+          noChrome: "If Chrome doesn't open, copy this link and paste it into Chrome:",
+          copy: "Copy link",
+          copied: "Link copied.",
+          copyFailed: "The link couldn't be copied. Press and hold it to copy it yourself.",
+          stay: "You can also keep using Ummi here. It works without installing.",
+        },
       },
       installed: {
         title: "Ummi is installed",

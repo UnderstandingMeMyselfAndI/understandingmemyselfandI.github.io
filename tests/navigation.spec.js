@@ -98,3 +98,16 @@ for (const path of ['/', '/more', '/sos', '/lingo-and-phrases', '/days-counter',
     expect(content).toBeLessThanOrEqual(screen)
   })
 }
+
+for (const path of ['/lingo-and-phrases', '/share', '/newsletter', '/install', '/footer', '/theme']) {
+  test(`${path} ends above the tab bar, so its last lines can be read`, async ({ page }) => {
+    await openApp(page, path)
+    const bar = await page.getByRole('navigation', { name: 'Main' }).boundingBox()
+    await expect
+      .poll(async () => {
+        const { y, height } = await page.locator('.more__section').boundingBox()
+        return Math.round(y + height)
+      })
+      .toBeLessThanOrEqual(Math.round(bar.y))
+  })
+}

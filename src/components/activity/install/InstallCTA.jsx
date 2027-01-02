@@ -4,7 +4,9 @@ import Logo from "@ui/logo/Logo"
 import useAppStore from "@store/useAppStore"
 import { strings } from "@data/config"
 import { runsInstalled } from "@utils/displayMode"
+import { isSamsungInternet } from "@utils/samsungInternet"
 import { clearInstallPrompt, getInstallPrompt } from "@utils/installPrompt"
+import InstallFromChrome from "./InstallFromChrome"
 import "./installCTA.scss"
 
 const { cta, installed: installedText } = strings.activity.find(({ url }) => url === "install")
@@ -26,7 +28,7 @@ const dialogTint = () => ({
  * prompt or the steps for browsers without one. The dialog only exists while this section is open, so it
  * can never appear by itself or over the lock screen.
  */
-const InstallCTA = () => {
+const InstallHere = () => {
   const setIsInstalled = useAppStore((s) => s.setIsInstalled)
   const dialogRef = useRef(null)
   const buttonRef = useRef(null)
@@ -125,5 +127,7 @@ const InstallCTA = () => {
     </div>
   )
 }
+
+const InstallCTA = () => (isSamsungInternet() && !runsInstalled() ? <InstallFromChrome /> : <InstallHere />)
 
 export default InstallCTA

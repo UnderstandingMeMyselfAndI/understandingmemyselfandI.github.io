@@ -98,8 +98,9 @@
   }
 }
 
-// One of the tiles opened on its own, above the tab bar.
-body #root .activity.activity--scrolls.more__section {
+// One of the tiles opened on its own, above the tab bar. The long selector beats the heights
+// in activityHeader.scss, which would put the last lines behind the bar.
+body #root .main .activity.activity--titled.activity--scrolls.more__section {
   position: fixed;
   left: 0;
   height: calc(var(--screen-height) - var(--activity-header-height));
