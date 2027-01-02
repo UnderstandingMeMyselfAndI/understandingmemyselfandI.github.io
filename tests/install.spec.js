@@ -1,4 +1,5 @@
 import { test, expect, moreTile, openApp, tab } from './app.js'
+import { faintText } from './contrast.js'
 
 const button = (page) => page.locator('button.install__button')
 // The dialog has a phone and a desktop version, and shows one of them.
@@ -116,4 +117,39 @@ test.describe('on an iPhone', () => {
     await dialog(page).locator('.action-buttons button').first().click()
     await expect(dialog(page).getByText('Add to Home Screen').first()).toBeVisible()
   })
+})
+
+test.describe('in Samsung Internet', () => {
+  test.use({
+    userAgent:
+      'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/28.0 Chrome/130.0.0.0 Mobile Safari/537.36',
+    permissions: ['clipboard-read', 'clipboard-write'],
+  })
+
+  test('sends people to Chrome, because installing there brings up a security warning', async ({ page, baseURL }) => {
+    await offerInstall(page, 'accepted')
+    await openApp(page, '/install')
+    await expect(page.getByText('may show a security warning')).toBeVisible()
+    await expect(page.getByText('Ummi will start empty in Chrome')).toBeVisible()
+    await expect(page.getByText('name and icon will show on this device')).toBeVisible()
+    await expect(button(page)).toHaveCount(0)
+    await expect(page.locator('pwa-install')).toHaveCount(0)
+
+    const address = `${baseURL}/install`
+    await expect(page.getByRole('link', { name: 'Open in Chrome' })).toHaveAttribute(
+      'href',
+      `intent://${new URL(baseURL).host}/install#Intent;scheme=http;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(address)};end`,
+    )
+    await page.getByRole('button', { name: 'Copy link' }).click()
+    await expect(page.getByText('Link copied.')).toBeVisible()
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(address)
+  })
+
+  for (const theme of ['light', 'dark']) {
+    test(`is easy to read in ${theme}`, async ({ page }) => {
+      await page.addInitScript((name) => localStorage.setItem('ummi-theme', name), theme)
+      await openApp(page, '/install')
+      await expect.poll(() => faintText(page)).toEqual([])
+    })
+  }
 })

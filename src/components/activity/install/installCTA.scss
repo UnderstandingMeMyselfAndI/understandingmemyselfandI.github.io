@@ -20,7 +20,8 @@
     }
   }
 
-  button.install__button {
+  button.install__button,
+  a.install__button {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -36,6 +37,28 @@
     img {
       width: 40px;
     }
+  }
+}
+
+.install {
+  a.install__button {
+    box-sizing: border-box;
+    border-radius: var(--border-radius);
+    background: var(--btn-surface);
+    color: var(--btn);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  &__address {
+    overflow-wrap: anywhere;
+    user-select: text;
+    font-weight: 600;
+  }
+
+  button.install__copy {
+    width: 100%;
+    min-height: 48px;
   }
 }
 
