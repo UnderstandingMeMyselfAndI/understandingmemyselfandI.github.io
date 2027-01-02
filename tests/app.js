@@ -2,7 +2,8 @@ import { test as base, expect } from '@playwright/test'
 
 /**
  * Every test gets a new, empty browser with the internet blocked, so nothing reaches Google or
- * YouTube. `external` lists what the app tried to reach. An uncaught error in the app fails the test.
+ * YouTube. `external` lists what the app tried to reach. An uncaught error in the app fails the test, and
+ * so does anything that the content security policy in `csp.js` does not allow.
  */
 export const test = base.extend({
   external: [
@@ -25,6 +26,20 @@ export const test = base.extend({
       page.on('pageerror', (error) => errors.push(error.message))
       await run(errors)
       expect(errors, 'uncaught errors in the app').toEqual([])
+    },
+    { auto: true },
+  ],
+  policyReports: [
+    async ({ context }, run) => {
+      const reports = []
+      await context.exposeBinding('reportPolicy', (_source, report) => reports.push(report))
+      await context.addInitScript(() => {
+        document.addEventListener('securitypolicyviolation', (event) => {
+          window.reportPolicy(`${event.effectiveDirective}: ${event.blockedURI} on ${location.pathname}`)
+        })
+      })
+      await run(reports)
+      expect(reports, 'not allowed by the content security policy, see csp.js').toEqual([])
     },
     { auto: true },
   ],

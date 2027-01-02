@@ -41,6 +41,8 @@ Never skip or loosen a test to make it pass.
 - All scroll bars share `src/scss/scrollbars.scss`. Never style one anywhere else, except to hide it.
 - Each main feature has its own tour, in `src/data/featureTours.js`, opened from the icon in its title bar.
   When you change a feature's screen or class names, update its tour. `tests/tours.spec.js` checks each step.
+- `csp.js` lists the only other sites the app may use. A feature that needs a new one must add it there, and the
+  browser tests fail until it does. It only reports for now and blocks nothing.
 - React Compiler is not switched on in `vite.config.js`, although the README says it is.
 
 ## User data
