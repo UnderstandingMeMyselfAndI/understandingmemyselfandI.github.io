@@ -1072,6 +1072,15 @@ const strings = {
     refuse: "No thanks",
     agree: "Yes, I agree",
   },
+  updates: {
+    button: "Update",
+    idle: "Check for updates.",
+    checking: "Checking for updates...",
+    latest: "You have the latest version.",
+    installing: "Installing the latest version. Ummi will reopen by itself.",
+    offline: "You are offline. Connect to the internet and try again.",
+    failed: "The update did not work. Please try again soon.",
+  },
   unsupported: {
     title: "Browser not supported",
     text: "This app needs Web Crypto to encrypt your data. Please update your browser.",
